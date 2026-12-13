@@ -10,7 +10,27 @@
 #purse .bill button{font-size:13px;background:#eee8de;color:#534135;margin-right:6px}
 </style><details id="wallet"><summary>👛 小憨猴账本　<span id="wtotal"></span>　⌄</summary>
 <article><input type="month" id="wm" aria-label="月份"><p id="ws"></p>月预算 ¥ <input id="wb" type="number" min="0" step=".01" placeholder="未设置" style="width:125px"><small id="wc"></small></article>
-<details><summary>第一次使用 · 配置 iPhone 自动记账</summary>
+<details id="wcloud"><summary>☁ 微信与支付宝 · 自动同步设置</summary>
+<p>在你常用的 Safari 或主屏幕手账里操作，全程使用同一个入口。云端只收人民币金额、时间和渠道，商户及分类可在本机补充。请使用个人设备，同域网页可访问本机存储。</p>
+<b>1　连接个人数据库</b>
+<p>打开 <a href="https://supabase.com/dashboard/new" target="_blank" rel="noopener">Supabase 新建个人项目</a>。在 Connect 或 Settings 中找到 Project URL 和 Publishable key。勿填写数据库密码、secret 或 service_role。</p>
+<input id="wurl" placeholder="https://项目编号.supabase.co" type="url" autocapitalize="none"><input id="wpub" placeholder="sb_publishable_…" autocapitalize="none"><br>
+<button id="wgen">生成配对配置</button>
+<div id="wconfig" hidden>
+<p>复制下方 SQL，在该项目 SQL Editor 新查询中粘贴并点 Run。配置只用于新项目，请勿分享。保留此浏览器数据，清除后需重新配对。</p>
+<textarea readonly id="wsql" style="width:100%" rows="4"></textarea><button id="wcopy">复制 SQL</button> <button id="wtest">验证并开启同步</button>
+<p><b>2　设置 iPhone 自动化</b></p>
+<ol><li>快捷指令 → ＋ → 自动化 → 通知，选择微信，正文包含“支付成功”，立即运行。请按实际通知修改关键词，仅匹配付款提醒。支付宝再复制一份并换 App 和渠道。</li>
+<li>对通知正文使用“匹配文本”，复制下方正则。再用“计数”，若匹配项数量不等于 1，停止此快捷指令。对第一项使用“替换文本”，开启正则，将 <code>[^0-9.]</code> 换为空，得到金额。</li></ol>
+<textarea readonly rows="2" style="width:100%" id="wregex"></textarea>
+<p>添加“格式化日期”，当前日期，自定 <code>yyyy-MM-dd HH:mm:ss</code>。添加“获取 URL 内容”，方法 POST。复制下列地址。</p>
+<textarea id="wend" readonly style="width:100%" rows="2"></textarea>
+<p>请求头 apikey 填上面的 Publishable key。请求体选 JSON，添加四个文本字段。</p>
+<p>p_key　粘贴下方写入码<br>p_channel　微信 或 支付宝<br>p_time　选择格式化日期变量<br>p_amount　选择替换后的金额变量</p>
+<input id="wwrite" readonly type="password"><button id="wwc">复制写入码</button>
+<p>返回 ok 表示成功，否则请检查网络和字段。只给自己使用，不分享含写入码的指令。通知可能由聊天误触发，建议先核对小额账单。退款、多金额、无通知和离线失败请手动核对。云端保留原流水，网页修改或删除只影响本机。</p>
+<button id="woff">停止本机同步</button></div></details>
+<small id="wmsg" role="status"></small><button id="wsync" hidden>立即同步</button><details><summary>备用方案 · 手动导入 TXT</summary>
 <ol><li>在快捷指令中新建自动化，选择收到通知，App 选微信，正文包含“支付成功”，选择立即运行。按实际通知措辞调整关键词。支付宝另建一条。</li>
 <li>添加“格式化日期”，使用当前日期，自定格式 <b>yyyy-MM-dd HH:mm:ss</b>。</li>
 <li>用“替换文本”处理通知的正文变量，开启正则表达式，将 <b>[\r\n]+</b> 换为空格。若金额在标题，请先用“文本”拼接标题和正文。请勿收集普通聊天或验证码。</li>
@@ -465,4 +485,70 @@ let msg='新增 '+add.length+' 笔，重复 '+dup+' 笔，需核对 '+bad.length
 if(add.length){if(!confirm(msg+'\n'+add.slice(0,5).map(r=>r.p+' '+money(r.a)+' '+r.n.slice(0,30)).join('\n')+'\n确认导入？'))return;db.rows.push(...add);db.seen=[...seen];el('m').value=add.map(r=>r.d).sort().pop().slice(0,7);save()}el('r').textContent=msg}
 el('x').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff时间,方式,分类,净支出,备注\r\n'+db.rows.map(r=>[r.d,r.p,r.k,(r.a/100).toFixed(2),"'"+r.n].map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='小憨猴账本.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 reset();draw()
+const ck='purse.cloud.v1',token=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join(''),msg=s=>el('msg').textContent=s
+let cfg=JSON.parse(localStorage.getItem(ck)||'null'),busy=false
+async function display(){
+const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),v=>v.toString(16).padStart(2,'0')).join('')
+let wh=await hash(cfg.write),rh=await hash(cfg.read)
+el('config').hidden=false;el('url').value=cfg.url;el('pub').value=cfg.pub;el('write').value=cfg.write;el('end').value=cfg.url+'/rest/v1/rpc/monkey_add'
+el('regex').value=String.raw`(?<![0-9.,])[¥￥]\s*[0-9]+(?:\.[0-9]{1,2})?(?![0-9.,])\s*元?|(?<![0-9.,])[0-9]+(?:\.[0-9]{1,2})?\s*元`
+el('sql').value=`begin;
+create schema if not exists monkey_private;
+revoke all on schema monkey_private from public, anon, authenticated;
+create table if not exists monkey_private.bills (
+id bigint generated always as identity primary key,
+paid timestamp not null, channel text not null, cents integer not null,
+unique(paid, channel, cents));
+alter table monkey_private.bills enable row level security;
+revoke all on monkey_private.bills from public, anon, authenticated;
+create or replace function public.monkey_add(p_key text,p_channel text,p_time text,p_amount text)
+returns text language plpgsql security definer set search_path='' as $$
+begin
+if encode(sha256(convert_to(p_key,'UTF8')),'hex') is distinct from '${wh}' then raise exception 'denied'; end if;
+if p_channel not in ('微信','支付宝') or p_amount !~ '^[0-9]{1,7}([.][0-9]{1,2})?$' or p_time !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$' then raise exception 'invalid'; end if;
+if p_amount::numeric <= 0 then raise exception 'invalid'; end if;
+insert into monkey_private.bills(paid,channel,cents) values(p_time::timestamp,p_channel,(p_amount::numeric*100)::integer) on conflict do nothing;
+return 'ok';
+end; $$;
+create or replace function public.monkey_read(p_key text,p_after bigint)
+returns jsonb language plpgsql security definer set search_path='' as $$
+begin
+if encode(sha256(convert_to(p_key,'UTF8')),'hex') is distinct from '${rh}' then raise exception 'denied'; end if;
+return (select coalesce(jsonb_agg(t order by t.id),'[]'::jsonb) from (select id,paid,channel,cents from monkey_private.bills where id>p_after order by id limit 500) t);
+end; $$;
+revoke execute on function public.monkey_add(text,text,text,text), public.monkey_read(text,bigint) from public,anon,authenticated;
+grant execute on function public.monkey_add(text,text,text,text), public.monkey_read(text,bigint) to anon;
+commit;`
+el('sync').hidden=!cfg.on
+}
+el('gen').onclick=()=>{
+let url=el('url').value.trim().replace(/\/$/,''),pub=el('pub').value.trim()
+if(!/^https:\/\/[a-z0-9]{15,30}\.supabase\.co$/.test(url)||!/^sb_publishable_[\w-]+$/.test(pub))return msg('请核对项目地址和 Publishable key。')
+if(busy||cfg&&!confirm('重新配对将生成新密钥。运行新 SQL 后旧快捷指令需要更换写入码，继续吗？'))return
+cfg={url,pub,write:token(),read:token(),on:false};localStorage.setItem(ck,JSON.stringify(cfg));display();msg('请在自己的项目中运行 SQL 并验证。')}
+for(let [id,k] of [['copy','sql'],['wc','write']])el(id).onclick=async()=>{try{await navigator.clipboard.writeText(el(k).value);el(id).textContent='已复制'}catch{msg('复制失败，请检查剪贴板权限')}}
+el('off').onclick=()=>{if(!busy){cfg.on=false;localStorage.setItem(ck,JSON.stringify(cfg));display();msg('已暂停读取。要停止上传，请在快捷指令中关闭自动化。')}}
+async function sync(){
+if(!cfg||busy)return
+busy=true;msg('正在连接…')
+try{
+let count=0,after=0,seen=new Set(db.seen)
+while(true){
+let res=await fetch(cfg.url+'/rest/v1/rpc/monkey_read',{method:'POST',redirect:'error',cache:'no-store',headers:{apikey:cfg.pub,'Content-Type':'application/json'},body:JSON.stringify({p_key:cfg.read,p_after:after}),signal:AbortSignal.timeout(15000)})
+if(!res.ok)throw Error()
+let rows=await res.json()
+if(!Array.isArray(rows))throw Error()
+for(let r of rows){
+if(!Number.isSafeInteger(r.id)||r.id<=after||!Number.isSafeInteger(r.cents)||r.cents<=0||!['微信','支付宝'].includes(r.channel)||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d$/.test(r.paid))throw Error()
+after=r.id;let id=cfg.url+'#'+r.id;if(seen.has(id))continue
+db.rows.push({d:r.paid,p:r.channel,a:r.cents,n:'自动记账',k:'其他'});seen.add(id);count++}
+db.seen=[...seen];save();if(rows.length<500)break
+}
+cfg.on=true;localStorage.setItem(ck,JSON.stringify(cfg));el('sync').hidden=false;msg('已连接 · 本次新增 '+count+' 笔 · '+new Date().toLocaleTimeString())
+}catch{msg('未能同步，请核对网络、项目密钥和 SQL 执行结果。')}finally{busy=false}}
+el('test').onclick=el('sync').onclick=sync
+if(cfg){display();if(cfg.on)sync()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg?.on)sync()})
+setInterval(()=>{if(!document.hidden&&cfg?.on&&document.getElementById('wallet').open)sync()},60000)
+
 })();</script></html>
