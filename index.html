@@ -1529,6 +1529,47 @@ section.card,section.scene,.fan-sec{scroll-margin-top:128px}
   display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px}
 .status-save{width:100%;height:48px;min-height:48px;border-radius:16px;margin-top:12px;font-size:15px}
 @media (max-width:380px){.anchor-bar button{font-size:12.5px;padding:0 2px}.check-item span:last-child{font-size:13px}}
+
+/* ===== 首页收藏网页 ===== */
+.bm-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:12px}
+.bm-tools input{margin:0;height:44px}
+.bm-add{height:44px;min-height:44px;border-radius:16px;padding:0 16px;white-space:nowrap}
+.bm-filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+.bm-filters .chip{height:42px;min-height:42px;border-radius:16px;padding:0 2px;font-size:13px;
+  display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.bm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.bm-tile{position:relative;display:flex;flex-direction:column;gap:7px;min-width:0;padding:13px 12px 11px;
+  border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--choco);
+  text-decoration:none;box-sizing:border-box}
+.bm-tile:active{background:var(--mint)}
+.bm-tile .bm-top{display:flex;align-items:center;gap:9px;min-width:0}
+.bm-ico{position:relative;flex:0 0 auto;width:38px;height:38px;border-radius:12px;overflow:hidden;
+  background:var(--mint);color:var(--choco-dark);display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:700;border:1.5px solid var(--line)}
+.bm-ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5px;box-sizing:border-box;background:var(--paper)}
+.bm-ico .hic{width:21px;height:21px}
+.bm-title{flex:1 1 auto;min-width:0;font-size:15px;font-weight:700;line-height:1.3;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+.bm-pin{flex:0 0 auto;color:#d9a441;font-size:15px;line-height:1}
+.bm-domain{font-size:12px;color:var(--muted,#9a7d72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bm-note{font-size:12.5px;line-height:1.45;color:var(--muted,#9a7d72);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bm-meta{display:flex;align-items:center;gap:6px;margin-top:auto}
+.bm-cat{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--mint);color:var(--choco-dark);white-space:nowrap}
+.bm-edit{margin-left:auto;flex:0 0 auto;width:34px;height:34px;min-height:34px;border-radius:12px;
+  border:1.5px solid var(--line);background:var(--paper);color:var(--choco);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;padding:0}
+.bm-edit .hic{width:16px;height:16px}
+.bm-count{font-size:12.5px;color:var(--muted,#9a7d72)}
+.bm-cat-pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#sheet .bm-cat-pick label{display:flex!important;margin:0;height:42px;border-radius:16px;border:1.5px solid var(--line);background:var(--paper);
+  display:flex;align-items:center;justify-content:center;font-size:13.5px;cursor:pointer;margin:0;padding:0 2px}
+.bm-cat-pick input{position:absolute;opacity:0;pointer-events:none}
+.bm-cat-pick label:has(input:checked){background:var(--mint);border-color:var(--mint2);font-weight:700;color:var(--choco-dark)}
+#sheet label.bm-pin-row{display:flex!important;margin:0;align-items:center;gap:10px;height:48px;padding:0 12px;border:1.5px solid var(--line);
+  border-radius:16px;background:var(--paper);cursor:pointer;font-size:14.5px}
+.bm-pin-row input{width:20px;height:20px;margin:0;accent-color:#5c8a72}
+@media (max-width:380px){.bm-filters .chip{font-size:12px}.bm-title{font-size:14px}}
 </style>
 
 </head>
@@ -1601,6 +1642,7 @@ const ICONS={
  note:'<path d="M15.5 18.5 V5.5"/><path class="fm" d="M15.5 5.5 Q20.5 6.5 21 10.5 Q18 8.2 15.5 8.6 Z"/><ellipse class="fc" cx="11.8" cy="18.6" rx="3.9" ry="2.9" transform="rotate(-14 11.8 18.6)"/>',
  umbrella:'<path class="fm" d="M12 3.5 C6.5 3.5 3 7.5 2.6 12 Q5.4 10.4 7.6 12 Q9.8 10.4 12 12 Q14.2 10.4 16.4 12 Q18.6 10.4 21.4 12 C21 7.5 17.5 3.5 12 3.5 Z"/><path d="M12 12 V18.5 Q12 21 14.6 20.6 Q16.4 20.2 16.2 18.4"/>',
  strawberry:'<path class="fr" d="M12 21 C7.5 17.5 5 14 5.6 10.4 C6.1 7.4 9 6.4 12 8 C15 6.4 17.9 7.4 18.4 10.4 C19 14 16.5 17.5 12 21 Z"/><path class="fm" d="M12 8 C10.5 6 8.6 5.2 6.8 5.6 C7.6 7.4 9.4 8.4 12 8.4 C14.6 8.4 16.4 7.4 17.2 5.6 C15.4 5.2 13.5 6 12 8 Z"/><path d="M9.4 12.4 h.01 M14.6 12.4 h.01 M12 15.6 h.01"/>',
+ globe:'<circle class="fm" cx="12" cy="12" r="8.6"/><path d="M3.4 12 H20.6 M12 3.4 C9.6 6.2 9.6 17.8 12 20.6 C14.4 17.8 14.4 6.2 12 3.4 Z"/><path class="fy" d="M18.9 3.2 l.6 1.3 1.4.2 -1 1 .2 1.4 -1.2-.7 -1.2.7 .2-1.4 -1-1 1.4-.2 Z"/>',
  heart:'<path class="fp" d="M12 20 C6.5 15.8 3.8 12.6 4.6 9.2 C5.3 6.2 9.2 5.4 12 8.4 C14.8 5.4 18.7 6.2 19.4 9.2 C20.2 12.6 17.5 15.8 12 20 Z"/>'
 };
 const ic=(name,cls)=>`<svg class="hic${cls?" "+cls:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||ICONS.star}</svg>`;
@@ -1678,6 +1720,7 @@ function defaultStore(){
     weights:{"2026-11-30":66.25,"2026-12-04":65.9}, daily:{}, period:{}, moods:{},
     photos:[], capsules:[], worries:[], fandom:[], anniversaries:[],
     countdowns:[{id:uid(),title:"拍照",date:"2027-01-20",note:"",main:true}],
+    bookmarks:[],
     notes:[], tasks:[], deadlines:[
       {id:uid(),title:"三篇论文提交",date:"2026-12-26"},
       {id:uid(),title:"青马班职业生涯材料",date:"2026-12-31"}
@@ -1698,6 +1741,14 @@ if(!S.weights||!Object.keys(S.weights).length)
 if(!Array.isArray(S.countdowns))S.countdowns=[{id:uid(),title:"拍照",date:"2027-01-20",note:"",main:true}];
 ensurePet();
 if(!Array.isArray(S.fandom))S.fandom=[];
+if(!Array.isArray(S.bookmarks))S.bookmarks=[];
+S.bookmarks.forEach(b=>{
+  if(!b.id)b.id=uid();
+  if(!b.title)b.title="未命名网页";
+  if(!b.cat)b.cat="其他";
+  if(b.note==null)b.note="";
+  b.pinned=!!b.pinned;
+});
 S.fandom.forEach(f=>{ /* 旧追星记录迁移进陈思罕专区 */
   if(!f.scope)f.scope="solo";
   if(!f.type)f.type="moment";
@@ -1725,6 +1776,7 @@ let selDay={life:todayStr(),health:todayStr(),period:todayStr(),fanSolo:todayStr
 let fanTab="solo", fanFilter="all", fanQuery="", fanFicFilter="all";
 let lifeTab=(S.settings&&S.settings.lifeTab)==="fandom"?"fandom":"daily";
 let lifeQuery="", photoFilter="all", photoTag="daily", qPhotoTag="daily";
+let bmFilter="全部", bmQuery="";
 function setLifeTab(v){lifeTab=v;S.settings.lifeTab=v;save()}
 let flash={type:"concept",idx:0,flipped:false};
 let noteFilter="全部", conceptCat="全部", conceptQuery="";
@@ -2142,6 +2194,64 @@ function openCountdownSheet(c){
          :`<button class="btn ghost" data-action="close-sheet">取消</button>`}
     </div>`);
 }
+
+/* ============ 首页收藏网页 ============ */
+const BM_CATS=["学习","追星","工具","好看","其他"];
+const bmDomain=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
+function bmSorted(){
+  return (S.bookmarks||[]).slice().sort((a,b)=>
+    (b.pinned-a.pinned)||((a.created||0)-(b.created||0)));
+}
+function bmTileHTML(b){
+  const dom=bmDomain(b.url);
+  const initial=esc((b.title||"网").trim().charAt(0)||"网");
+  const fav=dom?`<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=64" alt="" loading="lazy" onerror="this.remove()">`:"";
+  return `<a class="bm-tile" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" data-bm-id="${b.id}">
+    <span class="bm-top"><span class="bm-ico">${initial}${fav}</span>
+      <span class="bm-title">${esc(b.title)}</span>${b.pinned?'<span class="bm-pin" aria-label="已置顶">★</span>':""}</span>
+    <span class="bm-domain">${esc(dom||b.url)}</span>
+    ${b.note?`<span class="bm-note">${esc(b.note)}</span>`:""}
+    <span class="bm-meta"><span class="bm-cat">${esc(b.cat||"其他")}</span>
+      <button class="bm-edit" data-action="bm-edit" data-id="${b.id}" aria-label="编辑${esc(b.title)}">${ic("pencil")}</button></span>
+  </a>`;
+}
+function bookmarksCardHTML(){
+  const all=bmSorted();
+  const q=bmQuery.trim().toLowerCase();
+  const list=all.filter(b=>(bmFilter==="全部"||b.cat===bmFilter)
+    &&(!q||(b.title+" "+b.url+" "+(b.note||"")+" "+(b.cat||"")).toLowerCase().includes(q)));
+  const filters=["全部",...BM_CATS].map(c=>
+    `<button class="chip ${bmFilter===c?"on":""}" data-action="bm-filter" data-v="${c}">${c}</button>`).join("");
+  const body=list.length?`<div class="bm-grid">${list.map(bmTileHTML).join("")}</div>`
+    :`<div class="empty" style="margin-top:12px">${all.length?"没有符合的收藏，换个关键词或分类看看":"还没有收藏网页，点上面的「＋ 收藏」，把别人做的好看网页第一个存进来吧 ★"}</div>`;
+  return `<section class="card" id="homeBookmarks"><span class="corner">${ic("globe")}</span>
+    <h2>收藏网页</h2><div class="en hand">my bookmarks</div>
+    <div class="bm-tools">
+      <input type="search" id="bmSearch" placeholder="搜索标题 / 网址 / 备注…" value="${esc(bmQuery)}">
+      <button class="btn mint bm-add" data-action="bm-add">＋ 收藏</button>
+    </div>
+    <div class="bm-filters">${filters}</div>
+    ${body}
+    <p class="bm-count" style="margin:10px 0 0">共 ${all.length} 个收藏${list.length!==all.length?" · 当前显示 "+list.length+" 个":""}，点卡片直接跳转，点铅笔编辑</p>
+  </section>`;
+}
+function openBookmarkSheet(b){
+  const cat=b?b.cat:"其他";
+  openSheet(`<h3>${ic("globe")} ${b?"编辑收藏":"收藏网页"}</h3>
+    <label>标题</label><input type="text" id="bmTitle" placeholder="给这个网页起个名字" value="${b?esc(b.title):""}">
+    <label>网址链接</label><input type="text" id="bmUrl" placeholder="粘贴链接，如 https://…" value="${b?esc(b.url):""}">
+    <label>分类</label>
+    <div class="bm-cat-pick">${BM_CATS.map(c=>
+      `<label><input type="radio" name="bmCat" value="${c}" ${cat===c?"checked":""}>${c}</label>`).join("")}</div>
+    <label>备注（可空）</label><input type="text" id="bmNote" placeholder="这个网页是干什么的…" value="${b?esc(b.note||""):""}">
+    <label>置顶</label>
+    <label class="bm-pin-row"><input type="checkbox" id="bmPinned" ${b&&b.pinned?"checked":""}>星标置顶，排在最前面</label>
+    <div class="btn-grid" style="margin-top:6px">
+      <button class="btn mint" data-action="bm-save" data-id="${b?b.id:""}">保存</button>
+      ${b?`<button class="btn danger" data-action="bm-del" data-id="${b.id}">删除</button>`
+         :`<button class="btn ghost" data-action="close-sheet">取消</button>`}
+    </div>`);
+}
 function viewHome(){
   const now=new Date();const t=todayStr();
   const cd=diffDays(t,"2027-01-20");
@@ -2150,7 +2260,7 @@ function viewHome(){
   const outfits=OUTFITS.map(o=>{const un=outfitUnlocked(o[0]);
     return `<button class="chip ${S.settings.outfit===o[0]?"on":""} ${un?"":"locked"}" data-action="outfit" data-v="${o[0]}"><span class="chip-main">${un?ic(o[1]):ic("lock")}${o[2]}</span>${un?"":`<small>${o[3]}币</small>`}</button>`}).join("");
   return head(`<span class="tm">小憨猴</span><span class="tb">的生活</span><span class="tp">事务所</span><span class="mint-pill">mint</span>`,"mint choco journal",true,"chocolate")
-  +anchorBar([["petScene","fox","小屋"],["homeProgress","check","今日进度"],["homeNote","letter","每日小纸条"],["gameCard","star","乐园小游戏"],["decoCard","bow","装扮小屋"]])
+  +anchorBar([["petScene","fox","小屋"],["homeProgress","check","今日进度"],["homeNote","letter","每日小纸条"],["homeBookmarks","globe","收藏网页"],["gameCard","star","乐园小游戏"],["decoCard","bow","装扮小屋"]])
   +petSceneHTML(now,cd,outfits)+playCardsHTML()+`
   <section class="card ticket" id="homeProgress"><span class="corner">★</span>
     <h2>今日进度</h2><div class="en hand">today</div>
@@ -2173,6 +2283,7 @@ function viewHome(){
       <button class="btn ghost" data-action="add-praise">＋存夸夸</button>
     </div>
   </section>
+  ${bookmarksCardHTML()}
   <div class="grid3">
     <button class="shortcut" data-action="goto" data-tab="life" data-open="worry"><span class="ico">${ic("trash")}</span>烦恼粉碎</button>
     <button class="shortcut" data-action="goto" data-tab="life" data-open="mood"><span class="ico">${ic("flower")}</span>心情花园</button>
@@ -4454,6 +4565,31 @@ document.addEventListener("click",e=>{
     case "cd-main":{
       (S.countdowns||[]).forEach(c=>c.main=c.id===el.dataset.id);
       rerender();toast("首页就展示这个啦 ★");break}
+    case "bm-add": openBookmarkSheet(null);break;
+    case "bm-edit":
+      e.preventDefault();e.stopPropagation();
+      openBookmarkSheet((S.bookmarks||[]).find(b=>b.id===el.dataset.id)||null);break;
+    case "bm-filter": bmFilter=el.dataset.v;render(true);break;
+    case "bm-save":{
+      const title=val("bmTitle").trim(),rawUrl=val("bmUrl"),note=val("bmNote").trim();
+      if(!title)return toast("先写个标题吧");
+      if(!rawUrl)return toast("粘贴一下网址链接吧");
+      const url=normLink(rawUrl);
+      if(!url)return toast("这个链接看起来不对，检查一下吧");
+      const catEl=document.querySelector('input[name="bmCat"]:checked');
+      const cat=catEl?catEl.value:"其他";
+      const pinned=!!(document.getElementById("bmPinned")||{}).checked;
+      if(el.dataset.id){
+        const b=(S.bookmarks||[]).find(x=>x.id===el.dataset.id);
+        if(b){b.title=title;b.url=url;b.cat=cat;b.note=note;b.pinned=pinned}
+      }else{
+        if(!Array.isArray(S.bookmarks))S.bookmarks=[];
+        S.bookmarks.push({id:uid(),title,url,cat,note,pinned,created:Date.now()});
+      }
+      save();closeSheet();render(true);toast("收藏好啦 ★");break}
+    case "bm-del":{
+      S.bookmarks=(S.bookmarks||[]).filter(b=>b.id!==el.dataset.id);
+      save();closeSheet();render(true);toast("已删除收藏");break}
     case "outfit":{
       const oid=el.dataset.v,of=OUTFITS.find(x=>x[0]===oid);
       if(of&&!outfitUnlocked(oid)){
@@ -4897,6 +5033,12 @@ document.addEventListener("input",e=>{
     const n=document.getElementById("fanSearch");
     if(n){n.focus();n.setSelectionRange(pos,pos)}
   }
+  if(e.target.id==="bmSearch"){
+    bmQuery=e.target.value;
+    const pos=e.target.selectionStart,y=window.scrollY;render();window.scrollTo(0,y);
+    const n=document.getElementById("bmSearch");
+    if(n){n.focus();n.setSelectionRange(pos,pos)}
+  }
   if(e.target.id==="clRange"){
     const lbl=e.target.parentElement.querySelector(".muted");
     if(lbl)lbl.textContent=e.target.value+"%";
@@ -4923,6 +5065,25 @@ document.addEventListener("change",e=>{
   }
 });
 document.getElementById("fab").addEventListener("click",()=>quickSheet("weight"));
+/* 收藏卡片长按编辑 */
+let bmPressTimer=null,bmLongPressed=false;
+document.addEventListener("pointerdown",e=>{
+  const tile=e.target.closest(".bm-tile");if(!tile)return;
+  bmLongPressed=false;
+  clearTimeout(bmPressTimer);
+  bmPressTimer=setTimeout(()=>{
+    bmLongPressed=true;
+    const b=(S.bookmarks||[]).find(x=>x.id===tile.dataset.bmId);
+    if(b)openBookmarkSheet(b);
+  },550);
+});
+["pointerup","pointercancel","pointermove"].forEach(ev=>
+  document.addEventListener(ev,()=>clearTimeout(bmPressTimer),{passive:true}));
+document.addEventListener("click",e=>{
+  if(bmLongPressed&&e.target.closest(".bm-tile")){
+    e.preventDefault();e.stopPropagation();bmLongPressed=false;
+  }
+},true);
 
 /* 计时器 */
 function startTimer(){
