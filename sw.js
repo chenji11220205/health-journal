@@ -1,6 +1,6 @@
 "use strict";
 /* 小憨猴的生活事务所 — 离线外壳缓存 */
-const CACHE = "xhh-life-office-v22";
+const CACHE = "xhh-life-office-v23";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", (event) => {

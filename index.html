@@ -1253,6 +1253,188 @@ body.dark .fan-tab.cp.on,body.dark .fan-chip.cp.on{background:#5a3540;color:#f3c
 .fan-tag-check input{position:absolute;opacity:0;pointer-events:none}
 .fan-tag-check:has(input:checked){background:#f7dbe3;border-color:#e8a7b8;color:#8a3a50;font-weight:700}
 body.dark .fan-tag-check:has(input:checked){background:#5a3540;color:#f3c3d0}
+
+/* ===== 双人大小平衡 + 自然动作（呼吸/挤压拉伸/错峰/弧线） ===== */
+#petStage{transition:left .5s cubic-bezier(.34,1.3,.64,1),transform .34s cubic-bezier(.34,1.4,.64,1)}
+#petMonkeyWrap>span{transition:width .5s cubic-bezier(.34,1.3,.64,1)}
+.room-stage.friend-on #petStage{left:27%}
+.room-stage.friend-on #petMonkeyWrap>span{width:min(148px,38vw)!important}
+#sharkStage{right:2.5%;bottom:6px;width:min(133px,34vw);transition:width .5s cubic-bezier(.34,1.3,.64,1);
+  animation:sharkEnter .65s cubic-bezier(.34,1.45,.64,1)}
+@keyframes sharkEnter{0%{transform:translateX(46px) translateY(6px) scale(.92);opacity:0}
+  60%{transform:translateX(-4px) translateY(-7px) scale(1.02);opacity:1}
+  100%{transform:translateX(0) translateY(0) scale(1);opacity:1}}
+/* 待机呼吸：猴子慢呼吸，鲨鱼慢浮+鳍摆（整身小幅摇） */
+@keyframes idleBreathe{0%,100%{transform:scale(1,1) translateY(0)}50%{transform:scale(1.008,1.02) translateY(-1.5px)}}
+@keyframes sharkIdle{0%,100%{transform:translateY(0) rotate(-1.6deg) scale(1,1)}
+  50%{transform:translateY(-5px) rotate(1.6deg) scale(1.01,1.015)}}
+#petMonkeyWrap{animation:idleBreathe 3.6s ease-in-out infinite}
+#sharkWrap{animation:sharkIdle 3.1s ease-in-out .4s infinite}
+@keyframes idleHop{0%,100%{transform:scale(1,1) translateY(0)}
+  30%{transform:scale(1.05,.92) translateY(3px)}
+  58%{transform:scale(.97,1.05) translateY(-10px)}
+  80%{transform:scale(1.03,.96) translateY(1px)}}
+#petMonkeyWrap.idle-hop,#sharkWrap.idle-hop{animation:idleHop .72s cubic-bezier(.34,1.4,.64,1)}
+/* 气泡弹簧弹出 */
+.pet-bubble{transform:translateX(-50%) translateY(7px) scale(.72);transform-origin:50% 100%;
+  transition:opacity .22s ease,transform .42s cubic-bezier(.34,1.65,.64,1)}
+.pet-bubble.show{transform:translateX(-50%) translateY(0) scale(1)}
+/* 点按挤压+朝点按侧倾头 */
+@keyframes tapSquashL{0%{transform:scale(1,1) rotate(0)}32%{transform:scale(1.08,.87) translateY(4px) rotate(-4.5deg)}
+  58%{transform:scale(.95,1.07) translateY(-13px) rotate(-2deg)}82%{transform:scale(1.03,.97) rotate(1deg)}100%{transform:scale(1,1) rotate(0)}}
+@keyframes tapSquashR{0%{transform:scale(1,1) rotate(0)}32%{transform:scale(1.08,.87) translateY(4px) rotate(4.5deg)}
+  58%{transform:scale(.95,1.07) translateY(-13px) rotate(2deg)}82%{transform:scale(1.03,.97) rotate(-1deg)}100%{transform:scale(1,1) rotate(0)}}
+#petMonkeyWrap.bounce.tap-l,#sharkWrap.shark-bounce.tap-l{animation:tapSquashL .62s cubic-bezier(.34,1.45,.64,1)}
+#petMonkeyWrap.bounce.tap-r,#sharkWrap.shark-bounce.tap-r{animation:tapSquashR .62s cubic-bezier(.34,1.45,.64,1)}
+#sharkWrap.shark-bounce{animation:sharkBounce .62s cubic-bezier(.34,1.45,.64,1)}
+@keyframes sharkBounce{0%,100%{transform:scale(1,1)}30%{transform:scale(1.07,.88) translateY(4px)}
+  58%{transform:scale(.95,1.07) translateY(-13px)}82%{transform:scale(1.03,.97)}}
+@keyframes petBounce{0%,100%{transform:scale(1,1)}30%{transform:scale(1.07,.88) translateY(4px)}
+  58%{transform:scale(.95,1.07) translateY(-14px)}82%{transform:scale(1.03,.97)}}
+#petMonkeyWrap.bounce{animation:petBounce .62s cubic-bezier(.34,1.45,.64,1)}
+@keyframes petSway{0%,100%{transform:rotate(0) scale(1,1)}28%{transform:rotate(-3.6deg) scale(1.01,.99)}
+  55%{transform:rotate(.6deg) translateY(-2px)}78%{transform:rotate(3.4deg) scale(1.01,.99)}}
+#petMonkeyWrap.sway{animation:petSway 1s cubic-bezier(.45,0,.35,1) 2}
+@keyframes petChew{0%,100%{transform:scale(1,1) rotate(0)}24%{transform:scale(1.055,.925) rotate(-1.2deg)}
+  50%{transform:scale(.985,1.03) translateY(-2px)}76%{transform:scale(1.04,.95) rotate(1.2deg)}}
+#petMonkeyWrap.chew{animation:petChew .5s cubic-bezier(.45,0,.35,1) 3}
+/* 单人动作：预备蹲-起跳拉伸-落地挤压 */
+@keyframes actDance{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}
+  9%{transform:translateY(3px) rotate(-3deg) scale(1.05,.92)}
+  20%{transform:translateY(-15px) rotate(-5deg) scale(.96,1.06)}
+  32%{transform:translateY(1px) rotate(4deg) scale(1.05,.93)}
+  44%{transform:translateY(-15px) rotate(5deg) scale(.96,1.06)}
+  56%{transform:translateY(1px) rotate(-4deg) scale(1.05,.93)}
+  66%{transform:translateY(-9px) rotateY(90deg) scale(.97,1.04)}
+  76%{transform:translateY(-12px) rotateY(270deg)}
+  86%{transform:translateY(1px) rotateY(360deg) scale(1.05,.93)}
+  94%{transform:translateY(-7px) rotate(-2deg) scale(.98,1.03)}}
+@keyframes actSing{0%,100%{transform:rotate(-2.6deg) translateY(0) scale(1,1)}
+  50%{transform:rotate(2.6deg) translateY(-3.5px) scale(1.012,1.02)}}
+@keyframes actSleep{0%,100%{transform:scale(1,1) rotate(-.6deg)}50%{transform:scale(1.02,1.045) rotate(.4deg)}}
+@keyframes actWave{0%,100%{transform:rotate(0) scale(1,1)}
+  18%{transform:rotate(-6.5deg) translateY(-4px) scale(.98,1.03)}
+  42%{transform:rotate(6deg) translateY(-1px)}66%{transform:rotate(-6deg) translateY(-4px)}
+  86%{transform:rotate(3.5deg)}}
+@keyframes actSpin{0%{transform:rotateY(0) translateY(0) scale(1,1)}
+  14%{transform:rotateY(0) translateY(3px) scale(1.05,.92)}
+  46%{transform:rotateY(360deg) translateY(-13px) scale(.97,1.05)}
+  58%{transform:rotateY(360deg) translateY(1px) scale(1.05,.93)}
+  88%{transform:rotateY(720deg) translateY(-11px)}
+  100%{transform:rotateY(720deg) translateY(0) scale(1,1)}}
+@keyframes actRope{0%,100%{transform:translateY(1px) scale(1.05,.92)}
+  26%{transform:translateY(-18px) scale(.96,1.06)}
+  50%{transform:translateY(1px) scale(1.05,.92)}
+  76%{transform:translateY(-18px) scale(.96,1.06)}}
+@keyframes actStudy{0%,100%{transform:rotate(-.8deg) translateY(0)}
+  50%{transform:rotate(2.3deg) translateY(3.5px) scale(1.008,1.012)}}
+@keyframes actBubbleBob{0%,100%{transform:translateY(0) rotate(-1.7deg) scale(1,1)}
+  50%{transform:translateY(-6.5px) rotate(1.7deg) scale(1.01,1.018)}}
+#petMonkeyWrap.act-dance{animation:actDance 1.5s cubic-bezier(.45,0,.35,1) 4}
+#petMonkeyWrap.act-sing{animation:actSing 1.25s cubic-bezier(.45,0,.35,1) infinite}
+#petMonkeyWrap.act-wave{animation:actWave .68s cubic-bezier(.45,0,.35,1) 4}
+#petMonkeyWrap.act-spin{animation:actSpin 1.2s cubic-bezier(.4,0,.3,1) 2}
+#petMonkeyWrap.act-rope{animation:actRope .74s cubic-bezier(.45,0,.35,1) infinite}
+#petMonkeyWrap.act-study{animation:actStudy 1.6s cubic-bezier(.45,0,.35,1) infinite}
+#petMonkeyWrap.act-bubble{animation:actBubbleBob 1.35s cubic-bezier(.45,0,.35,1) infinite}
+/* 双人编舞：反相弹跳、相向倾斜、弧线靠近、错峰120ms */
+@keyframes duoDanceM{0%,100%{transform:translate(0,0) rotate(0) scale(1,1)}
+  10%{transform:translate(2px,3px) rotate(3deg) scale(1.05,.92)}
+  22%{transform:translate(5px,-15px) rotate(5deg) scale(.96,1.06)}
+  34%{transform:translate(2px,1px) rotate(-4deg) scale(1.05,.93)}
+  46%{transform:translate(-3px,-15px) rotate(-5deg) scale(.96,1.06)}
+  58%{transform:translate(0,1px) rotate(3deg) scale(1.05,.93)}
+  70%{transform:translate(3px,-11px) rotateY(180deg)}
+  82%{transform:translate(3px,-13px) rotateY(360deg) scale(.97,1.04)}
+  92%{transform:translate(0,1px) rotate(2deg) scale(1.04,.94)}}
+@keyframes duoDanceS{0%,100%{transform:translate(0,1px) rotate(-3deg) scale(1.05,.93)}
+  12%{transform:translate(-5px,-14px) rotate(-5deg) scale(.96,1.06)}
+  24%{transform:translate(-2px,1px) rotate(4deg) scale(1.05,.93)}
+  36%{transform:translate(3px,-14px) rotate(5deg) scale(.96,1.06)}
+  48%{transform:translate(0,1px) rotate(-3deg) scale(1.05,.93)}
+  60%{transform:translate(-3px,-13px) rotate(-4deg) scale(.97,1.05)}
+  70%{transform:translate(-3px,-11px) rotateY(-180deg)}
+  82%{transform:translate(-3px,-13px) rotateY(-360deg) scale(.97,1.04)}
+  92%{transform:translate(0,1px) rotate(-2deg) scale(1.04,.94)}}
+#petMonkeyWrap.duo-dance{animation:duoDanceM 1.5s cubic-bezier(.45,0,.35,1) 4}
+#sharkWrap.shark-duo-dance{animation:duoDanceS 1.5s cubic-bezier(.45,0,.35,1) .12s 4}
+@keyframes duoHugM{0%,100%{transform:translate(0,0) rotate(0) scale(1,1)}
+  12%{transform:translate(4px,4px) rotate(2deg) scale(1.06,.9)}
+  30%{transform:translate(15px,-16px) rotate(5deg) scale(.96,1.06)}
+  44%,68%{transform:translate(20px,-2px) rotate(6deg) scale(1.03,.96)}
+  56%{transform:translate(21px,-5px) rotate(5deg) scale(1.01,.99)}
+  84%{transform:translate(8px,-12px) rotate(2.5deg) scale(.97,1.04)}}
+@keyframes duoHugS{0%,100%{transform:translate(0,0) rotate(0) scale(1,1)}
+  12%{transform:translate(-4px,4px) rotate(-2deg) scale(1.06,.9)}
+  30%{transform:translate(-15px,-15px) rotate(-5deg) scale(.96,1.06)}
+  44%,68%{transform:translate(-20px,-2px) rotate(-6deg) scale(1.03,.96)}
+  56%{transform:translate(-21px,-5px) rotate(-5deg) scale(1.01,.99)}
+  84%{transform:translate(-8px,-11px) rotate(-2.5deg) scale(.97,1.04)}}
+#petMonkeyWrap.duo-hug{animation:duoHugM 3.2s cubic-bezier(.45,0,.3,1) 1}
+#sharkWrap.shark-duo-hug{animation:duoHugS 3.2s cubic-bezier(.45,0,.3,1) .12s 1}
+@keyframes duoPicnic{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}
+  22%{transform:translateY(4px) rotate(4.5deg) scale(1.03,.94)}
+  42%{transform:translateY(-3px) rotate(1deg) scale(.99,1.02)}
+  62%{transform:translateY(4px) rotate(4.5deg) scale(1.03,.94)}
+  82%{transform:translateY(-2px) rotate(-1deg)}}
+@keyframes duoPicnicS{0%,100%{transform:translateY(-2px) rotate(1deg)}
+  22%{transform:translateY(0) rotate(0) scale(1,1)}
+  42%{transform:translateY(4px) rotate(-4.5deg) scale(1.03,.94)}
+  62%{transform:translateY(-3px) rotate(-1deg) scale(.99,1.02)}
+  82%{transform:translateY(4px) rotate(-4.5deg) scale(1.03,.94)}}
+#petMonkeyWrap.duo-picnic{animation:duoPicnic 2.3s cubic-bezier(.45,0,.35,1) infinite;transform-origin:72% 92%}
+#sharkWrap.shark-duo-picnic{animation:duoPicnicS 2.3s cubic-bezier(.45,0,.35,1) .12s infinite;transform-origin:28% 92%}
+.snack-prop{left:50%;bottom:30px;width:30px;z-index:4;animation:snackPass 2.3s cubic-bezier(.45,0,.35,1) infinite}
+.snack-prop svg{width:100%;height:auto}
+@keyframes snackPass{0%,100%{transform:translate(-46px,0) rotate(-8deg)}
+  30%{transform:translate(-50%,-17px) rotate(4deg)}
+  55%{transform:translate(18px,0) rotate(9deg)}
+  80%{transform:translate(-50%,-15px) rotate(-3deg)}}
+@keyframes duoSwimM{0%,100%{transform:translate(-7px,2px) rotate(-2.6deg) scale(1,1)}
+  50%{transform:translate(7px,-8px) rotate(2.6deg) scale(1.01,1.02)}}
+@keyframes duoSwimS{0%,100%{transform:translate(7px,-8px) rotate(2.8deg) scale(1.01,1.02)}
+  50%{transform:translate(-7px,2px) rotate(-2.8deg) scale(1,1)}}
+#petMonkeyWrap.duo-swim{animation:duoSwimM 2.15s cubic-bezier(.45,0,.35,1) infinite}
+#sharkWrap.shark-duo-swim{animation:duoSwimS 2.15s cubic-bezier(.45,0,.35,1) .12s infinite}
+.splash-ring{position:absolute;bottom:16px;width:74px;height:20px;border:3px solid rgba(255,255,255,.85);
+  border-radius:50%;z-index:3;pointer-events:none;animation:splashRing 1.55s ease-out infinite}
+.splash-ring.r2{animation-delay:.78s}
+@keyframes splashRing{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@keyframes duoDuetM{0%,100%{transform:rotate(-3deg) translateY(-3px) scale(1.012,1.02)}
+  25%{transform:rotate(2.8deg) translateY(-4px)}
+  50%,78%{transform:rotate(.6deg) translateY(0) scale(1,1)}
+  90%{transform:rotate(-2deg) translateY(-2px)}}
+@keyframes duoDuetS{0%,28%{transform:rotate(-.6deg) translateY(0) scale(1,1)}
+  50%{transform:rotate(3deg) translateY(-4px) scale(1.012,1.02)}
+  75%{transform:rotate(-2.8deg) translateY(-3px)}
+  100%{transform:rotate(-.6deg) translateY(0)}}
+#petMonkeyWrap.duo-duet{animation:duoDuetM 2.5s cubic-bezier(.45,0,.35,1) infinite}
+#sharkWrap.shark-duo-duet{animation:duoDuetS 2.5s cubic-bezier(.45,0,.35,1) .12s infinite}
+@keyframes duoGiftM{0%,22%{transform:scale(1,1) translateY(0)}
+  34%{transform:scale(1.06,.9) translateY(4px)}
+  50%{transform:scale(.94,1.09) translateY(-19px) rotate(-3deg)}
+  68%{transform:scale(1.04,.95) translateY(1px)}
+  84%{transform:scale(.98,1.04) translateY(-8px)}
+  100%{transform:scale(1,1) translateY(0)}}
+@keyframes duoGiftS{0%{transform:translate(42px,2px) scale(1.05,.93)}
+  26%{transform:translate(16px,-17px) rotate(-5deg) scale(.96,1.06)}
+  44%{transform:translate(0,1px) scale(1.05,.93)}
+  62%{transform:translate(-3px,-11px) rotate(-3deg) scale(.97,1.04)}
+  80%{transform:translate(0,1px) scale(1.03,.96)}
+  100%{transform:translate(0,0) scale(1,1)}}
+#petMonkeyWrap.duo-gift{animation:duoGiftM 2.1s cubic-bezier(.34,1.35,.64,1) 1}
+#sharkWrap.shark-duo-gift{animation:duoGiftS 2.1s cubic-bezier(.34,1.35,.64,1) 1}
+.gift-prop{animation:giftPop .7s cubic-bezier(.34,1.55,.64,1) .45s both}
+@keyframes giftPop{0%{transform:translateX(-50%) translateY(14px) scale(.35) rotate(-7deg);opacity:0}
+  55%{transform:translateX(-50%) translateY(-7px) scale(1.16) rotate(3deg);opacity:1}
+  78%{transform:translateX(-50%) translateY(1px) scale(.96) rotate(-1.5deg)}
+  100%{transform:translateX(-50%) translateY(0) scale(1) rotate(0);opacity:1}}
+.picnic-prop{width:min(272px,86%)}
+.mic-prop{right:8%;bottom:52px;width:52px;animation:micSway 2.5s cubic-bezier(.45,0,.35,1) infinite;transform-origin:50% 88%}
+@keyframes micSway{0%,28%{transform:rotate(3deg)}55%{transform:rotate(-6deg) translateY(-4px)}82%{transform:rotate(5deg)}100%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){
+  #petMonkeyWrap,#sharkWrap,#sharkStage,.pet-bubble,.snack-prop,.splash-ring,.mic-prop,.gift-prop{animation:none!important;transition:none}
+}
 </style>
 
 </head>
@@ -3098,9 +3280,11 @@ function petBurst(kind,n){
     if(kind==="bubble")s.style.color="#7fbfa5";
     stage.appendChild(s);
     const dx=(Math.random()-.5)*130,dy=-(60+Math.random()*80);
-    s.animate([{transform:"translate(0,0) scale(.6)",opacity:1},
-      {transform:"translate("+dx+"px,"+dy+"px) scale(1.15) rotate("+((Math.random()-.5)*70)+"deg)",opacity:0}],
-      {duration:850+Math.random()*450,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=()=>s.remove();
+    const sw=(Math.random()-.5)*46;
+    s.animate([{transform:"translate(0,0) scale(.55) rotate(0deg)",opacity:1},
+      {transform:"translate("+(dx*.4+sw)+"px,"+(dy*.5)+"px) scale(1.05) rotate("+((Math.random()-.5)*38)+"deg)",opacity:1,offset:.42},
+      {transform:"translate("+dx+"px,"+dy+"px) scale(1.16) rotate("+((Math.random()-.5)*70)+"deg)",opacity:0}],
+      {duration:980+Math.random()*480,easing:"cubic-bezier(.25,.65,.35,1)"}).onfinish=()=>s.remove();
   }
 }
 function petGain(n,why){
@@ -3142,7 +3326,7 @@ function petAnimate(cls){
 const PET_TAP_LINES=["嘿嘿，痒。","再戳一下试试？","小憨猴收到你的戳戳 ★","我在呢，我在呢。","戳我不如去喝杯水。","好啦好啦，陪你玩。"];
 const PET_GRUMPY_LINES=["别戳了别戳了，头要扁了！","我躲！","再戳我就生气了哦。","哼，小憨猴也是有脾气的。"];
 const PET_PET_LINES=["摸头杀……舒服。","呼噜呼噜。","再摸一下，就一下。","你的手好暖。"];
-function petTap(){
+function petTap(ev){
   if(petSleeping){wakeMonkey();petSay("唔……睡醒啦，梦里有薄荷巧克力。");return}
   const now=Date.now();
   if(now<petDodgeUntil)return;
@@ -3156,7 +3340,12 @@ function petTap(){
     petBurst("grumpy",4);petTapTimes=[];petDodgeUntil=now+1000;
     return;
   }
-  petAnimate("bounce");petBurst("heart",7);
+  petAnimate("bounce");
+  {const w=document.getElementById("petMonkeyWrap");
+   if(w&&ev&&ev.clientX){const r=w.getBoundingClientRect();
+     w.classList.remove("tap-l","tap-r");w.classList.add(ev.clientX<r.left+r.width/2?"tap-l":"tap-r");
+     setTimeout(()=>w.classList.remove("tap-l","tap-r"),700);}}
+  petBurst("heart",7);
   const pool=Math.random()<.55?petContextLines():PET_TAP_LINES;
   petSay(pool[Math.floor(Math.random()*pool.length)]);
   petGain(1,"tap");
@@ -3226,7 +3415,7 @@ const ACT_LINES={
 function actCleanup(restoreExpr){
   actTimers.forEach(t=>{clearTimeout(t);clearInterval(t)});actTimers=[];
   const w=document.getElementById("petMonkeyWrap"),stage=document.getElementById("roomStage");
-  if(w){w.classList.remove("act-dance","act-sing","act-sleep","act-wave","act-spin","act-rope","act-study","act-bubble");
+  if(w){w.classList.remove("act-dance","act-sing","act-sleep","act-wave","act-spin","act-rope","act-study","act-bubble","duo-dance","duo-hug","duo-picnic","duo-swim","duo-duet","duo-gift","idle-hop");
     w.querySelectorAll(".act-prop").forEach(e=>e.remove());}
   if(stage)stage.classList.remove("dancing");
   if(restoreExpr!==false&&actPrevExpr!==null){
@@ -3242,20 +3431,22 @@ function actProp(svg){
   const w=document.getElementById("petMonkeyWrap");if(!w)return;
   const s=document.createElement("span");s.className="act-prop";s.innerHTML=svg;w.appendChild(s);
 }
-function actParticles(kind,n){
+function actParticles(kind,n,side){
   const stage=document.getElementById("roomStage");if(!stage)return;
+  const base=side==="shark"?66:side==="monkey"?24:30,span=side?22:40;
   for(let i=0;i<n;i++){
     const s=document.createElement("span");
     s.className="pet-particle"+(kind==="bubble"?" act-bubble-dot":"");
     s.innerHTML=kind==="bubble"?"":ic(kind==="zzz"?"moon":kind);
     if(kind==="zzz")s.innerHTML='<span class="act-zzz">Z</span>';
-    s.style.left=(30+Math.random()*40)+"%";s.style.bottom=(38+Math.random()*14)+"%";
+    s.style.left=(base+Math.random()*span)+"%";s.style.bottom=(38+Math.random()*14)+"%";
     if(kind==="note")s.style.color="#7fbfa5";
     stage.appendChild(s);
-    const dx=(Math.random()-.5)*90,dy=-(70+Math.random()*90);
-    s.animate([{transform:"translate(0,0) scale(.7)",opacity:0},{opacity:1,offset:.2},
-      {transform:"translate("+dx+"px,"+dy+"px) scale(1.15)",opacity:0}],
-      {duration:1400+Math.random()*900,easing:"ease-out"}).onfinish=()=>s.remove();
+    const dx=(Math.random()-.5)*84,dy=-(72+Math.random()*92),sw=(Math.random()-.5)*44;
+    s.animate([{transform:"translate(0,0) scale(.55) rotate(0deg)",opacity:0},
+      {transform:"translate("+(dx*.35+sw)+"px,"+(dy*.45)+"px) scale(1.02) rotate("+((Math.random()-.5)*36)+"deg)",opacity:1,offset:.38},
+      {transform:"translate("+dx+"px,"+dy+"px) scale(1.14) rotate("+((Math.random()-.5)*64)+"deg)",opacity:0}],
+      {duration:1500+Math.random()*900,easing:"cubic-bezier(.25,.65,.35,1)"}).onfinish=()=>s.remove();
   }
 }
 function wakeMonkey(){
@@ -3307,6 +3498,18 @@ function petAction(id){
   actTimers.push(setTimeout(()=>actCleanup(true),reduced?Math.min(dur,1600):dur));
 }
 
+/* 待机偶尔小跳：两只轮流，动作/睡觉时不打扰 */
+let idleHopFlip=false;
+setInterval(()=>{
+  if(document.hidden||petSleeping)return;
+  const w=document.getElementById("petMonkeyWrap"),sh=document.getElementById("sharkWrap");
+  if(!w||w.className.match(/act-|duo-|bounce|sway|chew/))return;
+  if(sh&&sh.className.match(/shark-duo|shark-bounce/))return;
+  const el=(idleHopFlip&&sh)?sh:w;idleHopFlip=!idleHopFlip;
+  el.classList.remove("idle-hop");void el.offsetWidth;el.classList.add("idle-hop");
+  setTimeout(()=>el.classList.remove("idle-hop"),760);
+},6800);
+
 /* ---- 牙米鲨好友 ---- */
 const SHARK_LINES=["牙米鲨：嘿！我来找小憨猴玩啦","牙米鲨：牙齿亮晶晶，今天也开心","牙米鲨：小憨猴是我最好的朋友",
   "牙米鲨：要一起去游泳吗","牙米鲨：我带了小饼干，分你一半","牙米鲨：嘿嘿，戳我干嘛"];
@@ -3317,9 +3520,14 @@ function friendGain(n){
   const after=friendLevelOf(p.friend.points);
   if(after>before){toast("好友度 Lv."+after+" ★");petSay("牙米鲨：好友度升级啦 Lv."+after+"！",3200);actParticles("heart",8)}
 }
-function sharkTap(){
+function sharkTap(ev){
   const w=document.getElementById("sharkWrap");if(!w)return;
-  w.classList.remove("shark-bounce");void w.offsetWidth;w.classList.add("shark-bounce");
+  w.classList.remove("shark-bounce","tap-l","tap-r");void w.offsetWidth;
+  if(ev&&ev.clientX){const r=w.getBoundingClientRect();
+    w.classList.add(ev.clientX<r.left+r.width/2?"tap-l":"tap-r");
+    setTimeout(()=>w.classList.remove("tap-l","tap-r"),700);}
+  w.classList.add("shark-bounce");
+  setTimeout(()=>w.classList.remove("shark-bounce"),700);
   const pool=friendLevelOf(pet().friend.points)>=3?SHARK_LINES.concat(SHARK_LINES_HI):SHARK_LINES;
   petSay(pool[Math.floor(Math.random()*pool.length)]);
   actParticles("heart",4);
@@ -3348,39 +3556,43 @@ function friendAction(id){
     stage.classList.remove("swimming")},ms));
   friendGain(2);petGain(1,"friend:"+id);
   if(id==="fdance"){
-    wrap.classList.add("act-dance");shark.classList.add("shark-dance");stage.classList.add("dancing");
+    wrap.classList.add("duo-dance");shark.classList.add("shark-duo-dance");stage.classList.add("dancing");
     if(exprUnlocked("laugh"))actTempExpr("laugh");
     petSay("一起跳舞！牙米鲨跟上节奏 ♪",3400);
-    every(()=>{actParticles("note",3);actParticles("star",2)},900);done(6000);
+    every(()=>{actParticles("note",2,"monkey");actParticles("note",2,"shark");actParticles("star",2)},900);done(6000);
   }else if(id==="hug"){
-    wrap.classList.add("act-wave");shark.classList.add("shark-hug");
+    wrap.classList.add("duo-hug");shark.classList.add("shark-duo-hug");
     petSay("抱抱！牙米鲨软软的",3200);
     every(()=>actParticles("heart",5),750);done(3200);
   }else if(id==="gift"){
     if(p.friend.giftDay===todayStr()){petSay("牙米鲨：今天的礼物送过啦，明天再来");return}
     p.friend.giftDay=todayStr();save();
     friendProp(`<svg viewBox="0 0 100 100"><rect x="18" y="42" width="64" height="46" rx="7" fill="#e8a7b8" stroke="#3a241c" stroke-width="4.5"/><rect x="12" y="30" width="76" height="17" rx="7" fill="#c2556b" stroke="#3a241c" stroke-width="4.5"/><path d="M50 30 V88" stroke="#f2c94c" stroke-width="8"/><path d="M50 30 C38 12 20 16 24 27 C27 35 42 33 50 30 C58 33 73 35 76 27 C80 16 62 12 50 30 Z" fill="#f2c94c" stroke="#3a241c" stroke-width="4"/></svg>`,"gift-prop");
-    wrap.classList.add("act-wave");shark.classList.add("shark-bounce");
+    wrap.classList.add("duo-gift");shark.classList.add("shark-duo-gift");
     const coins=5+Math.floor(Math.random()*11);
     setTimeout(()=>{earnCoins(coins,"牙米鲨的礼物",{toast:true});
       petSay("牙米鲨送了礼物："+coins+" 星星币 ★",3400);actParticles("star",8)},700);
     done(3600);
   }else if(id==="picnic"){
     friendProp(`<svg viewBox="0 0 300 90"><defs><pattern id="picnicCheck" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#fffaf2"/><rect width="15" height="15" fill="#f6c6cf"/><rect x="15" y="15" width="15" height="15" fill="#f6c6cf"/></pattern></defs><ellipse cx="150" cy="48" rx="144" ry="38" fill="url(#picnicCheck)" stroke="#3a241c" stroke-width="4"/><circle cx="104" cy="42" r="15" fill="#e8a7b8" stroke="#3a241c" stroke-width="3.5"/><rect x="142" y="26" width="34" height="24" rx="5" fill="#f2c94c" stroke="#3a241c" stroke-width="3.5"/><circle cx="204" cy="44" r="13" fill="#a9d6c2" stroke="#3a241c" stroke-width="3.5"/><path d="M204 31 q3 -9 11 -10" fill="none" stroke="#5f9c84" stroke-width="3.5" stroke-linecap="round"/></svg>`,"picnic-prop");
-    wrap.classList.add("act-bubble");shark.classList.add("shark-bob");
+    wrap.classList.add("duo-picnic");shark.classList.add("shark-duo-picnic");
+    friendProp(`<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="34" fill="#e8c39a" stroke="#3a241c" stroke-width="5"/><circle cx="38" cy="44" r="6" fill="#7b4a35"/><circle cx="60" cy="40" r="5" fill="#7b4a35"/><circle cx="54" cy="64" r="6" fill="#7b4a35"/><circle cx="36" cy="64" r="4.5" fill="#7b4a35"/></svg>`,"snack-prop");
+    if(exprUnlocked("laugh"))actTempExpr("laugh");
     petSay("野餐啦！牙米鲨带了小饼干",3400);
     every(()=>actParticles("heart",2),1300);done(6000);
   }else if(id==="swim"){
     stage.classList.add("swimming");
-    wrap.classList.add("act-bubble");shark.classList.add("shark-swim");
+    wrap.classList.add("duo-swim");shark.classList.add("shark-duo-swim");
+    const ring1=friendProp("","splash-ring");if(ring1)ring1.style.left="16%";
+    const ring2=friendProp("","splash-ring r2");if(ring2)ring2.style.left="62%";
     petSay("游泳游泳，牙米鲨是教练",3400);
-    every(()=>{actParticles("bubble",5)},700);done(6000);
+    every(()=>{actParticles("bubble",3,"shark");actParticles("bubble",2,"monkey")},700);done(6000);
   }else if(id==="duet"){
-    wrap.classList.add("act-sing");shark.classList.add("shark-bob");
+    wrap.classList.add("duo-duet");shark.classList.add("shark-duo-duet");
     actProp(`<svg viewBox="0 0 640 582"><g transform="rotate(22 478 420)"><rect x="464" y="408" width="28" height="92" rx="13" fill="#7b5a50" stroke="#3a241c" stroke-width="7"/><circle cx="478" cy="372" r="42" fill="#a9d6c2" stroke="#3a241c" stroke-width="7"/><path d="M446 358 q32 16 64 0 M444 380 q34 16 68 0" fill="none" stroke="#5f9c84" stroke-width="6"/></g></svg>`);
     friendProp(`<svg viewBox="0 0 100 100"><g transform="rotate(-22 50 50)"><rect x="42" y="44" width="15" height="46" rx="7" fill="#7b5a50" stroke="#3a241c" stroke-width="4"/><circle cx="50" cy="32" r="21" fill="#f6c6cf" stroke="#3a241c" stroke-width="4"/><path d="M34 26 q16 8 32 0 M33 36 q17 8 34 0" fill="none" stroke="#c2556b" stroke-width="3.4"/></g></svg>`,"mic-prop");
     petSay("双人合唱开始 ♪ 啦啦啦",3400);
-    every(()=>actParticles("note",4),900);done(6000);
+    {let turn=0;every(()=>actParticles("note",3,(turn++%2)?"shark":"monkey"),1050);}done(6000);
   }
 }
 function petSceneHTML(now,cd,outfits){
@@ -3756,13 +3968,14 @@ async function petPhotoCard(){
   }
   const monkeyImg=new Image();
   await new Promise((res,rej)=>{monkeyImg.onload=res;monkeyImg.onerror=rej;monkeyImg.src=exprSrc()});
-  const mw=560,mh=mw*582/640,mx=(W-mw)/2,my=H*.78-mh+30;
+  const hasFriend=!!(p.friend&&p.friend.invited);
+  const mw=hasFriend?432:560,mh=mw*582/640,mx=hasFriend?52:(W-mw)/2,my=H*.78-mh+30;
   ctx.drawImage(monkeyImg,mx,my,mw,mh);
   if(p.friend&&p.friend.invited){
     const sharkImg=new Image();
     await new Promise(res=>{sharkImg.onload=res;sharkImg.onerror=res;sharkImg.src=SHARK_SRC});
-    const sw2=300,sh2=sw2*460/480;
-    ctx.drawImage(sharkImg,W-sw2-56,H*.78-sh2+30,sw2,sh2);
+    const sw2=388,sh2=sw2*460/480;
+    ctx.drawImage(sharkImg,W-sw2-48,H*.78-sh2+30,sw2,sh2);
   }
   const wrap=document.getElementById("petMonkeyWrap");
   if(wrap)for(const svg of wrap.querySelectorAll("svg")){
@@ -3808,7 +4021,7 @@ document.addEventListener("pointerdown",e=>{
     document.addEventListener("pointerup",up);
     return;
   }
-  if(e.target.closest("#sharkStage")){sharkTap();return}
+  if(e.target.closest("#sharkStage")){sharkTap(e);return}
   const stageEl=e.target.closest("#petStage");
   if(!stageEl)return;
   let longPressed=false;
@@ -3817,7 +4030,7 @@ document.addEventListener("pointerdown",e=>{
     clearTimeout(timer);
     document.removeEventListener("pointerup",up);
     document.removeEventListener("pointercancel",up);
-    if(!longPressed)petTap();
+    if(!longPressed)petTap(e);
   };
   document.addEventListener("pointerup",up);
   document.addEventListener("pointercancel",up);
