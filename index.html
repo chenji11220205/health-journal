@@ -1274,9 +1274,9 @@ body.dark .fan-tag-check:has(input:checked){background:#5a3540;color:#f3c3d0}
 /* ===== 双人大小平衡 + 自然动作（呼吸/挤压拉伸/错峰/弧线） ===== */
 #petStage{transition:left .5s cubic-bezier(.34,1.3,.64,1),transform .34s cubic-bezier(.34,1.4,.64,1)}
 #petMonkeyWrap>span{transition:width .5s cubic-bezier(.34,1.3,.64,1)}
-.room-stage.friend-on #petStage{left:24.6%}
-.room-stage.friend-on #petMonkeyWrap>span{width:min(128px,33vw)!important}
-#sharkStage{right:6px;bottom:6px;width:min(140px,36vw);transition:width .5s cubic-bezier(.34,1.3,.64,1);
+.room-stage.friend-on #petStage{left:26%}
+.room-stage.friend-on #petMonkeyWrap>span{width:min(140px,36vw)!important}
+#sharkStage{right:5px;bottom:6px;width:min(140px,36vw);transition:width .5s cubic-bezier(.34,1.3,.64,1);
   animation:sharkEnter .65s cubic-bezier(.34,1.45,.64,1)}
 @keyframes sharkEnter{0%{transform:translateX(46px) translateY(6px) scale(.92);opacity:0}
   60%{transform:translateX(-4px) translateY(-7px) scale(1.02);opacity:1}
@@ -1286,7 +1286,8 @@ body.dark .fan-tag-check:has(input:checked){background:#5a3540;color:#f3c3d0}
 @keyframes sharkIdle{0%,100%{transform:translateY(0) rotate(-1.6deg) scale(1,1)}
   50%{transform:translateY(-5px) rotate(1.6deg) scale(1.01,1.015)}}
 #petMonkeyWrap{animation:idleBreathe 3.6s ease-in-out infinite}
-#sharkWrap{animation:sharkIdle 3.1s ease-in-out .4s infinite}
+#sharkWrap{display:block;width:100%;animation:sharkIdle 3.1s ease-in-out .4s infinite}
+#sharkWrap>span{display:block;width:100%}
 @keyframes idleHop{0%,100%{transform:scale(1,1) translateY(0)}
   30%{transform:scale(1.05,.92) translateY(3px)}
   58%{transform:scale(.97,1.05) translateY(-10px)}
@@ -1452,6 +1453,82 @@ body.dark .fan-tag-check:has(input:checked){background:#5a3540;color:#f3c3d0}
 @media (prefers-reduced-motion:reduce){
   #petMonkeyWrap,#sharkWrap,#sharkStage,.pet-bubble,.snack-prop,.splash-ring,.mic-prop,.gift-prop{animation:none!important;transition:none}
 }
+
+/* ===== 弹窗表单排版统一（标签/输入/标签chips/评分/吸底按钮） ===== */
+#sheet{box-sizing:border-box;max-height:92dvh;padding:20px 18px 0;scroll-padding-bottom:96px}
+#sheet h3{display:flex;align-items:center;gap:7px;line-height:1.35;margin:0 0 14px}
+#sheet h3 .hic{flex:0 0 auto}
+#sheet .muted{line-height:1.6}
+#sheet label:not(.btn):not(.fan-tag-check){display:block;font-size:13px;line-height:1.4;color:var(--muted);margin:14px 0 6px;text-align:left}
+#sheet h3+label:not(.btn),#sheet .fan-form>label:first-child{margin-top:2px}
+#sheet input:not([type="checkbox"]):not([type="file"]),#sheet select,#sheet textarea{
+  box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;border-radius:16px;
+  border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:15px}
+#sheet input:not([type="checkbox"]):not([type="file"]),#sheet select{height:44px;min-height:44px;padding:0 12px}
+#sheet textarea{min-height:84px;padding:11px 12px;line-height:1.55;resize:vertical}
+#sheet select{-webkit-appearance:none;appearance:none;padding-right:38px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%237b5a50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;background-size:14px}
+#sheet input[type="date"]{text-align:center;padding:0 10px}
+#sheet .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#sheet .grid2>*{min-width:0}
+#sheet .grid2 label:not(.btn):not(.fan-tag-check){margin-top:14px}
+#sheet .row{gap:10px}
+#sheet .chips{display:flex;flex-wrap:wrap;overflow:visible;padding:0;gap:8px}
+#sheet .chips .chip{flex:1 1 28%;min-width:0;height:42px;min-height:42px;border-radius:16px;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;white-space:nowrap}
+#sheet .quick-group{margin:14px 0 8px}
+#sheet .quick-group:first-of-type{margin-top:2px}
+#sheet .fan-form{display:block}
+#sheet .fan-tag-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+#sheet label.fan-tag-check{position:relative;display:flex!important;align-items:center;justify-content:center;
+  height:42px;min-height:42px;margin:0!important;padding:0 4px;border-radius:16px;text-align:center;
+  font-size:13.5px;line-height:1;white-space:nowrap;overflow:hidden}
+#sheet label.fan-tag-check input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.fan-rating{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.fan-rating button{height:42px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);
+  color:#d8c8c2;font-family:inherit;font-size:21px;line-height:1;cursor:pointer;padding:0;
+  display:flex;align-items:center;justify-content:center;min-width:0}
+.fan-rating button.on{background:#f7dbe3;border-color:#e8a7b8;color:#c2556b}
+body.dark .fan-rating button.on{background:#5a3540;color:#f3c3d0}
+.sheet-footer{position:sticky;bottom:0;z-index:5;display:flex;flex-direction:column;gap:10px;
+  margin:16px -18px 0;padding:12px 18px calc(16px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(255,250,242,0),var(--cream) 22%)}
+body.dark .sheet-footer{background:linear-gradient(180deg,rgba(43,34,31,0),var(--cream) 22%)}
+#sheet .sheet-footer>.btn,#sheet .sheet-footer>label.btn,#sheet .sheet-footer .btn-grid .btn{
+  width:100%;height:48px;min-height:48px;margin:0!important;border-radius:16px;font-size:15px;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+.sheet-footer>.btn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.sheet-footer>.row{margin:0}
+#sheet .sheet-footer>.row>.btn{flex:1 1 0;min-width:0;height:48px;min-height:48px;margin:0!important;border-radius:16px}
+#sheet>.btn:last-child,#sheet>label.btn:last-child{margin-bottom:calc(16px + env(safe-area-inset-bottom))}
+@media (max-width:380px){
+  #sheet{padding-left:16px;padding-right:16px}
+  .sheet-footer{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  #sheet label.fan-tag-check{font-size:13px;padding:0 2px}
+}
+
+/* ===== 全站锚点栏 + 打卡原地更新排版 ===== */
+.anchor-bar{position:sticky;top:8px;z-index:30;display:flex;flex-wrap:wrap;gap:8px;
+  margin:0 0 14px;padding:8px;border-radius:18px;background:rgba(255,250,242,.92);
+  border:1.5px solid var(--line);box-shadow:0 6px 18px rgba(123,90,80,.12);backdrop-filter:blur(8px)}
+body.dark .anchor-bar{background:rgba(43,34,31,.92)}
+.anchor-bar button{flex:1 1 var(--ab,21%);min-width:0;height:42px;min-height:42px;border-radius:16px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--choco);font-family:inherit;
+  font-size:13px;font-weight:600;cursor:pointer;padding:0 4px;white-space:nowrap;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.anchor-bar button:active{background:var(--mint);border-color:var(--mint2);color:var(--choco-dark)}
+.anchor-bar button .hic{width:15px;height:15px;flex:0 0 auto}
+section.card,section.scene,.fan-sec{scroll-margin-top:128px}
+.checklist{grid-auto-rows:48px;gap:9px}
+.check-item{height:48px;min-height:48px;padding:0 10px;gap:7px;border-radius:16px;overflow:hidden}
+.check-item:nth-child(n+5){grid-column:span 2}
+.check-item span:last-child{font-size:13.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.daily-toggle-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.daily-toggle-row .chip{width:100%;height:48px;min-height:48px;border-radius:16px;font-size:14.5px;
+  display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px}
+.status-save{width:100%;height:48px;min-height:48px;border-radius:16px;margin-top:12px;font-size:15px}
+@media (max-width:380px){.anchor-bar button{font-size:12.5px;padding:0 2px}.check-item span:last-child{font-size:13px}}
 </style>
 
 </head>
@@ -1631,6 +1708,10 @@ function save(){
   try{ localStorage.setItem(KEY,JSON.stringify(S)); return true; }
   catch(e){ toast("存储空间不足，先导出备份再删几张照片吧"); return false; }
 }
+let saveTimer=null;
+function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{saveTimer=null;save()},280)}
+window.addEventListener("beforeunload",()=>{if(saveTimer){clearTimeout(saveTimer);save()}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&saveTimer){clearTimeout(saveTimer);saveTimer=null;save()}});
 const dailyOf=d=>S.daily[d]||(S.daily[d]={});
 let toastTimer=null;
 function toast(msg){
@@ -1660,7 +1741,8 @@ function renderNav(){
     `<button class="nav-btn ${tab===t[0]?"on":""}" data-action="tab" data-tab="${t[0]}">
        <span class="ico">${t[1]}</span>${t[2]}</button>`).join("");
 }
-function render(){
+function render(keepScroll){
+  const keepY=keepScroll?window.scrollY:0;
   document.body.classList.toggle("dark",!!S.settings.dark);
   document.body.dataset.view=tab==="health"?("health-"+healthTab):tab;
   renderNav();
@@ -1682,11 +1764,15 @@ function render(){
     if(pt){const svg=document.getElementById("weightChart"),r=svg.getBoundingClientRect();
       chartScrub(r.left+chartX(pt.d)/CHART_W*r.width);}
   }
-  window.scrollTo(0,0);
+  window.scrollTo(0,keepY);
 }
 function head(title,en,gear,wm){
   return `<div class="page-head">${wm?`<span class="wm" aria-hidden="true">${wm}</span>`:""}<div><h1>${title}</h1><div class="en hand">${en}</div></div>
     ${gear?`<button class="gear" data-action="settings" aria-label="设置"><svg class="nav-ico" viewBox="0 0 32 32" aria-hidden="true"><rect class="fl" x="14.1" y="3.2" width="3.8" height="5.4" rx="1.6" transform="rotate(0 16 16)"/><rect class="fl" x="14.1" y="3.2" width="3.8" height="5.4" rx="1.6" transform="rotate(45 16 16)"/><rect class="fl" x="14.1" y="3.2" width="3.8" height="5.4" rx="1.6" transform="rotate(90 16 16)"/><rect class="fl" x="14.1" y="3.2" width="3.8" height="5.4" rx="1.6" transform="rotate(135 16 16)"/><rect class="fl" x="14.1" y="3.2" width="3.8" height="5.4" rx="1.6" transform="rotate(180 16 16)"/><rect class="fl" x="14.1" y="3.2" width="3.8" height="5.4" rx="1.6" transform="rotate(225 16 16)"/><rect class="fl" x="14.1" y="3.2" width="3.8" height="5.4" rx="1.6" transform="rotate(270 16 16)"/><rect class="fl" x="14.1" y="3.2" width="3.8" height="5.4" rx="1.6" transform="rotate(315 16 16)"/><circle class="mint" stroke="currentColor" stroke-width="2.2" cx="16" cy="16" r="7.6"/><path class="star" d="M16 12.4 L17.152 14.847999999999999 L19.6 15.352 L17.62 17.008 L18.232 19.6 L16 17.98 L13.768 19.6 L14.379999999999999 17.008 L12.4 15.352 L14.847999999999999 14.847999999999999 Z"/></svg></button>`:""}</div>`;
+}
+function anchorBar(items){
+  return `<nav class="anchor-bar" style="--ab:${items.length>4&&items.length<=6?"30%":"21%"}" aria-label="本页导航">${items.map(x=>
+    `<button data-action="anchor-jump" data-target="${x[0]}">${ic(x[1])}${x[2]}</button>`).join("")}</nav>`;
 }
 function progressBar(pct,cls){
   const total=12,fill=Math.round(Math.max(0,Math.min(100,pct))/100*total);
@@ -2063,8 +2149,10 @@ function viewHome(){
   const due=S.cards.filter(c=>c.due<=t).length;
   const outfits=OUTFITS.map(o=>{const un=outfitUnlocked(o[0]);
     return `<button class="chip ${S.settings.outfit===o[0]?"on":""} ${un?"":"locked"}" data-action="outfit" data-v="${o[0]}"><span class="chip-main">${un?ic(o[1]):ic("lock")}${o[2]}</span>${un?"":`<small>${o[3]}币</small>`}</button>`}).join("");
-  return head(`<span class="tm">小憨猴</span><span class="tb">的生活</span><span class="tp">事务所</span><span class="mint-pill">mint</span>`,"mint choco journal",true,"chocolate")+petSceneHTML(now,cd,outfits)+playCardsHTML()+`
-  <section class="card ticket"><span class="corner">★</span>
+  return head(`<span class="tm">小憨猴</span><span class="tb">的生活</span><span class="tp">事务所</span><span class="mint-pill">mint</span>`,"mint choco journal",true,"chocolate")
+  +anchorBar([["petScene","fox","小屋"],["homeProgress","check","今日进度"],["homeNote","letter","每日小纸条"],["gameCard","star","乐园小游戏"],["decoCard","bow","装扮小屋"]])
+  +petSceneHTML(now,cd,outfits)+playCardsHTML()+`
+  <section class="card ticket" id="homeProgress"><span class="corner">★</span>
     <h2>今日进度</h2><div class="en hand">today</div>
     <div class="grid3" style="margin-top:12px">
       <button class="prog-stat" data-action="prog-open" data-kind="health" aria-label="看健康打卡明细">
@@ -2076,7 +2164,7 @@ function viewHome(){
     </div>
     <div style="margin-top:8px">${progressBar((p.healthTotal+p.taskTotal)?(p.healthDone+p.taskDone)/(p.healthTotal+p.taskTotal)*100:0,"mint")}</div>
   </section>
-  <section class="card stamp-frame"><span class="corner">${ic("bow")}</span>
+  <section class="card stamp-frame" id="homeNote"><span class="corner">${ic("bow")}</span>
     <h2>每日小纸条</h2><div class="en hand">a note for you</div>
     <div id="noteSlip" class="note-slip" style="margin:12px 0">点下面抽一张，今天也要好好生活 ♪</div>
     <div class="row">
@@ -2371,12 +2459,7 @@ function viewFat(){
     `<div class="item"><div class="main"><div class="title">${ic("food")} ${ds.slice(5).replace("-","/")} 周六 · ${FREE_MEALS[ds]}</div>
      <div class="sub">${ds===t?"就是今天，好好吃":ds<t?"已过去":"还有 "+diffDays(t,ds)+" 天"}</div></div></div>`).join("");
   return `
-  <div class="anchor-row">
-    <button data-action="health-jump" data-target="health-today">${ic("pin")} 今日</button>
-    <button data-action="health-jump" data-target="health-plan">${ic("calendar")} 52天计划</button>
-    <button data-action="health-jump" data-target="health-chart">${ic("chart")} 曲线对照</button>
-    <button data-action="health-jump" data-target="health-stage">${ic("flag")} 阶段评估</button>
-  </div>
+  ${anchorBar([["health-today","pin","今日"],["health-check","check","打卡清单"],["health-plan","calendar","52天计划"],["health-chart","chart","曲线对照"],["health-stage","flag","阶段评估"]])}
   <section class="card choco-bar star-row" id="health-today"><span class="corner">★</span>
     <h2>体重</h2><div class="en hand">weight · 52-day plan</div>
     <div class="grid3" style="margin-top:10px">
@@ -2396,12 +2479,12 @@ function viewFat(){
     <button class="btn ghost" data-action="goal-settings">改起点 / 目标</button></div>
     ${hist?`<details class="fold"><summary>历史体重（最近8条，可删）</summary>${hist}</details>`:""}
   </section>
-  <section class="card calendar-card"><span class="corner">♪</span>
-    <h2>每日打卡清单</h2><div class="en hand">daily checklist · ${checkDone}/7</div>
+  <section class="card calendar-card" id="health-check"><span class="corner">♪</span>
+    <h2>每日打卡清单</h2><div class="en hand">daily checklist · <span id="checkCount">${checkDone}</span>/7</div>
     <div style="margin:10px 0">${calendarHTML("health",dots)}</div>
     <p class="muted">${sel} ${sel===t?"（今天）":""} · 点日期切换，下面勾的是这一天的清单</p>
     <div class="checklist">${checkHTML}</div>
-    <div class="row wrap" style="margin-top:12px">
+    <div class="daily-toggle-row">
       <button class="chip ${d.diet?"on":""}" id="dietChip" data-action="toggle-daily" data-k="diet">${ic("salad")} 饮食达标</button>
       <button class="chip ${d.exercise?"on":""}" id="exerciseChip" data-action="toggle-daily" data-k="exercise">${ic("walk")} 运动了</button>
     </div>
@@ -2410,7 +2493,7 @@ function viewFat(){
       <div><label>饮水 杯</label><input type="number" step="1" inputmode="numeric" id="stWater" value="${d.water==null?"":d.water}"></div>
       <div><label>步数</label><input type="number" step="100" inputmode="numeric" id="stSteps" value="${d.steps==null?"":d.steps}"></div>
     </div>
-    <button class="btn mint" data-action="save-status">保存 ${sel===t?"今日":"该日"}状态</button>
+    <button class="btn mint status-save" data-action="save-status">保存 ${sel===t?"今日":"该日"}状态</button>
   </section>
   <section class="card" id="health-plan"><span class="corner">${ic("calendar")}</span>
     <h2>52天减肥计划</h2><div class="en hand">2026.11.30 — 2027.01.20</div>
@@ -2472,17 +2555,17 @@ function viewPeriod(){
   const symptoms=["腹痛","腰酸","头痛","疲倦","情绪低落","长痘","食欲变化"];
   const symChips=symptoms.map(s=>`<button class="chip ${rec&&rec.symptoms&&rec.symptoms.includes(s)?"on":""}"
      data-action="toggle-symptom" data-v="${s}">${s}</button>`).join("");
-  return `
-  <section class="card blush calendar-card"><span class="corner">${ic("moon")}</span>
+  return anchorBar([["periodCal","calendar","日历"],["periodFeel","heart","感受"],["periodPred","star","预测"]])+`
+  <section class="card blush calendar-card" id="periodCal"><span class="corner">${ic("moon")}</span>
     <h2>经期日历</h2><div class="en hand">period calendar</div>
     <div style="margin:10px 0">${calendarHTML("period",()=>[],ds=>S.period[ds]?"period":"")}</div>
     <p class="muted">点日期选中，再点下面按钮标记 / 取消经期日。粉色就是经期。</p>
     <button class="btn ${rec?"ghost":""}" data-action="toggle-period">${rec?"取消 "+sel+" 的经期标记":"把 "+sel+" 标为经期日"}</button>
-    ${pred?`<p style="margin-top:14px">平均周期 <strong>${pred.avg}</strong> 天 · 平均持续 <strong>${pred.dur}</strong> 天<br>
+    ${pred?`<p id="periodPred" style="margin-top:14px">平均周期 <strong>${pred.avg}</strong> 天 · 平均持续 <strong>${pred.dur}</strong> 天<br>
       预计下次：<strong>${pred.next}</strong> 前后（仅供参考）</p>`
-      :`<p class="muted" style="margin-top:14px">记录满两个完整周期后，这里会自动预测下次日期。已记录 ${periodStarts().length} 次开始。</p>`}
+      :`<p class="muted" id="periodPred" style="margin-top:14px">记录满两个完整周期后，这里会自动预测下次日期。已记录 ${periodStarts().length} 次开始。</p>`}
   </section>
-  <section class="card blush"><span class="corner">★</span>
+  <section class="card blush" id="periodFeel"><span class="corner">★</span>
     <h2>${sel} 的感受</h2><div class="en hand">how do you feel</div>
     <p class="muted">症状（可多选，先标记经期日再选）</p>
     <div class="symptom-grid">${symChips}</div>
@@ -2538,8 +2621,7 @@ const FAN_FIC_TAGS=["甜文","虐文","日常","校园","娱乐圈","ABO","其�
 const fanTypeOf=(scope,type)=>(FAN_TYPES[scope]||[]).find(x=>x[0]===type)||[type,type,"#b8a6d8"];
 const fanRecs=scope=>S.fandom.filter(f=>f.scope===scope);
 const fanHearts=n=>n?`<span class="fan-hearts">${"♥".repeat(Math.min(5,n))}${"♡".repeat(5-Math.min(5,n))}</span>`:"";
-function fanRender(){const y=window.scrollY;save();render();window.scrollTo(0,y);
-  const c=document.getElementById("fandomCard");if(c&&y===0)c.scrollIntoView({block:"start"});}
+function fanRender(){save();render(true);}
 function fanDots(scope){
   return ds=>{
     const seen=[];
@@ -2638,7 +2720,7 @@ function fandomCardHTML(){
       const moments=recs.filter(f=>f.type==="moment").sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
       const imps=recs.filter(f=>f.type==="important").sort((a,b)=>a.date.localeCompare(b.date));
       const merch=recs.filter(f=>f.type==="merch").sort((a,b)=>b.date.localeCompare(a.date));
-      extra=`<div class="fan-sec">${ic("heart")} 心动瞬间收藏</div>
+      extra=`<div class="fan-sec" id="fanCollect">${ic("heart")} 心动瞬间收藏</div>
         ${fanListHTML(moments,"还没有心动瞬间，记下让你心跳漏拍的那一幕吧")}
         <div class="fan-sec">${ic("cake")} 重要日子</div>
         ${fanListHTML(imps,"生日、纪念日、演出日，都可以记在这里倒数")}
@@ -2657,11 +2739,11 @@ function fandomCardHTML(){
             return list.length?`<div class="fan-group">${st}（${list.length}）</div>${fanListHTML(list,"")}`:"";
           }).join("")||`<div class="empty">书架还是空的，看到想嗑的文先记下来排队</div>`
         :fanListHTML(fics.filter(f=>(f.status||"想看")===fanFicFilter),"这个状态下还没有 CP 文");
-      extra=`<div class="fan-sec">${ic("book")} CP文书架</div>
+      extra=`<div class="fan-sec" id="fanFic">${ic("book")} CP文书架</div>
         <div class="fan-shelf-note">共 ${fics.length} 本 · 本月看完 ${ficMonthDone} 本 · 想看的排队，在看的追更，看完一键打卡</div>
         <div class="fan-chips">${ficChips}</div>
         ${ficShelf}
-        <div class="fan-sec">${ic("heart")} 名场面时间线</div>
+        <div class="fan-sec" id="fanTimeline">${ic("heart")} 名场面时间线</div>
         ${fanListHTML(candies,"还没有糖点，同框、互动、同款都算糖")}
         <div class="fan-sec">${ic("pencil")} 嗑糖日记</div>
         ${fanListHTML(diary,"每天一句话，记录今天嗑到了什么")}`;
@@ -2682,10 +2764,10 @@ function fandomCardHTML(){
           <div class="cap">${x.date.slice(5)} ${esc(x.caption||"")}</div></div>`).join("")}</div>`:""})()}
     <button class="btn mint fan-add" data-action="fan-add">＋ 给 ${selDay.life}${selDay.life===t?"（今天）":""} 记一笔追星记录</button>
     <p class="muted" style="margin-top:6px">日期在上方统一日历里选，日常和追星共用一个日历。</p>
-    <div class="fan-sec">${ic("star")} 今日营业打卡</div>
-    <p class="muted">他${cp?"们":""}今天营业了吗？点一下打卡，再点一次取消。连续营业 ${fanStreak(scope)} 天。</p>
+    <div class="fan-sec" id="fanBiz">${ic("star")} 今日营业打卡</div>
+    <p class="muted">他${cp?"们":""}今天营业了吗？点一下打卡，再点一次取消。连续营业 <span data-biz-streak>${fanStreak(scope)}</span> 天。</p>
     <div class="fan-chips">${bizToday}</div>
-    <div class="fan-sec">${ic("books")} 考古清单（想看 / 在看）</div>
+    <div class="fan-sec" id="fanBacklog">${ic("books")} 考古清单（想看 / 在看）</div>
     ${fanListHTML(backlog,cp?"双人物料都补完啦":"物料都补完啦，考古进度满分")}
     <div class="fan-sec">${ic("news")} 全部记录</div>
     <input type="search" id="fanSearch" placeholder="搜索标题 / 备注…" value="${esc(fanQuery)}">
@@ -2728,9 +2810,13 @@ function openFanSheet(scope,type,rec,date){
       `<label class="fan-tag-check"><input type="checkbox" name="fanTag" value="${tg}" ${curTags.includes(tg)?"checked":""}>${tg}</label>`).join("")}</div>
     <label>原文链接（粘贴微博/LOFTER链接，可空）</label><input type="text" inputmode="url" id="fanLink" placeholder="粘贴原文链接，如 https://weibo.com/…" value="${esc(r.link||"")}">`;
   }
-  if(type==="biz")fields+=`<label>营业类型</label>${sel("fanBizType",FAN_BIZ[scope],r.bizType||FAN_BIZ[scope][0])}`;
+  if(type==="biz")fields+=`<label>营业类型</label>${sel("fanBizType",FAN_BIZ[scope],r.bizType||FAN_BIZ[scope][0])}
+    <label>微博链接（粘贴微博链接，可空）</label>
+    <input type="text" inputmode="url" id="fanLink" placeholder="粘贴微博链接，如 https://weibo.com/…" value="${esc(r.link||"")}">`;
   if(type==="candy")fields+=`<label>糖点类型</label>${sel("fanCat",["同框","互动","同款","舞台","其他"],r.cat||"同框")}`;
   if(type==="moment"||type==="candy")fields+=`<label>链接（粘贴微博链接，可空）</label>
+    <input type="text" inputmode="url" id="fanLink" placeholder="粘贴微博链接，如 https://weibo.com/…" value="${esc(r.link||"")}">`;
+  if(type==="important")fields+=`<label>相关链接（粘贴微博链接，可空）</label>
     <input type="text" inputmode="url" id="fanLink" placeholder="粘贴微博链接，如 https://weibo.com/…" value="${esc(r.link||"")}">`;
   if(type==="merch"){pendingFanImg=r.img||"";
     fields+=`<label>周边图片</label><div id="fanImgBox">${pendingFanImg
@@ -2743,10 +2829,15 @@ function openFanSheet(scope,type,rec,date){
     </div>
     <div class="grid2"><div><label>价格 ¥（可空）</label>
     <input type="number" inputmode="decimal" id="fanPrice" value="${esc(r.price||"")}"></div>
-    <div><label>状态</label>${sel("fanOwned",["已拥有","想拥有"],r.owned===false?"想拥有":"已拥有")}</div></div>`;}
-  if(["material","moment","candy","cpfic"].includes(type))
-    fields+=`<label>${type==="candy"?"糖度":type==="cpfic"?"评分":"心动评分"}（0-5）</label>
-      ${sel("fanRating",["0","1","2","3","4","5"],String(r.rating||0))}`;
+    <div><label>状态</label>${sel("fanOwned",["已拥有","想拥有"],r.owned===false?"想拥有":"已拥有")}</div></div>
+    <label>购买链接（粘贴微博/店铺链接，可空）</label>
+    <input type="text" inputmode="url" id="fanLink" placeholder="粘贴购买链接，如 https://weibo.com/…" value="${esc(r.link||"")}">`;}
+  if(["material","moment","candy","cpfic"].includes(type)){
+    const rating=Math.max(0,Math.min(5,Number(r.rating)||0));
+    fields+=`<label>${type==="candy"?"糖度":type==="cpfic"?"评分":"心动评分"}（点爱心，0-5）</label>
+      <input type="hidden" id="fanRating" value="${rating}">
+      <div class="fan-rating" role="radiogroup" aria-label="评分">${[1,2,3,4,5].map(n=>
+        `<button type="button" class="${n<=rating?"on":""}" data-action="fan-rating" data-v="${n}" aria-label="${n} 分">♥</button>`).join("")}</div>`;}
   fields+=`<label>${type==="cpfic"?"备注 / 名场面摘录（可空）":type==="merch"?"备注（可空）":"备注"+(type==="diary"?"（一句话嗑糖日记）":"（可空）")}</label>
     <textarea id="fanNote" placeholder="${type==="diary"?"今天嗑到了…":type==="cpfic"?"摘一句最戳的，或者写下读后感…":"写点什么…"}">${esc(r.note||"")}</textarea>`;
   openSheet(`<h3>${ic(cp?"heart":"fox")} ${rec?"编辑":"新增"}${tp[1]}</h3>
@@ -2806,7 +2897,7 @@ function viewLife(){
   ].slice(0,12);
   const fanDayRecs=S.fandom.filter(f=>f.date===sel)
     .sort((a,b)=>String(b.id).localeCompare(String(a.id)));
-  const unifiedCal=`<section class="card calendar-card"><span class="corner">★</span>
+  const unifiedCal=`<section class="card calendar-card" id="lifeCal"><span class="corner">★</span>
     <h2>生活日历</h2><div class="en hand">one calendar · daily + fandom</div>
     <div style="margin:10px 0">${calendarHTML("life",dayDots)}</div>
     <div class="fan-legend">
@@ -2826,9 +2917,14 @@ function viewLife(){
     <button class="fan-tab life-tab ${lifeTab==="daily"?"on":""}" data-action="life-tab" data-v="daily">${ic("flower")} 日常生活</button>
     <button class="fan-tab life-tab fan ${lifeTab==="fandom"?"on":""}" data-action="life-tab" data-v="fandom">${ic("fox")} 追星生活</button>
   </div>`;
-  if(lifeTab==="fandom")
-    return head(`<span class="brk">【</span><span class="tm">生</span><span class="tb">活</span><span class="brk">】</span>`,"life records",false,"simple days")+unifiedCal+lifeTabs+fandomCardHTML();
-  return head(`<span class="brk">【</span><span class="tm">生</span><span class="tb">活</span><span class="brk">】</span>`,"life records",false,"simple days")+unifiedCal+lifeTabs+`
+  const lifeHead=head(`<span class="brk">【</span><span class="tm">生</span><span class="tb">活</span><span class="brk">】</span>`,"life records",false,"simple days");
+  if(lifeTab==="fandom"){
+    const fanAnchors=fanTab==="cp"
+      ?[["lifeCal","calendar","日历"],["fanBiz","star","营业"],["fanBacklog","books","补物料"],["fanTimeline","heart","糖点"],["fanFic","book","CP文书架"]]
+      :[["lifeCal","calendar","日历"],["fanBiz","star","营业"],["fanBacklog","books","补物料"],["fanCollect","heart","收藏"]];
+    return lifeHead+anchorBar(fanAnchors)+unifiedCal+lifeTabs+fandomCardHTML();
+  }
+  return lifeHead+anchorBar([["lifeCal","calendar","日历"],["countdownCard","clock","倒计时"],["moodCard","flower","心情"],["photoCard","camera","照片"],["worryCard","mailbox","烦恼"],["capsuleCard","letter","胶囊"],["anniCard","cake","纪念日"],["magazineCard","news","杂志"]])+unifiedCal+lifeTabs+`
   <section class="card"><span class="corner">${ic("pencil")}</span>
     <h2>搜日常记录</h2><div class="en hand">search daily</div>
     <input type="search" id="lifeSearch" placeholder="搜心情 / 照片 / 胶囊 / 纪念日 / 倒计时…" value="${esc(lifeQuery)}" style="margin-top:10px">
@@ -2901,7 +2997,7 @@ function viewLife(){
     </div>
     <p class="muted">本月日常累计 ¥${monthSpend.toFixed(0)}。追星花费 ¥${fanSpendMonth(ym).toFixed(0)} 在追星生活单独算，不重复计。</p>
   </section>
-  <section class="card ticket"><span class="corner">${ic("news")}</span>
+  <section class="card ticket" id="magazineCard"><span class="corner">${ic("news")}</span>
     <h2>${Number(ym.slice(5))} 月生活杂志</h2><div class="en hand">monthly magazine · 自动生成</div>
     ${magazineHTML(ym)}
   </section>`;
@@ -2964,8 +3060,8 @@ function viewStudyToday(){
       <div class="sub">${d.date} · ${left>0?"还有 "+left+" 天":left===0?"就是今天":"已过 "+(-left)+" 天"}</div></div>
       <button class="icon-btn" data-action="del-deadline" data-id="${d.id}">${ic("trash")}</button></div>`}).join("");
   const cl=S.continueLearn;
-  return `
-  <section class="card"><span class="corner">★</span>
+  return anchorBar([["studyReview","card","复习"],["studyTasks","check","任务"],["studyContinue","book","继续学习"],["timerCard","clock","计时"],["studyDeadlines","flag","截止日"]])+`
+  <section class="card" id="studyReview"><span class="corner">★</span>
     <h2>复习队列</h2><div class="en hand">due today</div>
     <div class="grid2" style="margin-top:10px">
       <button class="shortcut" data-action="study-tab" data-v="concept"><span class="ico">${ic("card")}</span>概念待复习 ${dueCards("concept").length} 张</button>
@@ -2973,7 +3069,7 @@ function viewStudyToday(){
     </div>
     <p class="muted">今天已学习 ${S.studyLog[t]||0} 分钟</p>
   </section>
-  <section class="card"><span class="corner">♪</span>
+  <section class="card" id="studyTasks"><span class="corner">♪</span>
     <h2>今日任务</h2><div class="en hand">today's tasks</div>
     ${taskHTML||`<div class="empty">今天还没有任务，加一个吧</div>`}
     <div class="row" style="margin-top:10px">
@@ -2981,7 +3077,7 @@ function viewStudyToday(){
       <button class="btn mint" data-action="add-task">添加</button>
     </div>
   </section>
-  <section class="card"><span class="corner">${ic("book")}</span>
+  <section class="card" id="studyContinue"><span class="corner">${ic("book")}</span>
     <h2>继续学习</h2><div class="en hand">continue</div>
     <p style="margin:10px 0 4px"><strong>${esc(cl.title)}</strong></p>
     ${progressBar(cl.progress,"mint")}
@@ -3006,7 +3102,7 @@ function viewStudyToday(){
       <button class="btn ghost" data-action="timer-reset">重置</button>
     </div>
   </section>
-  <section class="card"><span class="corner">${ic("bow")}</span>
+  <section class="card" id="studyDeadlines"><span class="corner">${ic("bow")}</span>
     <h2>截止日</h2><div class="en hand">deadlines</div>
     ${dls||`<div class="empty">没有截止日</div>`}
     <div class="grid2" style="margin-top:10px">
@@ -3048,12 +3144,12 @@ function viewConcepts(){
         <div class="title">${esc(c.front)} <span class="tag">${esc(c.cat||"未分类")}</span></div>
         <div class="sub">${esc(c.sub||"")} · 下次复习 ${c.due}</div></div>
         <button class="btn ghost small" data-action="concept-detail" data-id="${c.id}">精读</button></div>`).join("");
-  return `
-  <section class="card"><span class="corner">${ic("card")}</span>
+  return anchorBar([["conceptFlash","card","闪卡"],["conceptLib","books","概念库"]])+`
+  <section class="card" id="conceptFlash"><span class="corner">${ic("card")}</span>
     <h2>概念卡速过</h2><div class="en hand">concept flashcards</div>
     ${flashHTML("concept")}
   </section>
-  <section class="card"><span class="corner">★</span>
+  <section class="card" id="conceptLib"><span class="corner">★</span>
     <h2>概念库</h2><div class="en hand">concept library</div>
     <input type="search" id="conceptSearch" placeholder="搜索概念…" value="${esc(conceptQuery)}">
     <div class="chips">${cats.map(c=>`<button class="chip ${conceptCat===c?"on":""}" data-action="concept-cat" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>
@@ -3064,13 +3160,13 @@ function viewConcepts(){
 function viewEnglish(){
   const dayIdx=Math.floor(parseD(todayStr())/864e5)%SENTENCES.length;
   const sen=SENTENCES[dayIdx];const shown=S.sentenceDone[todayStr()];
-  return `
-  <section class="card"><span class="corner">${ic("abc")}</span>
+  return anchorBar([["wordFlash","abc","单词"],["dailySentence","pencil","长难句"]])+`
+  <section class="card" id="wordFlash"><span class="corner">${ic("abc")}</span>
     <h2>单词卡</h2><div class="en hand">word flashcards</div>
     ${flashHTML("word")}
     <button class="btn mint" data-action="add-card" data-type="word" style="margin-top:12px">＋ 添加我的单词卡</button>
   </section>
-  <section class="card"><span class="corner">♪</span>
+  <section class="card" id="dailySentence"><span class="corner">♪</span>
     <h2>每日长难句</h2><div class="en hand">sentence of the day</div>
     <p style="line-height:1.8;margin:12px 0">${esc(sen[0])}</p>
     ${shown?`<p class="muted">${esc(sen[1])}</p>`
@@ -3085,19 +3181,21 @@ function noteItem(n){
 }
 function viewLit(){
   const lits=S.notes.filter(n=>n.tag==="文献").slice().reverse();
-  return `<section class="card"><span class="corner">${ic("books")}</span>
+  return anchorBar([["litAdd","pencil","记文献"],["litList","books","文献列表"]])
+    +`<section class="card" id="litAdd"><span class="corner">${ic("books")}</span>
     <h2>文献记录</h2><div class="en hand">reading notes</div>
     <p class="muted">轻记录就好：标题 + 一句话收获。存进统一笔记库，标签为「文献」。</p>
     <input type="text" id="litTitle" placeholder="文献标题 / 作者年份">
     <textarea id="litBody" placeholder="一句话收获…"></textarea>
     <button class="btn mint" data-action="add-lit">记下这篇</button>
-    ${lits.length?lits.map(noteItem).join(""):`<div class="empty">还没有文献记录</div>`}
+    <div id="litList">${lits.length?lits.map(noteItem).join(""):`<div class="empty">还没有文献记录</div>`}</div>
   </section>`;
 }
 function viewNotes(){
   const filters=["全部","文献","概念","随记"];
   const list=S.notes.filter(n=>noteFilter==="全部"||n.tag===noteFilter).slice().reverse();
-  return `<section class="card"><span class="corner">${ic("pencil")}</span>
+  return anchorBar([["noteWrite","pencil","写笔记"],["noteList","books","笔记列表"]])
+    +`<section class="card" id="noteWrite"><span class="corner">${ic("pencil")}</span>
     <h2>笔记库</h2><div class="en hand">one notebook, tagged</div>
     <div class="chips">${filters.map(f=>`<button class="chip ${noteFilter===f?"on":""}" data-action="note-filter" data-v="${f}">${f}</button>`).join("")}</div>
     <div class="grid2">
@@ -3106,13 +3204,27 @@ function viewNotes(){
     </div>
     <textarea id="noteBody" placeholder="写点什么…" style="margin-top:10px"></textarea>
     <button class="btn mint" data-action="add-note">保存笔记</button>
-    ${list.length?list.map(noteItem).join(""):`<div class="empty">这里还没有笔记</div>`}
+    <div id="noteList">${list.length?list.map(noteItem).join(""):`<div class="empty">这里还没有笔记</div>`}</div>
   </section>`;
 }
 /* ============ 弹窗 / 设置 / 快速记录 ============ */
 function openSheet(html){
   const sh=document.getElementById("sheet");
-  sh.innerHTML=html;sh.classList.add("show");
+  sh.innerHTML=html;sh.scrollTop=0;
+  const tail=[];
+  let cursor=sh.lastElementChild;
+  while(cursor){
+    const el=cursor;cursor=el.previousElementSibling;
+    const isBtn=el.matches("button.btn,label.btn,.btn-grid");
+    const isBtnRow=el.matches(".row")&&el.querySelector(":scope > .btn,:scope > label.btn");
+    if(!isBtn&&!isBtnRow)break;
+    tail.unshift(el);
+  }
+  if(tail.length){
+    const foot=document.createElement("div");foot.className="sheet-footer";
+    tail.forEach(el=>foot.appendChild(el));sh.appendChild(foot);
+  }
+  sh.classList.add("show");
   document.getElementById("overlay").classList.add("show");
 }
 function closeSheet(){
@@ -3215,6 +3327,7 @@ function defaultPet(){return{
   furniture:{sofa:{on:true,x:17,y:72},lamp:{on:true,x:84,y:56},rug:{on:true,x:50,y:86},
     shelf:{on:false,x:15,y:34},window:{on:true,x:80,y:24},plant:{on:false,x:88,y:78}},
   acc:{hat:null,glasses:null,scarf:null,clip:null,prop:null,charm:null},
+  sharkAcc:{hat:null,glasses:null,scarf:null,clip:null,prop:null,charm:null},unlockedShark:[],
   expression:"original",unlockedOutfits:[],unlockedExpr:[],unlockedActions:[],
   friend:{invited:false,points:0,giftDay:""},
   unlocked:[],gachaDay:"",collection:[],
@@ -3230,6 +3343,9 @@ function ensurePet(){
   Object.keys(d).forEach(k=>{if(p[k]==null)p[k]=d[k]});
   Object.keys(d.furniture).forEach(k=>{if(!p.furniture[k])p.furniture[k]=d.furniture[k]});
   Object.keys(d.acc).forEach(k=>{if(!(k in p.acc))p.acc[k]=null});
+  if(!p.sharkAcc||typeof p.sharkAcc!=="object")p.sharkAcc={...d.sharkAcc};
+  Object.keys(d.sharkAcc).forEach(k=>{if(!(k in p.sharkAcc))p.sharkAcc[k]=null});
+  if(!Array.isArray(p.unlockedShark))p.unlockedShark=[];
   if(!p.best)p.best=d.best; if(!p.rps)p.rps=d.rps;
   if(typeof p.coins!=="number")p.coins=50;
   if(!Array.isArray(p.ledger))p.ledger=[];
@@ -3333,7 +3449,7 @@ function earnCoins(n,reason,opts){
     if(n<=0)return 0;
     p.claimed[k]=used+n;
   }
-  p.coins+=n;coinLog(n,reason);save();updateCoinUI();
+  p.coins+=n;coinLog(n,reason);if(opts.deferSave)saveSoon();else save();updateCoinUI();
   if(opts.toast)toast("+"+n+" 星星币 · "+reason+" ★");
   return n;
 }
@@ -3361,6 +3477,105 @@ const ROOM_PRICE={mint:0,choco:40,starry:40,sakura:40};
 const ACC_PRICE={beret:30,bowBig:60,starGlasses:40,mintScarf:35,starClip:45,noteClip:60,
   strawberryHood:60,tigerHat:50,chocoHat:45,sakuraClip:50,pinkUmbrella:40,lanternCharm:50,coinCharm:40};
 const FOOD_PRICE={choco:8,apple:5,candy:12};
+/* ---- 牙米鲨装扮（480x460 坐标：鳍尖~150,8 眼睛~145/335,238 牙口150-330,275-330 下巴~355） ---- */
+const SHARK_ACC_CATALOG={
+  hat:[["nightCapS","奶油睡帽",null],["strawberryHoodS","草莓头套","gacha"],["tigerHatS","虎头帽","coin"],
+       ["chocoHatS","巧克力帽",3],["sailorHat","水手帽","coin"],["chefHat","厨师帽","coin"]],
+  glasses:[["roundS","圆眼镜",2]],
+  scarf:[["mintScarfS","薄荷围巾",null]],
+  clip:[["redBow","红蝴蝶结",null],["starClipS","星星发夹",null]],
+  prop:[["pinkUmbrellaS","粉色伞",2]],
+  charm:[["lanternCharmS","小灯笼挂件",4]]
+};
+const SHARK_ACC_PRICE={strawberryHoodS:60,tigerHatS:50,chocoHatS:45,sailorHat:40,chefHat:40,
+  roundS:35,pinkUmbrellaS:40,lanternCharmS:50};
+function sharkAccUnlocked(id,lock){
+  if(!lock)return true;
+  if(pet().unlockedShark.includes(id))return true;
+  if(lock==="gacha"||lock==="coin")return false;
+  return petLevelOf(pet().intimacy)>=lock;
+}
+function sharkAccOverlaySVG(){
+  const a=pet().sharkAcc;let s="";
+  const ink='stroke="#3a241c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
+  if(a.prop==="pinkUmbrellaS")s+=`<g stroke="#7ab8e6" stroke-width="6" stroke-linecap="round">
+      <path d="M18 150 L34 192 M448 140 L464 182 M430 216 L444 254"/></g>
+    <path d="M150 66 L96 302" fill="none" stroke="#8d6a5e" stroke-width="10" stroke-linecap="round"/>
+    <path d="M96 302 q-4 34 26 36 q26 2 24 -24" fill="none" stroke="#e8a7b8" stroke-width="12" stroke-linecap="round"/>
+    <path d="M6 92 Q22 -24 196 -40 Q378 -54 458 26 Q478 52 444 60 Q402 38 362 58 Q322 34 280 56 Q238 32 196 54 Q154 32 114 56 Q74 38 44 66 Q18 74 6 92 Z"
+      fill="#f6c6cf" ${ink}/>
+    <g fill="none" stroke="#d98ba3" stroke-width="5" stroke-linecap="round">
+      <path d="M150 62 Q96 18 44 58 M150 62 Q196 -6 300 -22 M150 62 Q316 22 436 44"/></g>
+    <circle cx="150" cy="64" r="10" fill="#e8a7b8" ${ink}/>
+    <ellipse cx="240" cy="448" rx="128" ry="17" fill="#a8d8f0" ${ink}/>`;
+  if(a.scarf==="mintScarfS")s+=`<g><path d="M118 338 Q240 374 362 338 L362 378 Q240 414 118 378 Z" fill="#a9d6c2" ${ink}/>
+    <path d="M168 354 v26 M216 364 v26 M264 364 v26 M312 354 v26" stroke="#fffaf2" stroke-width="9" stroke-linecap="round"/>
+    <g transform="rotate(-12 322 404)"><rect x="298" y="372" width="46" height="66" rx="13" fill="#a9d6c2" ${ink}/>
+    <path d="M300 424 h42" stroke="#fffaf2" stroke-width="8" stroke-linecap="round"/></g></g>`;
+  if(a.hat==="nightCapS")s+=`<g transform="translate(-90 -4) scale(.92)">${ovNightcap()}</g>`;
+  if(a.hat==="chocoHatS")s+=`<g transform="translate(-30 -6) scale(.82)">${ovChocoHat()}</g>`;
+  if(a.hat==="strawberryHoodS")s+=`<g transform="translate(14 14) scale(.94)">
+    <g transform="rotate(14 240 448)"><rect x="226" y="392" width="28" height="86" rx="12" fill="#e8dcc0" ${ink}/></g>
+    <path fill-rule="evenodd" fill="#ef7d84" ${ink}
+      d="M240 -14 Q424 4 466 148 Q492 298 420 390 Q342 456 240 456 Q138 456 60 390 Q-12 298 14 148 Q56 4 240 -14 Z
+         M55 245 a185 150 0 1 0 370 0 a185 150 0 1 0 -370 0 Z"/>
+    <g fill="#fffaf2" opacity=".55"><ellipse cx="72" cy="150" rx="15" ry="38" transform="rotate(16 72 150)"/>
+    <ellipse cx="410" cy="122" rx="13" ry="31" transform="rotate(-14 410 122)"/></g>
+    <g fill="#ffe9c9"><ellipse cx="42" cy="262" rx="7" ry="11"/><ellipse cx="438" cy="262" rx="7" ry="11"/>
+    <ellipse cx="92" cy="372" rx="7" ry="11" transform="rotate(24 92 372)"/>
+    <ellipse cx="388" cy="372" rx="7" ry="11" transform="rotate(-24 388 372)"/>
+    <ellipse cx="240" cy="16" rx="7" ry="11"/></g>
+    <path d="M238 402 Q188 368 152 386 Q180 426 236 416 Z" fill="#7fbfa5" ${ink}/>
+    <path d="M242 402 Q292 368 328 386 Q300 426 244 416 Z" fill="#7fbfa5" ${ink}/>
+    <circle cx="240" cy="408" r="14" fill="#5f9c84" ${ink}/></g>`;
+  if(a.hat==="tigerHatS")s+=`<g>
+    <circle cx="118" cy="58" r="34" fill="#d94f4f" ${ink}/><circle cx="362" cy="58" r="34" fill="#d94f4f" ${ink}/>
+    <circle cx="118" cy="58" r="16" fill="#fdf3d8"/><circle cx="362" cy="58" r="16" fill="#fdf3d8"/>
+    <path d="M92 132 Q104 24 240 18 Q376 24 388 132 Q240 100 92 132 Z" fill="#d94f4f" ${ink}/>
+    <path d="M160 42 q10 18 4 36 M320 42 q-10 18 -4 36" fill="none" stroke="#3a241c" stroke-width="7" stroke-linecap="round"/>
+    <path d="M92 132 Q240 100 388 132 L388 150 Q240 118 92 150 Z" fill="#fdf3d8" ${ink}/>
+    <circle cx="240" cy="74" r="28" fill="#f2c94c" ${ink}/>
+    <text x="240" y="88" text-anchor="middle" font-family="'Songti SC','STSong',serif" font-weight="700" font-size="33" fill="#b03a3a">福</text>
+    <g stroke="#f2c94c" stroke-width="6" stroke-linecap="round"><path d="M102 146 v30 M378 146 v30"/></g>
+    <circle cx="102" cy="186" r="10" fill="#f2c94c" ${ink}/><circle cx="378" cy="186" r="10" fill="#f2c94c" ${ink}/></g>`;
+  if(a.hat==="sailorHat")s+=`<g transform="translate(-29 -10) scale(1.12)">
+    <path d="M138 104 Q144 34 240 30 Q336 34 342 104 Q240 82 138 104 Z" fill="#fffaf2" ${ink}/>
+    <path d="M138 104 Q240 82 342 104 L342 122 Q240 100 138 122 Z" fill="#3d5a80" ${ink}/>
+    <g stroke="#f2c94c" stroke-width="6" stroke-linecap="round" fill="none">
+      <circle cx="240" cy="52" r="7"/><path d="M240 59 V84 M222 68 h36 M218 76 q4 14 22 14 q18 0 22 -14"/></g></g>`;
+  if(a.hat==="chefHat")s+=`<g transform="translate(-24 -7) scale(1.1)" fill="#fffaf2" ${ink}>
+    <circle cx="182" cy="58" r="40"/><circle cx="240" cy="38" r="46"/><circle cx="298" cy="58" r="40"/>
+    <path d="M158 84 h164 v34 q0 14 -14 14 h-136 q-14 0 -14 -14 Z"/></g>
+    <path d="M196 92 v30 M240 92 v30 M284 92 v30" stroke="#e3d5c2" stroke-width="7" stroke-linecap="round"/>`;
+  if(a.glasses==="roundS")s+=`<g fill="rgba(255,250,242,.08)" stroke="#3a241c" stroke-width="7">
+    <circle cx="145" cy="238" r="42"/><circle cx="335" cy="238" r="42"/>
+    <path d="M187 230 Q240 214 293 230" fill="none"/>
+    <path d="M103 228 L58 216 M377 228 L422 216" fill="none" stroke-linecap="round"/></g>`;
+  if(a.clip==="redBow")s+=`<g transform="rotate(12 332 54)">
+    <path d="M326 54 L262 18 Q248 54 262 90 Z" fill="#d94f4f" ${ink}/>
+    <path d="M338 54 L402 18 Q416 54 402 90 Z" fill="#d94f4f" ${ink}/>
+    <path d="M318 74 l-14 34 M346 74 l14 34" stroke="#b03a3a" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="332" cy="54" r="17" fill="#b03a3a" ${ink}/>
+    <circle cx="326" cy="48" r="5" fill="#fffaf2" opacity=".8"/></g>`;
+  if(a.clip==="starClipS")s+=`<g transform="rotate(-12 104 122)">
+    <polygon points="104,86 116,112 144,114 122,131 130,158 104,143 78,158 86,131 64,114 92,112"
+      fill="#f2c94c" ${ink}/></g>`;
+  if(a.charm==="lanternCharmS")s+=`<g><path d="M54 138 V172" stroke="#b03a3a" stroke-width="6" stroke-linecap="round"/>
+    <rect x="36" y="170" width="36" height="13" rx="5" fill="#f2c94c" ${ink}/>
+    <ellipse cx="54" cy="220" rx="34" ry="39" fill="#d94f4f" ${ink}/>
+    <path d="M54 182 q-18 38 0 76 M54 182 q18 38 0 76" fill="none" stroke="#b03a3a" stroke-width="4"/>
+    <text x="54" y="233" text-anchor="middle" font-family="'Songti SC','STSong',serif" font-weight="700" font-size="30" fill="#fdf3d8">福</text>
+    <rect x="36" y="257" width="36" height="13" rx="5" fill="#f2c94c" ${ink}/>
+    <path d="M44 270 v28 M54 270 v34 M64 270 v28" stroke="#f2c94c" stroke-width="6" stroke-linecap="round"/></g>`;
+  return s;
+}
+function sharkHTML(){
+  const ov=sharkAccOverlaySVG();
+  return `<span style="position:relative;display:block;width:100%;line-height:0">
+    <img src="${SHARK_SRC}" alt="牙米鲨" draggable="false" style="width:100%;height:auto;display:block">
+    ${ov?`<svg viewBox="0 0 480 460" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none">${ov}</svg>`:""}
+  </span>`;
+}
 
 function petContextLines(){
   const lines=[];const h=new Date().getHours();const t=todayStr();
@@ -3729,7 +3944,7 @@ function petSceneHTML(now,cd,outfits){
       <div id="petStage" role="button" aria-label="小憨猴，点一点互动，长按摸头">
         <span id="petMonkeyWrap">${monkeySVG(168)}</span>
       </div>
-      ${p.friend.invited?`<div id="sharkStage" role="button" aria-label="牙米鲨，点一点互动"><span id="sharkWrap"><img src="${SHARK_SRC}" alt="牙米鲨" draggable="false"></span></div>`:""}
+      ${p.friend.invited?`<div id="sharkStage" role="button" aria-label="牙米鲨，点一点互动"><span id="sharkWrap">${sharkHTML()}</span></div>`:""}
     </div>
     ${countdownTicketHTML()}
     <div class="coin-row">${coinPill()}<span class="coin-hint" id="chocoCount"></span></div>
@@ -3760,7 +3975,7 @@ function petSceneHTML(now,cd,outfits){
 }
 function playCardsHTML(){
   const p=pet();const gachaDone=p.gachaDay===todayStr();
-  return `<section class="card"><span class="corner">★</span>${coinPill()}
+  return `<section class="card" id="gameCard"><span class="corner">★</span>${coinPill()}
     <h2>乐园小游戏</h2><div class="en hand">play with me</div>
     <div class="play-grid">
       <button class="play-btn" data-action="game-catch"><span class="ico">${ic("star")}</span>接星星
@@ -3773,7 +3988,7 @@ function playCardsHTML(){
         <small>胜 ${p.rps.w} · 负 ${p.rps.l} · 平 ${p.rps.d}<br><span class="earn-tag">赢一局 +3 星星币</span></small></button>
     </div>
   </section>
-  <section class="card"><span class="corner">${ic("bow")}</span>${coinPill()}
+  <section class="card" id="decoCard"><span class="corner">${ic("bow")}</span>${coinPill()}
     <h2>装扮小屋</h2><div class="en hand">decorate</div>
     <div class="row wrap deco-actions" style="margin-top:10px">
       <button class="btn mint grow" data-action="pet-deco-toggle">${decoOpen?"收起装扮":"打开装扮"}</button>
@@ -3800,6 +4015,16 @@ function decoPanelHTML(){
   return `<div class="deco-group"><div class="lbl">房间背景（没解锁的点一下用星星币买）</div><div class="chips">${rooms}</div></div>
     <div class="deco-group"><div class="lbl">家具（买一次永久拥有，打开后在小屋里拖动摆放）</div><div class="chips">${furn}</div></div>
     ${accGroups}
+    <div class="deco-group"><div class="lbl" style="font-weight:700;color:var(--choco)">牙米鲨装扮（${p.friend.invited?"牙米鲨在小屋，换上就能看到":"还没邀请牙米鲨，点一件会自动邀请它来看"}）</div></div>
+    ${Object.keys(SHARK_ACC_CATALOG).map(g=>{
+      const chips=[`<button class="chip ${!p.sharkAcc[g]?"on":""}" data-action="pet-shark-acc" data-g="${g}" data-v=""><span class="chip-main">无</span></button>`]
+        .concat(SHARK_ACC_CATALOG[g].map(([id,label,lock])=>{
+          const un=sharkAccUnlocked(id,lock);
+          const lockTxt=un?"":(lock==="gacha"?"扭蛋或"+SHARK_ACC_PRICE[id]+"币":lock==="coin"?SHARK_ACC_PRICE[id]+"币":"Lv."+lock+"或"+SHARK_ACC_PRICE[id]+"币");
+          return `<button class="chip ${p.sharkAcc[g]===id?"on":""} ${un?"":"locked"}" data-action="pet-shark-acc" data-g="${g}" data-v="${id}"><span class="chip-main">${un?"":ic("lock")}${label}</span>${lockTxt?"<small>"+lockTxt+"</small>":""}</button>`;
+        })).join("");
+      return `<div class="deco-group"><div class="lbl">牙米鲨·${ACC_GROUP_LBL[g]}（可自由混搭）</div><div class="chips">${chips}</div></div>`;
+    }).join("")}
     <div class="deco-group"><div class="lbl">表情（可自由混搭）</div><div class="chips">${EXPRESSIONS.map(e=>{
       const un=exprUnlocked(e[0]);
       const lt=un?"":(e[2]==="gacha"?"扭蛋或"+e[3]+"币":typeof e[2]==="number"?"Lv."+e[2]+"或"+e[3]+"币":e[3]+"币");
@@ -3987,14 +4212,16 @@ function gachaDraw(){
   const lockedPool=[
     ["acc","bowBig","大蝴蝶结"],["acc","noteClip","音符发夹"],["acc","sakuraClip","樱花发夹"],
     ["acc","coinCharm","金币挂件"],["acc","strawberryHood","草莓糖葫芦头套"],
-    ["expr","heart","爱心眼表情"],["expr","angry","生气鼓脸表情"],["action","bubble","泡泡动作"]]
-    .filter(([kind,id])=>kind==="acc"?!p.unlocked.includes(id):kind==="expr"?!p.unlockedExpr.includes(id):!p.unlockedActions.includes(id));
+    ["expr","heart","爱心眼表情"],["expr","angry","生气鼓脸表情"],["action","bubble","泡泡动作"],
+    ["shark","strawberryHoodS","牙米鲨·草莓头套"],["shark","sailorHat","牙米鲨·水手帽"],["shark","chefHat","牙米鲨·厨师帽"]]
+    .filter(([kind,id])=>kind==="acc"?!p.unlocked.includes(id):kind==="expr"?!p.unlockedExpr.includes(id):kind==="shark"?!p.unlockedShark.includes(id):!p.unlockedActions.includes(id));
   const roll=Math.random();let result;
   if(lockedPool.length&&roll<.42){
     const[kind,id,label]=lockedPool[Math.floor(Math.random()*lockedPool.length)];
     if(kind==="acc"){p.unlocked.push(id);
       if(id==="strawberryHood"&&!p.unlockedOutfits.includes("strawberry"))p.unlockedOutfits.push("strawberry");}
     else if(kind==="expr")p.unlockedExpr.push(id);
+    else if(kind==="shark")p.unlockedShark.push(id);
     else p.unlockedActions.push(id);
     p.collection.push(label);
     result="扭到奖励：<strong>"+label+"</strong>！去装扮小屋换上吧 ★";
@@ -4091,13 +4318,18 @@ async function petPhotoCard(){
   const monkeyImg=new Image();
   await new Promise((res,rej)=>{monkeyImg.onload=res;monkeyImg.onerror=rej;monkeyImg.src=exprSrc()});
   const hasFriend=!!(p.friend&&p.friend.invited);
-  const mw=hasFriend?392:560,mh=mw*582/640,mx=hasFriend?40:(W-mw)/2,my=H*.78-mh+30;
+  const mw=hasFriend?420:560,mh=mw*582/640,mx=hasFriend?25:(W-mw)/2,my=H*.78-mh+30;
   ctx.drawImage(monkeyImg,mx,my,mw,mh);
   if(p.friend&&p.friend.invited){
     const sharkImg=new Image();
     await new Promise(res=>{sharkImg.onload=res;sharkImg.onerror=res;sharkImg.src=SHARK_SRC});
-    const sw2=428,sh2=sw2*460/480;
-    ctx.drawImage(sharkImg,W-sw2-40,H*.78-sh2+30,sw2,sh2);
+    const sw2=420,sh2=sw2*460/480;
+    ctx.drawImage(sharkImg,W-sw2-25,H*.78-sh2+30,sw2,sh2);
+    const sharkWrapEl=document.getElementById("sharkWrap");
+    if(sharkWrapEl)for(const svg of sharkWrapEl.querySelectorAll("svg")){
+      try{const img=await svgToImage(new XMLSerializer().serializeToString(svg),sw2,sh2);
+        ctx.drawImage(img,W-sw2-25,H*.78-sh2+30,sw2,sh2);}catch(e){}
+    }
   }
   const wrap=document.getElementById("petMonkeyWrap");
   if(wrap)for(const svg of wrap.querySelectorAll("svg")){
@@ -4179,7 +4411,7 @@ const val=id=>{const el=document.getElementById(id);return el?el.value.trim():""
 document.addEventListener("click",e=>{
   const el=e.target.closest("[data-action]");if(!el)return;
   const a=el.dataset.action,t=todayStr();
-  const rerender=()=>{save();render()};
+  const rerender=()=>{save();render(true)};
   switch(a){
     case "tab": tab=el.dataset.tab;flash.flipped=false;render();break;
     case "goto":{
@@ -4189,6 +4421,12 @@ document.addEventListener("click",e=>{
       render();
       const target=el.dataset.open==="mood"?"moodCard":el.dataset.open==="worry"?"worryCard":el.dataset.open==="timer"?"timerCard":null;
       if(target){const n=document.getElementById(target);if(n)n.scrollIntoView({behavior:"smooth"})}
+      break}
+    case "anchor-jump":{
+      const n=document.getElementById(el.dataset.target);
+      if(n){n.scrollIntoView({behavior:"smooth",block:"start"});
+        n.classList.remove("jump-flash");void n.offsetWidth;n.classList.add("jump-flash");
+        setTimeout(()=>n.classList.remove("jump-flash"),2300);}
       break}
     case "prog-open": openProgressSheet(el.dataset.kind);break;
     case "prog-jump": jumpToProgress(el.dataset.kind,el.dataset.target,el.dataset.sub,el.dataset.idx,el.dataset.tab);break;
@@ -4224,7 +4462,7 @@ document.addEventListener("click",e=>{
         if(oid==="strawberry"&&!pet().unlocked.includes("strawberryHood"))pet().unlocked.push("strawberryHood");
         if(oid==="newyear"&&!pet().unlocked.includes("tigerHat"))pet().unlocked.push("tigerHat");
         toast(of[2]+"换装解锁啦 ★");}
-      S.settings.outfit=oid;rerender();toast("换装完成 ★");break}
+      S.settings.outfit=oid;save();render(true);toast("换装完成 ★");break}
     case "pet-action":{
       const aid=el.dataset.v,ac=ACTIONS.find(x=>x[0]===aid);
       if(ac&&!actionUnlocked(aid)){
@@ -4244,23 +4482,20 @@ document.addEventListener("click",e=>{
         setTimeout(()=>friendAction(fid),60);break;}
       friendAction(fid);break}
     case "pet-feed": petFeed(el.dataset.v,el);break;
-    case "pet-deco-toggle": decoOpen=!decoOpen;render();
-      {const n=document.getElementById("petScene");if(n)n.scrollIntoView({behavior:"smooth",block:"start"})}break;
+    case "pet-deco-toggle": decoOpen=!decoOpen;render(true);break;
     case "pet-room":{
       const room=el.dataset.v;
       if(!pet().unlockedRooms.includes(room)){
         if(!spendCoins(ROOM_PRICE[room],"解锁房间"))break;
         pet().unlockedRooms.push(room);toast("房间解锁啦 ★");
       }
-      pet().room=room;save();render();
-      {const n=document.getElementById("petScene");if(n)n.scrollIntoView({block:"start"})}break}
+      pet().room=room;save();render(true);break}
     case "pet-furn":{const k=el.dataset.v;const f=pet().furniture[k];
       if(!f.on&&!pet().unlockedFurniture.includes(k)){
         if(!spendCoins(FURN_PRICE[k],"买家具·"+FURNITURE[k][0]))break;
         pet().unlockedFurniture.push(k);toast(FURNITURE[k][0]+"买好啦 ★");
       }
-      f.on=!f.on;save();render();
-      const n=document.getElementById("petScene");if(n)n.scrollIntoView({block:"start"});break}
+      f.on=!f.on;save();render(true);break}
     case "pet-furn-reset": pet().furniture=defaultPet().furniture;save();render();
       {const n=document.getElementById("petScene");if(n)n.scrollIntoView({block:"start"})}break;
     case "pet-acc":{
@@ -4272,16 +4507,25 @@ document.addEventListener("click",e=>{
           if(id==="strawberryHood"&&!pet().unlockedOutfits.includes("strawberry"))pet().unlockedOutfits.push("strawberry");
           if(id==="tigerHat"&&!pet().unlockedOutfits.includes("newyear"))pet().unlockedOutfits.push("newyear");
           toast(item[1]+"解锁啦 ★");}}
-      pet().acc[g]=id||null;save();render();
-      const n=document.getElementById("petScene");if(n)n.scrollIntoView({block:"start"});
+      pet().acc[g]=id||null;save();render(true);
       if(id)toast("戴上啦 ★");break}
+    case "pet-shark-acc":{
+      const g=el.dataset.g,id=el.dataset.v;
+      if(id){const item=(SHARK_ACC_CATALOG[g]||[]).find(x=>x[0]===id);
+        if(item&&!sharkAccUnlocked(id,item[2])){
+          if(!spendCoins(SHARK_ACC_PRICE[id],"买牙米鲨饰品·"+item[1]))break;
+          pet().unlockedShark.push(id);
+          toast("牙米鲨·"+item[1]+"解锁啦 ★");}}
+      pet().sharkAcc[g]=id||null;
+      if(id&&!pet().friend.invited)pet().friend.invited=true;
+      save();render(true);
+      if(id)toast("牙米鲨戴上啦 ★");break}
     case "pet-expr":{
       const eid=el.dataset.v,ex=EXPRESSIONS.find(x=>x[0]===eid);
       if(ex&&!exprUnlocked(eid)){
         if(!spendCoins(ex[3],"解锁表情·"+ex[1]))break;
         pet().unlockedExpr.push(eid);toast(ex[1]+"表情解锁啦 ★");}
-      pet().expression=eid;save();render();
-      {const n=document.getElementById("petScene");if(n)n.scrollIntoView({block:"start"})}
+      pet().expression=eid;save();render(true);
       toast("表情换上啦 ★");break}
     case "pet-photo":
       if(!document.getElementById("roomStage")){toast("先回到首页小屋再合影");break}
@@ -4338,10 +4582,13 @@ document.addEventListener("click",e=>{
       const d=dailyOf(selDay.health);
       d.checks=d.checks||Array(7).fill(false);
       const i=Number(el.dataset.i);d.checks[i]=!d.checks[i];
-      save();
+      el.classList.toggle("done",d.checks[i]);
+      const cc=document.getElementById("checkCount");
+      if(cc)cc.textContent=d.checks.filter(Boolean).length;
+      saveSoon();
       if(d.checks[i]&&selDay.health===t)
-        earnCoins(2,"打卡·"+CHECK_ITEMS[i],{claim:"check:"+t+":"+i,toast:true});
-      render();break}
+        earnCoins(2,"打卡·"+CHECK_ITEMS[i],{claim:"check:"+t+":"+i,toast:true,deferSave:true});
+      break}
     case "study-tab": studyTab=el.dataset.v;flash={type:studyTab==="english"?"word":"concept",idx:0,flipped:false};render();break;
     case "cal-move": moveCal(el.dataset.which,Number(el.dataset.dir));
       if(el.dataset.which.startsWith("fan"))fanRender();else render();break;
@@ -4364,12 +4611,13 @@ document.addEventListener("click",e=>{
       if(!s||!g||g>=s)return toast("目标要比起点小哦");
       S.settings.startWeight=s;S.settings.goalWeight=g;save();closeSheet();render();break}
     case "toggle-daily":{
-      const d=dailyOf(selDay.health);d[el.dataset.k]=!d[el.dataset.k];rerender();break}
+      const d=dailyOf(selDay.health);d[el.dataset.k]=!d[el.dataset.k];
+      el.classList.toggle("on",!!d[el.dataset.k]);saveSoon();break}
     case "save-status":{
       const d=dailyOf(selDay.health);
       const num=id=>{const v=val(id);return v===""?null:Number(v)};
       d.sleep=num("stSleep");d.water=num("stWater");d.steps=num("stSteps");
-      rerender();toast("状态保存啦 ♪");break}
+      save();toast("状态保存啦 ♪");break}
     case "toggle-period":{
       const d=selDay.period;
       if(S.period[d])delete S.period[d];else S.period[d]={symptoms:[],note:""};
@@ -4380,11 +4628,11 @@ document.addEventListener("click",e=>{
       rec.symptoms=rec.symptoms||[];
       const i=rec.symptoms.indexOf(el.dataset.v);
       if(i>=0)rec.symptoms.splice(i,1);else rec.symptoms.push(el.dataset.v);
-      rerender();break}
+      el.classList.toggle("on",rec.symptoms.includes(el.dataset.v));saveSoon();break}
     case "save-period-note":{
       const rec=S.period[selDay.period];
       if(!rec)return toast("先把这天标为经期日");
-      rec.note=val("periodNote");rerender();toast("备注保存啦");break}
+      rec.note=val("periodNote");save();toast("备注保存啦");break}
     case "pick-mood": pendingMoodLevel=Number(el.dataset.v);
       document.querySelectorAll(".mood-pick button").forEach((b,i)=>b.classList.toggle("on",i+1===pendingMoodLevel));break;
     case "save-mood":{
@@ -4392,7 +4640,7 @@ document.addEventListener("click",e=>{
       if(!level)return toast("先选一个表情");
       S.moods[t]={level,text:val("moodText")};pendingMoodLevel=null;save();
       const rm=earnCoins(3,"记录心情",{claim:"mood:"+t});
-      render();toast("花种下啦 ★"+(rm?" · +3 星星币":""));break}
+      render(true);toast("花种下啦 ★"+(rm?" · +3 星星币":""));break}
     case "del-photo": S.photos=S.photos.filter(p=>p.id!==el.dataset.id);rerender();break;
     case "shred-worry":{
       if(!val("worryText"))return toast("先写下烦恼再粉碎");
@@ -4423,7 +4671,9 @@ document.addEventListener("click",e=>{
     case "photo-new-tag": photoTag=el.dataset.v;render();break;
     case "photo-tag":{
       const ph=S.photos.find(x=>x.id===el.dataset.id);
-      if(ph){ph.tag=ph.tag==="fandom"?"daily":"fandom";save();render();
+      if(ph){ph.tag=ph.tag==="fandom"?"daily":"fandom";saveSoon();
+        if(photoFilter==="all")el.textContent=ph.tag==="fandom"?"追星":"日常";
+        else render(true);
         toast("照片标签改成"+(ph.tag==="fandom"?"追星":"日常")+"啦");}
       break}
     case "fan-sync-cd":{
@@ -4448,6 +4698,12 @@ document.addEventListener("click",e=>{
       const box=document.getElementById("fanImgBox");
       if(box)box.innerHTML=`<div class="fan-img-empty">还没有图片，拍一张小卡/娃娃贴上来吧</div>`;
       el.remove();toast("图片已移除，保存后生效");break}
+    case "fan-rating":{
+      const input=document.getElementById("fanRating");if(!input)break;
+      const n=Number(el.dataset.v),cur=Number(input.value)||0,next=cur===n?0:n;
+      input.value=next;
+      document.querySelectorAll(".fan-rating button").forEach((b,i)=>b.classList.toggle("on",i<next));
+      break}
     case "fan-tab": fanTab=el.dataset.v;fanFilter="all";fanQuery="";fanFicFilter="all";fanRender();break;
     case "fan-filter": fanFilter=el.dataset.v;fanRender();break;
     case "fan-fic-filter": fanFicFilter=el.dataset.v;fanRender();break;
@@ -4493,9 +4749,12 @@ document.addEventListener("click",e=>{
     case "fan-biz":{
       const b=el.dataset.v;
       const ex=S.fandom.find(f=>f.scope===fanTab&&f.type==="biz"&&f.date===t&&f.bizType===b);
-      if(ex){S.fandom=S.fandom.filter(f=>f.id!==ex.id);fanRender();toast("取消打卡");}
+      if(ex){S.fandom=S.fandom.filter(f=>f.id!==ex.id);
+        el.classList.remove("done");el.textContent=b;saveSoon();toast("取消打卡");}
       else{S.fandom.push({id:uid(),scope:fanTab,type:"biz",date:t,title:b,bizType:b,note:""});
-        fanRender();toast("营业打卡成功，连续 "+fanStreak(fanTab)+" 天 ★");}
+        el.classList.add("done");el.innerHTML=ic("check")+b;saveSoon();
+        toast("营业打卡成功，连续 "+fanStreak(fanTab)+" 天 ★");}
+      document.querySelectorAll("[data-biz-streak]").forEach(x=>x.textContent=fanStreak(fanTab));
       break}
     case "add-anni":{
       const name=val("anniName"),date=val("anniDate");
@@ -4508,9 +4767,12 @@ document.addEventListener("click",e=>{
       rerender();toast("记下啦 ♪");break}
     case "toggle-task":{
       const x=S.tasks.find(y=>y.id===el.dataset.id);
-      if(x){x.done=!x.done;save();
-        if(x.done)earnCoins(5,"完成学习任务",{claim:"task:"+x.id,toast:true});}
-      render();break}
+      if(x){x.done=!x.done;saveSoon();
+        el.classList.toggle("done",x.done);
+        const title=el.closest(".item")&&el.closest(".item").querySelector(".title");
+        if(title)title.classList.toggle("done-text",x.done);
+        if(x.done)earnCoins(5,"完成学习任务",{claim:"task:"+x.id,toast:true,deferSave:true});}
+      break}
     case "add-task":{
       const title=val("taskTitle");if(!title)return toast("先写任务");
       S.tasks.push({id:uid(),title,date:t,done:false});rerender();break}
@@ -4527,10 +4789,10 @@ document.addEventListener("click",e=>{
     case "timer-set": timer.mins=Number(el.dataset.v);timer.left=timer.mins*60;stopTimer();render();break;
     case "timer-toggle": timer.running?stopTimer():startTimer();render();break;
     case "timer-reset": stopTimer();timer.left=timer.mins*60;render();break;
-    case "flip": flash.flipped=!flash.flipped;render();break;
+    case "flip": flash.flipped=!flash.flipped;render(true);break;
     case "flash-move":{
       const q=dueCards(flash.type);if(!q.length)break;
-      flash.idx=(flash.idx+Number(el.dataset.v)+q.length)%q.length;flash.flipped=false;render();break}
+      flash.idx=(flash.idx+Number(el.dataset.v)+q.length)%q.length;flash.flipped=false;render(true);break}
     case "grade":{
       const q=dueCards(flash.type);const c=q[flash.idx];if(!c)break;
       const g=Number(el.dataset.v);
@@ -4540,7 +4802,7 @@ document.addEventListener("click",e=>{
       c.reps=(c.reps||0)+1;c.due=addDays(t,c.interval);
       flash.flipped=false;save();
       earnCoins(1,"复习卡片",{capKey:"flash",cap:10});
-      render();
+      render(true);
       toast(g===2?"掌握啦，下次 "+c.due+" 见 ★":"记下了，下次 "+c.due+" 复习");break}
     case "concept-cat": conceptCat=el.dataset.v;render();break;
     case "concept-detail":{
