@@ -877,6 +877,38 @@ body.dark .coin-pill{background:#4a3f22;color:#f2d98c;border-color:#8a7434}
 .card .row.wrap .chip{flex:1 1 0;text-align:center}
 .row.wrap .btn{flex:1 1 0;white-space:nowrap}
 .btn{white-space:nowrap}
+
+/* chip/button grid polish: even rounded rectangles */
+.chip-main{display:inline-flex;align-items:center;justify-content:center;gap:3px;max-width:100%;white-space:nowrap;line-height:1.15}
+.chip-main .hic{flex:0 0 auto}
+.deco-actions>.btn{height:42px;min-height:42px;border-radius:16px;padding:0 10px}
+.deco-group .chips{grid-auto-rows:48px}
+.deco-group button.chip{
+  height:48px;min-height:48px;max-height:48px;border-radius:16px;padding:4px 5px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:12.5px;line-height:1.15;overflow:hidden;
+}
+.deco-group button.chip .chip-main .hic{width:13px;height:13px}
+.deco-group button.chip small{font-size:10.5px;line-height:1.1;margin:0;white-space:nowrap}
+.feed-row{grid-auto-rows:48px}
+.feed-row .chip{
+  height:48px;min-height:48px;max-height:48px;border-radius:16px;padding:4px 5px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:13px;line-height:1.15;overflow:hidden;
+}
+.feed-row .chip small{font-size:10.5px;line-height:1.1;margin:0;white-space:nowrap}
+.outfits{grid-auto-rows:42px}
+.outfits .chip{
+  height:42px;min-height:42px;max-height:42px;border-radius:16px;padding:0 2px;
+  display:flex;align-items:center;justify-content:center;font-size:12.5px;line-height:1.15;overflow:hidden;
+}
+.outfits .chip-main{gap:2px}
+.outfits .chip-main .hic{width:14px;height:14px}
+@media (max-width:380px){
+  .deco-group button.chip{font-size:12px;padding-left:3px;padding-right:3px}
+  .feed-row .chip{font-size:12.5px}
+  .outfits .chip{font-size:12px}
+}
 </style>
 
 </head>
@@ -1177,7 +1209,7 @@ function viewHome(){
   const cd=diffDays(t,"2027-01-20");
   const p=todayProgress();
   const due=S.cards.filter(c=>c.due<=t).length;
-  const outfits=OUTFITS.map(o=>`<button class="chip ${S.settings.outfit===o[0]?"on":""}" data-action="outfit" data-v="${o[0]}">${ic(o[1])} ${o[2]}</button>`).join("");
+  const outfits=OUTFITS.map(o=>`<button class="chip ${S.settings.outfit===o[0]?"on":""}" data-action="outfit" data-v="${o[0]}"><span class="chip-main">${ic(o[1])}${o[2]}</span></button>`).join("");
   return head(`<span class="tm">小憨猴</span><span class="tb">的生活</span><span class="tp">事务所</span><span class="mint-pill">mint</span>`,"mint choco journal",true,"chocolate")+petSceneHTML(now,cd,outfits)+playCardsHTML()+`
   <section class="card ticket"><span class="corner">★</span>
     <h2>今日进度</h2><div class="en hand">today</div>
@@ -2256,9 +2288,9 @@ function petSceneHTML(now,cd,outfits){
       <span id="intimacyLbl">亲密度 Lv.${lv}</span>
       <span class="bar"><i id="intimacyBar" style="width:0%"></i></span></div>
     <div class="feed-row">
-      <button class="chip" data-action="pet-feed" data-v="choco">${ic("choco")} 喂巧克力<small>8 星星币</small></button>
-      <button class="chip" data-action="pet-feed" data-v="apple">${ic("clover")} 喂苹果<small>5 星星币</small></button>
-      <button class="chip" data-action="pet-feed" data-v="candy">${ic("star")} 喂星星糖<small>12 星星币</small></button>
+      <button class="chip" data-action="pet-feed" data-v="choco"><span class="chip-main">${ic("choco")}喂巧克力</span><small>8 星星币</small></button>
+      <button class="chip" data-action="pet-feed" data-v="apple"><span class="chip-main">${ic("clover")}喂苹果</span><small>5 星星币</small></button>
+      <button class="chip" data-action="pet-feed" data-v="candy"><span class="chip-main">${ic("star")}喂星星糖</span><small>12 星星币</small></button>
     </div>
     <div class="outfits">${outfits}</div>
     <div class="floor"></div>
@@ -2281,7 +2313,7 @@ function playCardsHTML(){
   </section>
   <section class="card"><span class="corner">${ic("bow")}</span>${coinPill()}
     <h2>装扮小屋</h2><div class="en hand">decorate</div>
-    <div class="row wrap" style="margin-top:10px">
+    <div class="row wrap deco-actions" style="margin-top:10px">
       <button class="btn mint grow" data-action="pet-deco-toggle">${decoOpen?"收起装扮":"打开装扮"}</button>
       <button class="btn ghost grow" data-action="pet-photo">${ic("camera")} 合影 · 5币</button>
     </div>
@@ -2291,15 +2323,15 @@ function playCardsHTML(){
 function decoPanelHTML(){
   const p=pet();const lv=petLevelOf(p.intimacy);
   const rooms=ROOMS.map(r=>{const un=p.unlockedRooms.includes(r[0]);
-    return `<button class="chip ${p.room===r[0]?"on":""} ${un?"":"locked"}" data-action="pet-room" data-v="${r[0]}">${un?"":ic("lock")+" "}${r[1]}${un?"":"<small>"+ROOM_PRICE[r[0]]+" 星星币</small>"}</button>`}).join("");
+    return `<button class="chip ${p.room===r[0]?"on":""} ${un?"":"locked"}" data-action="pet-room" data-v="${r[0]}"><span class="chip-main">${un?"":ic("lock")}${r[1]}</span>${un?"":"<small>"+ROOM_PRICE[r[0]]+" 星星币</small>"}</button>`}).join("");
   const furn=Object.keys(FURNITURE).map(k=>{const un=p.unlockedFurniture.includes(k);
-    return `<button class="chip ${p.furniture[k].on?"on":""} ${un?"":"locked"}" data-action="pet-furn" data-v="${k}">${un?"":ic("lock")+" "}${FURNITURE[k][0]}${un?"":"<small>"+FURN_PRICE[k]+" 星星币</small>"}</button>`}).join("");
+    return `<button class="chip ${p.furniture[k].on?"on":""} ${un?"":"locked"}" data-action="pet-furn" data-v="${k}"><span class="chip-main">${un?"":ic("lock")}${FURNITURE[k][0]}</span>${un?"":"<small>"+FURN_PRICE[k]+" 星星币</small>"}</button>`}).join("");
   const accGroups=Object.keys(ACC_CATALOG).map(g=>{
-    const chips=[`<button class="chip ${!p.acc[g]?"on":""}" data-action="pet-acc" data-g="${g}" data-v="">无</button>`]
+    const chips=[`<button class="chip ${!p.acc[g]?"on":""}" data-action="pet-acc" data-g="${g}" data-v=""><span class="chip-main">无</span></button>`]
       .concat(ACC_CATALOG[g].map(([id,label,lock])=>{
         const un=accUnlocked(id,lock);
         const lockTxt=un?"":(lock==="gacha"?"扭蛋或"+ACC_PRICE[id]+"币":"Lv."+lock+"或"+ACC_PRICE[id]+"币");
-        return `<button class="chip ${p.acc[g]===id?"on":""} ${un?"":"locked"}" data-action="pet-acc" data-g="${g}" data-v="${id}">${un?"":ic("lock")+" "}${label}${lockTxt?"<br><small>"+lockTxt+"</small>":""}</button>`;
+        return `<button class="chip ${p.acc[g]===id?"on":""} ${un?"":"locked"}" data-action="pet-acc" data-g="${g}" data-v="${id}"><span class="chip-main">${un?"":ic("lock")}${label}</span>${lockTxt?"<small>"+lockTxt+"</small>":""}</button>`;
       })).join("");
     return `<div class="deco-group"><div class="lbl">${ACC_GROUP_LBL[g]}（可自由混搭）</div><div class="chips">${chips}</div></div>`;
   }).join("");
