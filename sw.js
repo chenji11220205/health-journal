@@ -1,9 +1,9 @@
 "use strict";
 /* 小憨猴的生活事务所 — 离线外壳缓存
-   版本与 index.html 的 APP_VERSION 同步：v40
-   策略：页面导航 network-first（有网必拿最新，离线回退缓存），
+   版本与 index.html 的 APP_VERSION 同步：v41
+   策略：页面导航 network-first（最多等网络 4 秒，超时/离线回退缓存），
    其他同源资源 stale-while-revalidate。 */
-const VERSION = "v40";
+const VERSION = "v41";
 const CACHE = "xhh-life-office-" + VERSION;
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
 
@@ -13,6 +13,13 @@ self.addEventListener("install", (event) => {
       .then((cache) => cache.addAll(SHELL))
       .then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener("message", (event) => {
+  const data = event.data;
+  if (data === "SKIP_WAITING" || (data && data.type === "SKIP_WAITING")) {
+    event.waitUntil(self.skipWaiting());
+  }
 });
 
 self.addEventListener("activate", (event) => {
@@ -36,21 +43,36 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (isNavigation(request)) {
-    // network-first：桌面图标打开也先拿最新版，断网才用缓存
-    event.respondWith(
-      fetch(request)
-        .then((res) => {
+    // network-first，但最多等 4 秒；慢网/断网直接用缓存，避免桌面版白屏或冻结。
+    event.respondWith((async () => {
+      const cachedPromise = caches.match("index.html", { ignoreSearch: true })
+        .then((cached) => cached || caches.match("./", { ignoreSearch: true }))
+        .catch(() => null);
+      const networkPromise = fetch(request)
+        .then(async (res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put("index.html", copy));
+            try {
+              const cache = await caches.open(CACHE);
+              await cache.put("index.html", copy);
+            } catch (e) {}
           }
           return res;
         })
-        .catch(() =>
-          caches.match("index.html", { ignoreSearch: true })
-            .then((cached) => cached || caches.match("./", { ignoreSearch: true }))
-        )
-    );
+        .catch(() => null);
+      const networkResult = await Promise.race([
+        networkPromise,
+        new Promise((resolve) => setTimeout(() => resolve(null), 4000)),
+      ]);
+      if (networkResult) return networkResult;
+      const cached = await cachedPromise;
+      if (cached) return cached;
+      const lateNetworkResult = await networkPromise;
+      return lateNetworkResult || new Response("暂时无法打开，请检查网络后重试。", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+      });
+    })());
     return;
   }
 
