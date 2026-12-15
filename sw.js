@@ -1,9 +1,9 @@
 "use strict";
 /* 小憨猴的生活事务所 — 离线外壳缓存
-   版本与 index.html 的 APP_VERSION 同步：v41
+   版本与 index.html 的 APP_VERSION 同步：v42
    策略：页面导航 network-first（最多等网络 4 秒，超时/离线回退缓存），
    其他同源资源 stale-while-revalidate。 */
-const VERSION = "v41";
+const VERSION = "v42";
 const CACHE = "xhh-life-office-" + VERSION;
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
 
