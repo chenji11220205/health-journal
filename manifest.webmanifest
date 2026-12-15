@@ -1,1 +1,1 @@
-{"name":"我的健康记录","short_name":"健康记录","start_url":"./","scope":"./","display":"standalone","background_color":"#eff5ef","theme_color":"#214e3e","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{"background_color":"#fffaf2","description":"薄荷巧克力手账风的个人生活记录：健康、生活、学习","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"zh-CN","name":"小憨猴的生活事务所","orientation":"portrait","scope":".","short_name":"生活事务所","start_url":".","theme_color":"#cfe8dc"}
