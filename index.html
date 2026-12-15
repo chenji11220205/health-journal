@@ -909,6 +909,110 @@ body.dark .coin-pill{background:#4a3f22;color:#f2d98c;border-color:#8a7434}
   .feed-row .chip{font-size:12.5px}
   .outfits .chip{font-size:12px}
 }
+
+/* ===== 全站对齐整理（iOS 真机修正） =====
+   按钮统一 16px 圆角矩形：单行 42px / 双行 48px；
+   例外保留药丸：星星币余额、底栏选中胶囊、首页倒计时票根 */
+.btn,.chip,.anchor-row button,.legend button,.shortcut,.play-btn,.check-item,
+.mood-pick button,.rps-btn,.plan-day,.deco-group button.chip,.feed-row .chip,
+.outfits .chip,.timer-chips .chip,body[data-view="study"] .chip,
+.sheet-study .chip,.sheet-study .card .chips .chip,.sheet-health-fat .anchor-row button{
+  border-radius:16px;box-sizing:border-box;min-width:0;clip-path:none;
+}
+.btn{height:42px;min-height:42px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.btn.small{height:42px;min-height:42px;padding:0 12px}
+.chip{height:42px;min-height:42px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.anchor-row button,.legend button{height:42px;min-height:42px;padding:0 4px}
+.check-item{border-radius:16px;min-height:48px}
+.shortcut{border-radius:16px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.mood-pick button{border-radius:16px;height:56px;min-height:56px}
+.plan-day{border-radius:16px}
+.rps-btn{border-radius:16px}
+.gear{border-radius:14px}
+.cal-head button{border-radius:14px;width:36px;height:36px;flex:0 0 auto}
+label.btn{height:44px;min-height:44px}
+/* 网格/flex 子项防撑爆 */
+.grid2>*,.grid3>*,.row>*,.btn-grid>*,.play-grid>*,.checklist>*,.chips>*,
+.anchor-row>*,.legend>*,.mood-pick>*,.grade>*,.mem-grid>*,.photos>*{min-width:0}
+.row{display:flex;gap:10px;align-items:center}
+.row input,.row select,.row textarea{margin-top:0;margin-bottom:0}
+.row>.btn{flex:0 0 auto}
+.row.wrap>.btn{flex:1 1 0}
+/* 输入框：统一 44px / 16px 字号防 iOS 缩放 / 日期框不撑爆 */
+input,select{height:44px;min-height:44px;width:100%;max-width:100%;min-width:0;
+  font-size:16px;padding:0 12px;border-radius:14px;box-sizing:border-box}
+textarea{font-size:16px;border-radius:14px;box-sizing:border-box;min-width:0;max-width:100%}
+input[type="date"],input[type="number"],input[type="text"]{
+  -webkit-appearance:none;appearance:none;text-align:left}
+input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type="date"]::-webkit-calendar-picker-indicator{margin-left:2px;opacity:.55}
+input[type="range"]{height:44px;padding:0;-webkit-appearance:auto;appearance:auto}
+input[type="checkbox"]{width:20px;height:20px;min-height:0;flex:0 0 auto}
+.w-grid{align-items:end}
+.w-grid>div{min-width:0}
+.w-grid label{display:block;margin-bottom:5px}
+.w-grid input{margin:0}
+/* 学习计时：5/25/45 等宽三列全在卡内，开始/重置等宽 */
+.timer-chips,.sheet-study .card .chips.timer-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 0 10px;overflow:visible;justify-content:stretch}
+.timer-chips .chip{width:100%;height:42px;padding:0 2px;white-space:nowrap}
+.timer-btns{margin-top:2px}
+.timer-btns .btn{width:100%}
+/* 继续学习：输入 + 保存同高，保存固定宽矩形 */
+.cl-row input{flex:1 1 auto;height:44px}
+.cl-row .btn{flex:0 0 76px;width:76px;height:44px;min-height:44px}
+/* 游戏卡 2x2 等高，图标/标题/说明对齐 */
+.play-grid{grid-auto-rows:1fr}
+.play-btn{height:100%;min-height:118px;border-radius:16px;padding:14px 8px 12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px}
+.play-btn .ico{height:30px;display:flex;align-items:center;justify-content:center;margin:0}
+.play-btn small{margin-top:auto;padding-top:5px;line-height:1.5}
+/* 卡片标题行：标题左、星星币右同基线，英文标在标题下不撞 */
+.card .coin-pill{float:right;margin:0 28px 0 10px;height:34px;min-height:34px}
+.card h2{line-height:1.3}
+.card .en,.sheet .card .en{display:block;margin:2px 0 0;transform:rotate(-1.5deg)}
+.card .corner{top:12px;right:14px;z-index:1}
+/* 底栏胶囊收窄 + FAB/内容留白 */
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+#nav{padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
+.nav-btn{margin:0 16px;padding:4px 0 3px;border-radius:14px}
+#fab{bottom:calc(80px + env(safe-area-inset-bottom));width:52px;height:52px}
+#toast{bottom:calc(146px + env(safe-area-inset-bottom))}
+/* 弹窗/快速记录 */
+#sheet .btn{height:44px;min-height:44px}
+#sheet .row>.btn{flex:1 1 0}
+#sheet input,#sheet select{margin:4px 0 12px}
+#sheet label{display:block;margin-top:4px}
+/* 重要倒计时 */
+.cd-ticket{cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink);
+  min-height:42px;display:inline-flex;align-items:center;gap:6px;padding:8px 18px;max-width:100%}
+.cd-ticket strong{font-size:17px}
+.cd-others{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.cd-chip{height:34px;min-height:34px;padding:0 12px;border-radius:16px;cursor:pointer;
+  border:1.5px solid rgba(123,90,80,.30);background:var(--paper);color:var(--choco);
+  font-family:inherit;font-size:12.5px;display:inline-flex;align-items:center;white-space:nowrap}
+.cd-chip.past{opacity:.5}
+.cd-row{display:grid;grid-template-columns:42px minmax(0,1fr) 40px 40px;gap:8px;align-items:center;
+  min-height:58px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.cd-row:last-of-type{border-bottom:none}
+.cd-row.past{opacity:.55}
+.cd-star{width:42px;height:42px;border-radius:16px;cursor:pointer;font-size:19px;line-height:1;
+  border:1.5px solid var(--line);background:var(--card);color:var(--muted);font-family:inherit}
+.cd-star.on{background:#fdf6e0;border-color:#e9c46a;color:#d9a521}
+body.dark .cd-star.on{background:#4a3f22}
+.cd-main{min-width:0}
+.cd-title{font-size:15px;font-weight:600;color:var(--choco-dark);word-break:break-word;line-height:1.35}
+.cd-title .tag{border-radius:8px;vertical-align:2px}
+.cd-sub{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45;word-break:break-word}
+.cd-left{color:var(--mint-deep);font-weight:600;white-space:nowrap}
+.cd-row.past .cd-left{color:var(--muted)}
+.cd-icon-btn{width:40px;height:42px;border-radius:16px;cursor:pointer;
+  border:1.5px solid var(--line);background:var(--card);color:var(--muted);
+  display:flex;align-items:center;justify-content:center;font-family:inherit}
+.cd-icon-btn .hic{width:17px;height:17px}
+@media (max-width:380px){
+  .nav-btn{margin:0 11px}
+  .cd-row{grid-template-columns:40px minmax(0,1fr) 38px 38px;gap:6px}
+}
 </style>
 
 </head>
@@ -1055,6 +1159,7 @@ function defaultStore(){
     settings:{dark:false,lastBackup:null,outfit:"daily",goalWeight:56,startWeight:66.25},
     weights:{"2026-11-30":66.25,"2026-12-04":65.9}, daily:{}, period:{}, moods:{},
     photos:[], capsules:[], worries:[], fandom:[], anniversaries:[],
+    countdowns:[{id:uid(),title:"拍照",date:"2027-01-20",note:"",main:true}],
     notes:[], tasks:[], deadlines:[
       {id:uid(),title:"三篇论文提交",date:"2026-12-26"},
       {id:uid(),title:"青马班职业生涯材料",date:"2026-12-31"}
@@ -1072,6 +1177,7 @@ try{
 }catch(e){ S=defaultStore(); }
 if(!S.weights||!Object.keys(S.weights).length)
   S.weights={"2026-11-30":66.25,"2026-12-04":65.9};
+if(!Array.isArray(S.countdowns))S.countdowns=[{id:uid(),title:"拍照",date:"2027-01-20",note:"",main:true}];
 ensurePet();
 function save(){
   try{ localStorage.setItem(KEY,JSON.stringify(S)); }
@@ -1203,6 +1309,57 @@ function todayProgress(){
   const tasks=S.tasks.filter(x=>x.date===t);
   const taskDone=tasks.filter(x=>x.done).length;
   return {healthDone,healthTotal:healthItems.length,taskDone,taskTotal:tasks.length};
+}
+
+/* ============ 重要倒计时（生活页编辑，首页展示） ============ */
+const cdDays=c=>diffDays(todayStr(),c.date);
+const cdLeftText=d=>d>0?"还有 "+d+" 天":d===0?"就是今天":"已过 "+(-d)+" 天";
+const sortedCountdowns=()=>(S.countdowns||[]).slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+function mainCountdown(){
+  const list=sortedCountdowns();if(!list.length)return null;
+  return list.find(c=>c.main)||list.find(c=>cdDays(c)>=0)||list[list.length-1];
+}
+function countdownTicketHTML(){
+  const main=mainCountdown();if(!main)return "";
+  const d=cdDays(main),dt=parseD(main.date);
+  const mainText=d>0?`距 ${dt.getMonth()+1} 月 ${dt.getDate()} 日${esc(main.title)}还有 <strong>${d}</strong> 天`
+    :d===0?`今天就是${esc(main.title)}的日子 ★`
+    :`${esc(main.title)}已过 <strong>${-d}</strong> 天`;
+  const others=sortedCountdowns().filter(c=>c.id!==main.id);
+  const chips=others.length?`<div class="cd-others">${others.map(c=>{
+    const od=cdDays(c);
+    return `<button class="cd-chip${od<0?" past":""}" data-action="goto-countdowns">${esc(c.title)} · ${cdLeftText(od)}</button>`;
+  }).join("")}</div>`:"";
+  return `<div><button class="ticket cd-ticket" data-action="goto-countdowns" aria-label="编辑重要倒计时">${ic("camera")} ${mainText}</button></div>${chips}`;
+}
+function countdownCardHTML(){
+  const rows=sortedCountdowns().map(c=>{
+    const d=cdDays(c);
+    return `<div class="cd-row${d<0?" past":""}">
+      <button class="cd-star${c.main?" on":""}" data-action="cd-main" data-id="${c.id}" aria-label="${c.main?"首页展示中":"设为首页展示"}">${c.main?"★":"☆"}</button>
+      <div class="cd-main"><div class="cd-title">${esc(c.title)}${c.main?' <span class="tag">首页展示</span>':""}</div>
+      <div class="cd-sub">${c.date} · <span class="cd-left">${cdLeftText(d)}</span>${c.note?" · "+esc(c.note):""}</div></div>
+      <button class="cd-icon-btn" data-action="cd-edit" data-id="${c.id}" aria-label="编辑">${ic("pencil")}</button>
+      <button class="cd-icon-btn" data-action="cd-del" data-id="${c.id}" aria-label="删除">${ic("trash")}</button>
+    </div>`;
+  }).join("");
+  return `<section class="card" id="countdownCard"><span class="corner">${ic("clock")}</span>
+    <h2>重要倒计时</h2><div class="en hand">countdowns</div>
+    <p class="muted" style="margin:6px 0 4px">点星星选一个在首页展示；没选时首页自动显示最近的一个。</p>
+    ${rows||`<div class="empty">还没有倒计时，添加一个重要的日子吧</div>`}
+    <button class="btn mint" data-action="cd-add" style="margin-top:12px">＋ 添加倒计时</button>
+  </section>`;
+}
+function openCountdownSheet(c){
+  openSheet(`<h3>${ic("clock")} ${c?"编辑倒计时":"添加倒计时"}</h3>
+    <label>标题</label><input type="text" id="cdTitle" placeholder="如：拍照 / 论文提交 / 生日" value="${c?esc(c.title):""}">
+    <label>日期</label><input type="date" id="cdDate" value="${c?c.date:todayStr()}">
+    <label>备注（可空）</label><input type="text" id="cdNote" placeholder="可空" value="${c?esc(c.note||""):""}">
+    <div class="btn-grid" style="margin-top:6px">
+      <button class="btn mint" data-action="cd-save" data-id="${c?c.id:""}">保存</button>
+      ${c?`<button class="btn danger" data-action="cd-del" data-id="${c.id}">删除</button>`
+         :`<button class="btn ghost" data-action="close-sheet">取消</button>`}
+    </div>`);
 }
 function viewHome(){
   const now=new Date();const t=todayStr();
@@ -1464,7 +1621,7 @@ function viewFat(){
       <span class="muted">kg · 还差 ${cur==null?"—":Math.max(0,cur-goal).toFixed(1)}kg · 第 ${planDayNo}/52 天</span></div>
     ${progressBar(pct)}
     <div class="muted" style="margin-top:6px">从 ${start} kg 出发，已完成 ${Math.max(0,Math.min(100,pct)).toFixed(0)}%（看周均趋势，不看单日）</div>
-    <div class="grid2" style="margin-top:12px">
+    <div class="grid2 w-grid" style="margin-top:12px">
       <div><label>日期（可补录）</label><input type="date" id="wDate" value="${t}"></div>
       <div><label>体重 kg</label><input type="number" step="0.05" inputmode="decimal" id="wVal" placeholder="如 65.9"></div>
     </div>
@@ -1639,6 +1796,7 @@ function viewLife(){
     ${daySummary(sel).length?daySummary(sel).map(b=>`<div class="item"><div class="main">${b}</div></div>`).join("")
       :`<div class="empty">这一天还没有记录</div>`}
   </section>
+  ${countdownCardHTML()}
   <section class="card" id="moodCard"><span class="corner">${ic("flower")}</span>
     <h2>今日心情</h2><div class="en hand">mood garden</div>
     <div class="mood-pick" style="margin:12px 0">
@@ -1783,7 +1941,7 @@ function viewStudyToday(){
       <input type="range" min="0" max="100" value="${cl.progress}" id="clRange" class="grow" style="margin:0">
       <span class="muted">${cl.progress}%</span>
     </div>
-    <div class="row">
+    <div class="row cl-row">
       <input type="text" id="clTitle" value="${esc(cl.title)}" class="grow" style="margin:0">
       <button class="btn ghost small" data-action="save-continue">保存</button>
     </div>
@@ -1792,10 +1950,10 @@ function viewStudyToday(){
     <h2>学习计时</h2><div class="en hand">focus with 小憨猴</div>
     <div style="text-align:center">${monkeySVG(96)}</div>
     <div class="timer-num" id="timerNum">${timerText()}</div>
-    <div class="chips" style="justify-content:center">
+    <div class="chips timer-chips">
       ${[5,25,45].map(m=>`<button class="chip ${timer.mins===m?"on":""}" data-action="timer-set" data-v="${m}">${m} 分钟</button>`).join("")}
     </div>
-    <div class="row" style="justify-content:center">
+    <div class="btn-grid timer-btns">
       <button class="btn" data-action="timer-toggle">${timer.running?"暂停":"开始专注"}</button>
       <button class="btn ghost" data-action="timer-reset">重置</button>
     </div>
@@ -2134,8 +2292,8 @@ function petContextLines(){
   if(p.taskTotal&&p.taskDone>=p.taskTotal)lines.push("今日学习任务全清，太强了！");
   else if(p.taskTotal)lines.push("学习任务还有 "+(p.taskTotal-p.taskDone)+" 个，我陪你写。");
   if(S.period[t])lines.push("经期日就对自己好一点，热水和休息都安排上。");
-  const cd=diffDays(t,"2027-01-20");
-  if(cd>0&&cd<=40)lines.push("距1月20日拍照还有"+cd+"天，稳扎稳打。");
+  const mc=mainCountdown();
+  if(mc){const cd=cdDays(mc);if(cd>0&&cd<=60)lines.push("距"+mc.title+"还有"+cd+"天，稳扎稳打。");else if(cd===0)lines.push("今天就是"+mc.title+"，加油 ★");}
   const lv=petLevelOf(pet().intimacy);
   if(lv>=3)lines.push("我们已经是 Lv."+lv+" 的好朋友啦。");
   if(lv>=5)lines.push("你是我最喜欢的人类，没有之一。");
@@ -2282,7 +2440,7 @@ function petSceneHTML(now,cd,outfits){
         <span id="petMonkeyWrap">${monkeySVG(168)}</span>
       </div>
     </div>
-    <div><span class="ticket">${ic("camera")} 距 1 月 20 日拍照还有 <strong>${cd>=0?cd:0}</strong> 天</span></div>
+    ${countdownTicketHTML()}
     <div class="coin-row">${coinPill()}<span class="coin-hint" id="chocoCount"></span></div>
     <div class="intimacy"><span class="hearts" id="intimacyHearts"></span>
       <span id="intimacyLbl">亲密度 Lv.${lv}</span>
@@ -2691,6 +2849,30 @@ document.addEventListener("click",e=>{
       const target=el.dataset.open==="mood"?"moodCard":el.dataset.open==="worry"?"worryCard":el.dataset.open==="timer"?"timerCard":null;
       if(target){const n=document.getElementById(target);if(n)n.scrollIntoView({behavior:"smooth"})}
       break}
+    case "goto-countdowns":{
+      tab="life";render();
+      const n=document.getElementById("countdownCard");
+      if(n)setTimeout(()=>n.scrollIntoView({behavior:"smooth",block:"start"}),60);
+      break}
+    case "cd-add": openCountdownSheet(null);break;
+    case "cd-edit": openCountdownSheet((S.countdowns||[]).find(c=>c.id===el.dataset.id)||null);break;
+    case "cd-save":{
+      const title=val("cdTitle").trim(),date=val("cdDate"),note=val("cdNote").trim();
+      if(!title)return toast("先写个标题吧");
+      if(!date)return toast("选个日期吧");
+      if(el.dataset.id){
+        const c=S.countdowns.find(x=>x.id===el.dataset.id);
+        if(c){c.title=title;c.date=date;c.note=note}
+      }else{
+        S.countdowns.push({id:uid(),title,date,note,main:!(S.countdowns||[]).some(c=>c.main)});
+      }
+      save();closeSheet();render();toast("倒计时保存好啦 ★");break}
+    case "cd-del":{
+      S.countdowns=(S.countdowns||[]).filter(c=>c.id!==el.dataset.id);
+      save();closeSheet();render();toast("已删除");break}
+    case "cd-main":{
+      (S.countdowns||[]).forEach(c=>c.main=c.id===el.dataset.id);
+      rerender();toast("首页就展示这个啦 ★");break}
     case "outfit": S.settings.outfit=el.dataset.v;rerender();toast("换装完成 ★");break;
     case "pet-feed": petFeed(el.dataset.v,el);break;
     case "pet-deco-toggle": decoOpen=!decoOpen;render();
