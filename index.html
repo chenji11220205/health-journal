@@ -1013,6 +1013,82 @@ body.dark .cd-star.on{background:#4a3f22}
   .nav-btn{margin:0 11px}
   .cd-row{grid-template-columns:40px minmax(0,1fr) 38px 38px;gap:6px}
 }
+
+/* 今日进度明细 + 跳转高亮 */
+.prog-stat{width:100%;min-height:66px;border:1.5px solid var(--line);border-radius:16px;
+  background:var(--paper);cursor:pointer;font-family:inherit;color:var(--ink);
+  padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.prog-stat:active{transform:scale(.97)}
+.prog-stat .n{font-size:24px;font-weight:700;color:var(--choco-dark);line-height:1.15;white-space:nowrap}
+.prog-stat .t{font-size:12px;color:var(--muted);line-height:1.3}
+.prog-stat .more{font-size:10.5px;color:var(--mint-deep);line-height:1.3}
+.prog-note{margin:0 0 10px;line-height:1.6}
+.prog-list{display:flex;flex-direction:column;gap:8px}
+.prog-row{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:16px;
+  background:var(--paper);cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;
+  padding:8px 12px;display:flex;align-items:center;gap:10px}
+.prog-row:active{transform:scale(.99)}
+.prog-row.done{opacity:.55;background:var(--mint-soft);border-color:var(--mint2)}
+.prog-box{flex:0 0 auto;width:24px;height:24px;border-radius:8px;border:2px solid var(--mint2);
+  background:var(--card);display:flex;align-items:center;justify-content:center;color:#fff}
+.prog-row.done .prog-box{background:var(--mint2)}
+.prog-box .hic{width:15px;height:15px}
+.prog-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.prog-label{font-size:14.5px;font-weight:600;color:var(--choco-dark);line-height:1.35;word-break:break-word}
+.prog-row.done .prog-label{text-decoration:line-through}
+.prog-detail{font-size:12.5px;color:var(--muted);line-height:1.45;word-break:break-word}
+.prog-extra-title{font-size:13px;font-weight:700;color:var(--choco);margin:8px 2px 0}
+@keyframes jumpFlash{0%,100%{box-shadow:0 0 0 0 rgba(127,184,158,0)}
+  25%,65%{box-shadow:0 0 0 4px rgba(127,184,158,.85)}}
+.jump-flash{animation:jumpFlash .7s ease 3;border-radius:16px;outline:2.5px solid var(--mint2);outline-offset:2px}
+/* 体重折线图十字定位 */
+.chart-wrap{position:relative}
+svg.chart{touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.chart-tip{position:absolute;z-index:3;pointer-events:none;opacity:0;transition:opacity .15s;
+  background:var(--choco-dark);color:#fffaf2;border-radius:12px;padding:7px 11px;
+  font-size:12px;line-height:1.5;white-space:nowrap;box-shadow:0 6px 16px rgba(92,64,56,.35);
+  transform:translate(-50%,calc(-100% - 14px))}
+.chart-tip.show{opacity:1}
+.chart-tip b{font-size:14px}
+.chart-tip.flip-l{transform:translate(-6%,calc(-100% - 14px))}
+.chart-tip.flip-r{transform:translate(-94%,calc(-100% - 14px))}
+.chart-tip.below{transform:translate(-50%,16px)}
+.chart-tip.below.flip-l{transform:translate(-6%,16px)}
+.chart-tip.below.flip-r{transform:translate(-94%,16px)}
+
+/* ===== 摆正倾斜标签 + 标题防裁切 + 输入按钮呼吸感 ===== */
+/* 所有贴纸式倾斜一律摆正（小憨猴动画/气泡尖角/翻牌不受影响） */
+.sheet .page-head .en,.mint-pill,.page-head .wm,
+.card .en,.sheet .card .en,.scene .script-wm{transform:none}
+body{overflow-x:clip}
+.page-head>div:first-child{flex:1 1 auto;min-width:0}
+.page-head h1{max-width:100%}
+.sheet-home .page-head h1{font-size:clamp(19px,5.6vw,23px);letter-spacing:0;white-space:nowrap}
+.sheet .page-head .en{max-width:100%;white-space:nowrap;font-size:19px;padding:1px 14px 3px}
+@media (max-width:380px){
+  .sheet-home .page-head h1{font-size:clamp(18px,5.4vw,20.5px)}
+  .sheet .page-head .en{font-size:17.5px;padding:1px 11px 3px}
+  .mint-pill{margin-left:5px;padding:1px 6px 2px;font-size:10.5px}
+}
+/* 输入/按钮：字小一号、间距拉开，日期单行不换行 */
+input,select{font-size:15px;padding:0 10px}
+textarea{font-size:15px}
+input[type="date"]{font-size:14.5px;padding:0 6px;text-align:center;white-space:nowrap;letter-spacing:0}
+input[type="date"]::-webkit-date-and-time-value{text-align:center;white-space:nowrap;margin:0}
+input[type="date"]::-webkit-calendar-picker-indicator{margin-left:0;padding:0;opacity:.5}
+.btn{font-size:14.5px;padding:0 10px;white-space:nowrap}
+.btn.small{font-size:13.5px;padding:0 10px}
+label{font-size:12.5px}
+.grid2{gap:10px}
+.btn-grid{gap:10px;margin-top:12px}
+.w-grid label{margin-bottom:6px}
+.card>button.btn{margin-top:12px}
+.row{gap:10px}
+#sheet .btn{font-size:14.5px}
+@media (max-width:380px){
+  input[type="date"]{font-size:13.5px;padding:0 4px}
+  .btn{font-size:14px;padding:0 8px}
+}
 </style>
 
 </head>
@@ -1197,6 +1273,7 @@ let flash={type:"concept",idx:0,flipped:false};
 let noteFilter="全部", conceptCat="全部", conceptQuery="";
 let planSel=(()=>{const t=todayStr();return t<"2026-11-30"?"2026-11-30":t>"2027-01-20"?"2027-01-20":t})();
 let chartShow={actual:true,compare:true,band:true};
+let chartSel=null; /* 折线图十字定位选中的日期，跨重渲染保留 */
 let timer={mins:25,left:25*60,running:false,handle:null};
 
 const TABS=[
@@ -1224,6 +1301,11 @@ function render(){
     h.innerHTML=`<span class="tm">${esc(t.slice(0,2))}</span>${esc(t.slice(2,-1))}<span class="tp">${esc(t.slice(-1))}</span>`;
   });
   if(tab==="home")updatePetUI();
+  if(chartSel&&document.getElementById("weightChart")){
+    const pt=weightSeries().find(p=>p.d===chartSel);
+    if(pt){const svg=document.getElementById("weightChart"),r=svg.getBoundingClientRect();
+      chartScrub(r.left+chartX(pt.d)/CHART_W*r.width);}
+  }
   window.scrollTo(0,0);
 }
 function head(title,en,gear,wm){
@@ -1300,15 +1382,100 @@ function monkeySVG(size){
 const OUTFITS=[["daily","leaf","日常"],["xmas","tree","圣诞"],["newyear","packet","新春"],["birthday","cake","生日"],["scholar","book","学者"]];
 
 /* ============ 首页 ============ */
+/* 今日进度构成：健康 12 = 记体重/饮食达标/运动了/记睡眠/记饮水 5 项
+   + 每日打卡清单 7 项；步数、心情单独列在明细里，不计入 12 项。 */
+function todayProgressDetail(){
+  const t=todayStr(),d=S.daily[t]||{},checks=d.checks||[];
+  const H=(label,done,detail,target,extra)=>Object.assign({label,done,detail,target},extra||{});
+  const health=[
+    H("记体重",S.weights[t]!=null,
+      S.weights[t]!=null?"已记 "+S.weights[t]+" kg":"还没记今天的体重","#wVal"),
+    H("饮食达标",!!d.diet,d.diet?"已点亮":"还没点「饮食达标」","#dietChip"),
+    H("运动了",!!d.exercise,d.exercise?"已点亮":"还没点「运动了」","#exerciseChip"),
+    H("记睡眠",d.sleep!=null,
+      d.sleep!=null?"已记 "+d.sleep+" 小时":"还没记睡眠小时","#stSleep"),
+    H("记饮水",d.water!=null,
+      d.water==null?"还没记饮水":
+        "已记 "+d.water+" 杯"+(d.water<8?"，还差 "+(8-d.water)+" 杯到参考的 8 杯":"，喝够啦"),
+      "#stWater"),
+    ...CHECK_ITEMS.map((label,i)=>H("清单 · "+label,!!checks[i],
+      checks[i]?"已勾":"还没勾这一项",
+      '[data-action="toggle-check"][data-i="'+i+'"]'))
+  ];
+  const healthExtra=[
+    H("记步数（不计入 12 项）",d.steps!=null,
+      d.steps==null?"还没记步数":
+        "已记 "+d.steps+" 步"+(d.steps<7000?"，还差 "+(7000-d.steps)+" 步到 7000 步参考":"，步数很棒"),
+      "#stSteps"),
+    H("记心情（不计入 12 项）",!!S.moods[t],
+      S.moods[t]?"已种下今天的花":"还没记今天的心情","#moodCard",{tab:"life"})
+  ];
+  const tasks=S.tasks.filter(x=>x.date===t).map(x=>H(x.title,!!x.done,
+    x.done?"已完成":"还没做"+(x.mins?" · 预计 "+x.mins+" 分钟":""),
+    '[data-action="toggle-task"][data-id="'+x.id+'"]'));
+  const review=[];
+  [["concept","概念卡","concept"],["word","单词卡","english"]].forEach(([type,name,sub])=>{
+    dueCards(type).forEach((c,i)=>review.push(H(name+" · "+c.front,false,
+      "待复习 · 点卡片翻面后自评",".flash",{sub,idx:i})));
+  });
+  return {health,healthExtra,tasks,review,
+    healthDone:health.filter(x=>x.done).length,healthTotal:health.length,
+    taskDone:tasks.filter(x=>x.done).length,taskTotal:tasks.length,
+    due:review.length};
+}
 function todayProgress(){
-  const t=todayStr();const d=S.daily[t]||{};
-  const healthItems=[!!S.weights[t],!!d.diet,!!d.exercise,d.sleep!=null,d.water!=null];
-  const checksDone=(d.checks||[]).filter(Boolean).length;
-  const healthDone=healthItems.filter(Boolean).length+checksDone;
-  healthItems.push(...Array(7).fill(false));
-  const tasks=S.tasks.filter(x=>x.date===t);
-  const taskDone=tasks.filter(x=>x.done).length;
-  return {healthDone,healthTotal:healthItems.length,taskDone,taskTotal:tasks.length};
+  const p=todayProgressDetail();
+  return {healthDone:p.healthDone,healthTotal:p.healthTotal,
+    taskDone:p.taskDone,taskTotal:p.taskTotal,due:p.due};
+}
+function progRowHTML(item,kind){
+  return `<button class="prog-row ${item.done?"done":""}" data-action="prog-jump" data-kind="${kind}"
+    data-target="${esc(item.target)}"${item.sub?` data-sub="${item.sub}"`:""}${item.idx!=null?` data-idx="${item.idx}"`:""}${item.tab?` data-tab="${item.tab}"`:""}>
+    <span class="prog-box">${item.done?ic("check"):""}</span>
+    <span class="prog-main"><span class="prog-label">${esc(item.label)}</span>
+    <span class="prog-detail">${esc(item.detail)}${item.done?"":" · 点这里去完成 ›"}</span></span></button>`;
+}
+function openProgressSheet(kind){
+  const p=todayProgressDetail();
+  let title,sub,note="",rows;
+  if(kind==="health"){
+    title="健康打卡明细";
+    sub=p.healthDone+"/"+p.healthTotal+" · 还差 "+(p.healthTotal-p.healthDone)+" 项";
+    note=`<p class="muted prog-note">12 项 = 记体重、饮食达标、运动了、记睡眠、记饮水 5 项 ＋ 每日打卡清单 7 项。步数和心情在下面单独列，不计入 12 项。点没完成的那一项，直接跳过去做。</p>`;
+    rows=p.health.map(x=>progRowHTML(x,kind)).join("")
+      +`<div class="prog-extra-title">另外记一记（不计入 12 项）</div>`
+      +p.healthExtra.map(x=>progRowHTML(x,kind)).join("");
+  }else if(kind==="tasks"){
+    title="学习任务明细";
+    sub=p.taskTotal?(p.taskDone+"/"+p.taskTotal+" · 还差 "+(p.taskTotal-p.taskDone)+" 项"):"今天还没有任务";
+    rows=p.tasks.length?p.tasks.map(x=>progRowHTML(x,kind)).join("")
+      :progRowHTML({label:"添加今天的第一个任务",done:false,detail:"去学习页写一个小任务",target:"#taskTitle"},kind);
+  }else{
+    const nc=dueCards("concept").length,nw=dueCards("word").length;
+    title="待复习卡片明细";
+    sub=p.due?("共 "+p.due+" 张 · 概念 "+nc+" 张 · 单词 "+nw+" 张"):"今天都复习完啦";
+    rows=p.review.length?p.review.map(x=>progRowHTML(x,kind)).join("")
+      :`<div class="empty">今天的卡片都复习完了，明天会有新的到期卡片</div>`;
+  }
+  openSheet(`<h3>${title} <span class="hand muted">${sub}</span></h3>${note}
+    <div class="prog-list">${rows}</div>
+    <button class="btn ghost" data-action="close-sheet" style="width:100%;margin-top:12px">关闭</button>`);
+}
+function jumpToProgress(kind,target,sub,idx,tabOverride){
+  closeSheet();
+  if(tabOverride){tab=tabOverride}
+  else if(kind==="health"){tab="health";healthTab="fat";selDay.health=todayStr()}
+  else if(kind==="tasks"){tab="study";studyTab="today"}
+  else if(kind==="review"){tab="study";studyTab=sub||"concept";
+    flash={type:sub==="english"?"word":"concept",idx:Number(idx)||0,flipped:false}}
+  render();
+  setTimeout(()=>{
+    const n=document.querySelector(target);if(!n)return;
+    n.scrollIntoView({behavior:"smooth",block:"center"});
+    n.classList.remove("jump-flash");void n.offsetWidth;n.classList.add("jump-flash");
+    setTimeout(()=>n.classList.remove("jump-flash"),2300);
+    if(n.tagName==="INPUT")setTimeout(()=>{try{n.focus({preventScroll:true})}catch(e){}},500);
+  },90);
 }
 
 /* ============ 重要倒计时（生活页编辑，首页展示） ============ */
@@ -1371,9 +1538,12 @@ function viewHome(){
   <section class="card ticket"><span class="corner">★</span>
     <h2>今日进度</h2><div class="en hand">today</div>
     <div class="grid3" style="margin-top:12px">
-      <div class="stat"><div class="n">${p.healthDone}/${p.healthTotal}</div><div class="t">健康打卡</div></div>
-      <div class="stat"><div class="n">${p.taskDone}/${p.taskTotal}</div><div class="t">学习任务</div></div>
-      <div class="stat"><div class="n">${due}</div><div class="t">待复习卡片</div></div>
+      <button class="prog-stat" data-action="prog-open" data-kind="health" aria-label="看健康打卡明细">
+        <span class="n">${p.healthDone}/${p.healthTotal}</span><span class="t">健康打卡</span><span class="more">点看明细 ›</span></button>
+      <button class="prog-stat" data-action="prog-open" data-kind="tasks" aria-label="看学习任务明细">
+        <span class="n">${p.taskDone}/${p.taskTotal}</span><span class="t">学习任务</span><span class="more">点看明细 ›</span></button>
+      <button class="prog-stat" data-action="prog-open" data-kind="review" aria-label="看待复习卡片明细">
+        <span class="n">${due}</span><span class="t">待复习卡片</span><span class="more">点看明细 ›</span></button>
     </div>
     <div style="margin-top:8px">${progressBar((p.healthTotal+p.taskTotal)?(p.healthDone+p.taskDone)/(p.healthTotal+p.taskTotal)*100:0,"mint")}</div>
   </section>
@@ -1447,6 +1617,68 @@ function actualNear(ds){
   });
   return best;
 }
+/* ---- 折线图十字定位 ---- */
+const CHART_W=500,CHART_H=230,CHART_P=40,CHART_TOP=22,CHART_MIN=55,CHART_MAX=67.5;
+function chartX(ds){const total=diffDays(PLAN_START,PLAN_END);
+  return CHART_P+Math.max(0,Math.min(total,diffDays(PLAN_START,ds)))/total*(CHART_W-2*CHART_P)}
+function chartY(w){return CHART_H-34-(w-CHART_MIN)/(CHART_MAX-CHART_MIN)*(CHART_H-34-CHART_TOP)}
+function chartCrossSVG(x,y){
+  return `<g id="chartCross" pointer-events="none">
+    <line x1="${x}" y1="${CHART_TOP-6}" x2="${x}" y2="${CHART_H-34}" stroke="#7fb89e" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <line x1="${CHART_P}" y1="${y}" x2="${CHART_W-CHART_P}" y2="${y}" stroke="#7fb89e" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <circle cx="${x}" cy="${y}" r="10" fill="rgba(127,184,158,.28)"/>
+    <circle cx="${x}" cy="${y}" r="5.5" fill="#fffaf2" stroke="#5c8a72" stroke-width="3"/>
+  </g>`;
+}
+function interpSeries(series,ds,idx){
+  const last=series[series.length-1];
+  if(ds<series[0][0]){ /* 区间外按首段斜率外推，如对照线 11/30 ≈ 66.5 */
+    const span=diffDays(series[0][0],series[1][0])||1;
+    return series[0][idx]+(series[1][idx]-series[0][idx])/span*diffDays(series[0][0],ds);
+  }
+  if(ds>last[0]){
+    const prev=series[series.length-2],span=diffDays(prev[0],last[0])||1;
+    return last[idx]+(last[idx]-prev[idx])/span*diffDays(last[0],ds);
+  }
+  for(let i=1;i<series.length;i++){
+    if(ds<=series[i][0]){
+      const span=diffDays(series[i-1][0],series[i][0])||1;
+      const f=diffDays(series[i-1][0],ds)/span;
+      return series[i-1][idx]+(series[i][idx]-series[i-1][idx])*f;
+    }
+  }
+  return last[idx];
+}
+function chartTipHTML(p){
+  const dt=parseD(p.d);
+  let extra="";
+  if(chartShow.compare)extra+="对照 "+interpSeries(COMPARE_1KG,p.d,1).toFixed(1)+" kg";
+  if(chartShow.band){
+    const lo=interpSeries(STAGE_RANGES,p.d,1),hi=interpSeries(STAGE_RANGES,p.d,2);
+    extra+=(extra?" · ":"")+"温和区间 "+lo.toFixed(1)+"–"+hi.toFixed(1)+" kg";
+  }
+  return `<b>${dt.getMonth()+1}月${dt.getDate()}日 · ${p.w} kg</b>${extra?"<br>"+extra:""}`;
+}
+function chartScrub(clientX){
+  const svg=document.getElementById("weightChart");
+  const wrap=document.getElementById("chartWrap");
+  const tip=document.getElementById("chartTip");
+  if(!svg||!wrap||!tip)return;
+  const pts=weightSeries();
+  if(!pts.length)return;
+  const r=svg.getBoundingClientRect();
+  const vx=(clientX-r.left)/r.width*CHART_W;
+  let best=pts[0],bd=Infinity;
+  pts.forEach(p=>{const dd=Math.abs(chartX(p.d)-vx);if(dd<bd){bd=dd;best=p}});
+  chartSel=best.d;
+  const x=chartX(best.d),y=chartY(best.w);
+  const old=document.getElementById("chartCross");
+  if(old)old.outerHTML=chartCrossSVG(x,y);
+  tip.innerHTML=chartTipHTML(best);
+  tip.style.left=(x/CHART_W*100)+"%";
+  tip.style.top=(y/CHART_H*100)+"%";
+  tip.className="chart-tip show"+(x<115?" flip-l":x>CHART_W-115?" flip-r":"")+(y<72?" below":"");
+}
 function weightChart(){
   const W=500,H=230,P=40,top=22;
   const total=diffDays(PLAN_START,PLAN_END);
@@ -1482,9 +1714,15 @@ function weightChart(){
   }
   const legend=[["actual","#7b5a50","实际体重"],["compare","#e8a7b8","每周1kg对照"],["band","#a9d6c2","温和区间"]]
     .map(l=>`<button class="${chartShow[l[0]]?"on":""}" data-action="chart-toggle" data-v="${l[0]}"><span class="legend-dot" style="background:${l[1]}"></span>${l[2]}</button>`).join("");
+  const selPt=chartSel?pts.find(p=>p.d===chartSel):null;
+  const cross=selPt?chartCrossSVG(X(selPt.d),Y(selPt.w),W,H,P,top)
+    :`<g id="chartCross" style="display:none"></g>`;
   return `<div class="legend">${legend}</div>
-    <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="体重折线图">${g}</svg>
-    <p class="muted">横轴 11/30–1/20。粉色虚线是「每周下降1kg」的对照情景，不是必须达到的目标；绿色带是温和区间。</p>`;
+    <div class="chart-wrap" id="chartWrap">
+      <svg class="chart" id="weightChart" viewBox="0 0 ${W} ${H}" role="img" aria-label="体重折线图，点按或拖动看某天坐标">${g}${cross}</svg>
+      <div class="chart-tip${selPt?" show":""}" id="chartTip">${selPt?chartTipHTML(selPt):""}</div>
+    </div>
+    <p class="muted">点按或左右拖动折线图，十字虚线会定位到最近的记录点，显示那天的日期和体重。横轴 11/30–1/20。粉色虚线是「每周下降1kg」的对照情景，不是必须达到的目标；绿色带是温和区间。</p>`;
 }
 function planStripHTML(){
   let cells="";
@@ -1635,8 +1873,8 @@ function viewFat(){
     <p class="muted">${sel} ${sel===t?"（今天）":""} · 点日期切换，下面勾的是这一天的清单</p>
     <div class="checklist">${checkHTML}</div>
     <div class="row wrap" style="margin-top:12px">
-      <button class="chip ${d.diet?"on":""}" data-action="toggle-daily" data-k="diet">${ic("salad")} 饮食达标</button>
-      <button class="chip ${d.exercise?"on":""}" data-action="toggle-daily" data-k="exercise">${ic("walk")} 运动了</button>
+      <button class="chip ${d.diet?"on":""}" id="dietChip" data-action="toggle-daily" data-k="diet">${ic("salad")} 饮食达标</button>
+      <button class="chip ${d.exercise?"on":""}" id="exerciseChip" data-action="toggle-daily" data-k="exercise">${ic("walk")} 运动了</button>
     </div>
     <div class="grid3" style="margin-top:12px">
       <div><label>睡眠 小时</label><input type="number" step="0.5" inputmode="decimal" id="stSleep" value="${d.sleep==null?"":d.sleep}"></div>
@@ -2834,6 +3072,22 @@ document.addEventListener("pointerdown",e=>{
   document.addEventListener("pointercancel",up);
 });
 
+
+/* ---- 折线图点按/拖动十字定位（touch-action:pan-y，横拖不滚页） ---- */
+document.addEventListener("pointerdown",e=>{
+  const svg=e.target.closest&&e.target.closest("#weightChart");
+  if(!svg)return;
+  e.preventDefault();
+  chartScrub(e.clientX);
+  const move=ev=>chartScrub(ev.clientX);
+  const up=()=>{document.removeEventListener("pointermove",move);
+    document.removeEventListener("pointerup",up);
+    document.removeEventListener("pointercancel",up)};
+  document.addEventListener("pointermove",move);
+  document.addEventListener("pointerup",up);
+  document.addEventListener("pointercancel",up);
+});
+
 /* ============ 事件处理 ============ */
 const val=id=>{const el=document.getElementById(id);return el?el.value.trim():""};
 document.addEventListener("click",e=>{
@@ -2849,6 +3103,8 @@ document.addEventListener("click",e=>{
       const target=el.dataset.open==="mood"?"moodCard":el.dataset.open==="worry"?"worryCard":el.dataset.open==="timer"?"timerCard":null;
       if(target){const n=document.getElementById(target);if(n)n.scrollIntoView({behavior:"smooth"})}
       break}
+    case "prog-open": openProgressSheet(el.dataset.kind);break;
+    case "prog-jump": jumpToProgress(el.dataset.kind,el.dataset.target,el.dataset.sub,el.dataset.idx,el.dataset.tab);break;
     case "goto-countdowns":{
       tab="life";render();
       const n=document.getElementById("countdownCard");
