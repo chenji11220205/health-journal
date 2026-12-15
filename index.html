@@ -1243,6 +1243,23 @@ body.dark .symptom-grid .chip.on{box-shadow:inset 0 0 0 1.5px #a96a7c}
 .fan-type i{width:9px;height:9px;border-radius:50%;display:block}
 #sheet .fan-form label{display:block;margin-top:8px}
 .fan-link{color:#3d7a68;text-decoration:none;font-weight:600}
+.fan-link-btn{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:6px 12px;border-radius:999px;
+  background:var(--mint-soft,#e7f3ed);border:1.5px solid var(--mint2);color:#2f6b57;text-decoration:none;font-weight:700;font-size:12.5px}
+.fan-thumb{flex:0 0 auto;width:56px;height:56px;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);
+  padding:0;cursor:pointer;background:var(--paper)}
+.fan-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.fan-img-preview{width:100%;max-height:190px;object-fit:contain;border-radius:16px;border:1.5px solid var(--line);background:var(--paper);display:block}
+.fan-img-empty{border:1.5px dashed var(--line);border-radius:16px;padding:18px;text-align:center;color:var(--muted);font-size:13px}
+.life-tabs{margin:2px 0 14px}
+.life-tab.fan.on{background:#f7dbe3;border-color:#e8a7b8;color:#8a3a50}
+.spend-strip{display:flex;justify-content:space-between;gap:10px;background:var(--paper);border:1.5px solid var(--line);
+  border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:13px;color:var(--muted)}
+.spend-strip strong{color:#8a3a50;font-size:16px}
+.photo-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px}
+.photo-strip .photo{flex:0 0 104px}
+.quick-group{font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 6px}
+.mag-sec{font-size:15px;font-weight:700;color:var(--choco-dark);margin:16px 0 4px}
+.search-hit{cursor:pointer}
 body.dark .fan-tab.cp.on,body.dark .fan-chip.cp.on{background:#5a3540;color:#f3c3d0}
 .fan-shelf-note{font-size:12.5px;color:var(--muted);margin:-2px 0 4px}
 .fan-group{font-size:13px;font-weight:700;color:#8a3a50;margin:12px 0 2px}
@@ -1257,9 +1274,9 @@ body.dark .fan-tag-check:has(input:checked){background:#5a3540;color:#f3c3d0}
 /* ===== 双人大小平衡 + 自然动作（呼吸/挤压拉伸/错峰/弧线） ===== */
 #petStage{transition:left .5s cubic-bezier(.34,1.3,.64,1),transform .34s cubic-bezier(.34,1.4,.64,1)}
 #petMonkeyWrap>span{transition:width .5s cubic-bezier(.34,1.3,.64,1)}
-.room-stage.friend-on #petStage{left:27%}
-.room-stage.friend-on #petMonkeyWrap>span{width:min(148px,38vw)!important}
-#sharkStage{right:2.5%;bottom:6px;width:min(133px,34vw);transition:width .5s cubic-bezier(.34,1.3,.64,1);
+.room-stage.friend-on #petStage{left:24.6%}
+.room-stage.friend-on #petMonkeyWrap>span{width:min(128px,33vw)!important}
+#sharkStage{right:6px;bottom:6px;width:min(140px,36vw);transition:width .5s cubic-bezier(.34,1.3,.64,1);
   animation:sharkEnter .65s cubic-bezier(.34,1.45,.64,1)}
 @keyframes sharkEnter{0%{transform:translateX(46px) translateY(6px) scale(.92);opacity:0}
   60%{transform:translateX(-4px) translateY(-7px) scale(1.02);opacity:1}
@@ -1611,8 +1628,8 @@ S.fandom.forEach(f=>{ /* 旧追星记录迁移进陈思罕专区 */
   if(f.note==null)f.note="";
 });
 function save(){
-  try{ localStorage.setItem(KEY,JSON.stringify(S)); }
-  catch(e){ toast("存储空间不足，先导出备份再删几张照片吧"); }
+  try{ localStorage.setItem(KEY,JSON.stringify(S)); return true; }
+  catch(e){ toast("存储空间不足，先导出备份再删几张照片吧"); return false; }
 }
 const dailyOf=d=>S.daily[d]||(S.daily[d]={});
 let toastTimer=null;
@@ -1625,6 +1642,9 @@ let tab="home", healthTab="fat", studyTab="today";
 let calCursor={life:todayStr().slice(0,7),health:todayStr().slice(0,7),period:todayStr().slice(0,7),fanSolo:todayStr().slice(0,7),fanCp:todayStr().slice(0,7)};
 let selDay={life:todayStr(),health:todayStr(),period:todayStr(),fanSolo:todayStr(),fanCp:todayStr()};
 let fanTab="solo", fanFilter="all", fanQuery="", fanFicFilter="all";
+let lifeTab=(S.settings&&S.settings.lifeTab)==="fandom"?"fandom":"daily";
+let lifeQuery="", photoFilter="all", photoTag="daily", qPhotoTag="daily";
+function setLifeTab(v){lifeTab=v;S.settings.lifeTab=v;save()}
 let flash={type:"concept",idx:0,flipped:false};
 let noteFilter="全部", conceptCat="全部", conceptQuery="";
 let planSel=(()=>{const t=todayStr();return t<"2026-11-30"?"2026-11-30":t>"2027-01-20"?"2027-01-20":t})();
@@ -1971,7 +1991,7 @@ function openProgressSheet(kind){
 }
 function jumpToProgress(kind,target,sub,idx,tabOverride){
   closeSheet();
-  if(tabOverride){tab=tabOverride}
+  if(tabOverride){tab=tabOverride;if(tab==="life")setLifeTab("daily")}
   else if(kind==="health"){tab="health";healthTab="fat";selDay.health=todayStr()}
   else if(kind==="tasks"){tab="study";studyTab="today"}
   else if(kind==="review"){tab="study";studyTab=sub||"concept";
@@ -2481,7 +2501,9 @@ function dayDots(ds){
   if(S.moods[ds])a.push("#a9d6c2");
   if(S.photos.some(p=>p.date===ds))a.push("#e9c46a");
   if(S.tasks.some(x=>x.date===ds&&x.done)||S.studyLog[ds])a.push("#8fb8a8");
-  return a;
+  S.fandom.filter(f=>f.date===ds).forEach(f=>{
+    const c=fanTypeOf(f.scope,f.type)[2];if(!a.includes(c))a.push(c);});
+  return a.slice(0,6);
 }
 function daySummary(ds){
   const bits=[];const d=S.daily[ds]||{};
@@ -2526,12 +2548,28 @@ function fanDots(scope){
     return seen.slice(0,4);
   };
 }
+const fanSpendMonth=ym=>S.fandom.filter(f=>f.type==="merch"&&f.owned!==false&&f.date&&f.date.startsWith(ym))
+  .reduce((sum,f)=>sum+(Number(f.price)||0),0);
 function fanStreak(scope){
   const days=new Set(fanRecs(scope).filter(f=>f.type==="biz").map(f=>f.date));
   let d=todayStr();if(!days.has(d))d=addDays(d,-1);
   let n=0;while(days.has(d)){n++;d=addDays(d,-1);}
   return n;
 }
+function normLink(raw){
+  let v=String(raw||"").trim();if(!v)return "";
+  const m=v.match(/https?:\/\/[^\s，。；、）)】]+/i)||v.match(/(?:www\.|m\.weibo\.cn|weibo\.com|lofter\.com|archiveofourown\.org|jjwxc\.net)[^\s，。；、）)】]*/i);
+  if(m)v=m[0];
+  if(!/^https?:\/\//i.test(v))v="https://"+v;
+  try{const u=new URL(v);if(!u.hostname.includes("."))return null;
+    if(u.protocol!=="http:"&&u.protocol!=="https:")return null;return u.href}catch(e){return null}
+}
+function fanLinkHTML(f){
+  const href=normLink(f.link);if(!href)return "";
+  const weibo=/weibo\.(com|cn)/i.test(href);
+  return `<div><a class="fan-link-btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${ic("star")} ${weibo?"打开微博":"打开链接"} ›</a></div>`;
+}
+let pendingFanImg="";
 function fanItemHTML(f){
   const tp=fanTypeOf(f.scope,f.type);const t=todayStr();const bits=[];
   bits.push(f.date);
@@ -2549,13 +2587,17 @@ function fanItemHTML(f){
     bits.push(left===0?"就是今天":left>0?"还有 "+left+" 天":"已过 "+(-left)+" 天");}
   if(f.level)bits.push(esc(f.level));
   if(f.note)bits.push(esc(f.note));
-  const link=f.link?` <a class="fan-link" href="${esc(f.link)}" target="_blank" rel="noopener">打开链接</a>`:"";
+  const link=fanLinkHTML(f);
   const doneBtn=((f.type==="material"&&f.status!=="看完")||(f.type==="cpfic"&&["想看","在看"].includes(f.status||"想看")))
     ?`<button class="btn small mint" data-action="fan-done" data-id="${f.id}">看完打卡</button>`:"";
-  return `<div class="item"><div class="main">
+  const syncBtn=f.type==="important"
+    ?`<button class="btn small mint" data-action="fan-sync-cd" data-id="${f.id}">${(S.countdowns||[]).some(c=>c.sourceFanId===f.id)?"已同步首页":"同步到首页"}</button>`:"";
+  const thumb=(f.type==="merch"&&f.img)
+    ?`<button class="fan-thumb" data-action="fan-img-view" data-id="${f.id}" aria-label="查看周边图片"><img src="${f.img}" alt="周边图片"></button>`:"";
+  return `<div class="item">${thumb}<div class="main">
     <div class="title"><span class="tag" style="background:${tp[2]}33;border-color:${tp[2]}">${tp[1]}</span>${esc(f.title||"")}</div>
-    <div class="sub">${fanHearts(f.rating)} ${bits.join(" · ")}${link}</div></div>
-    ${doneBtn}
+    <div class="sub">${fanHearts(f.rating)} ${bits.join(" · ")}</div>${link}</div>
+    ${doneBtn}${syncBtn}
     <div class="fan-acts">
       <button class="icon-btn" data-action="fan-edit" data-id="${f.id}" aria-label="编辑">${ic("pencil")}</button>
       <button class="icon-btn" data-action="fan-del" data-id="${f.id}" aria-label="删除">${ic("trash")}</button>
@@ -2633,12 +2675,13 @@ function fandomCardHTML(){
     </div>
     <div class="fan-stats">${stats.map(s=>
       `<div class="fan-stat"><div class="n">${s[0]}</div><div class="t">${s[1]}</div></div>`).join("")}</div>
-    ${calendarHTML(which,fanDots(scope))}
-    <div class="fan-legend">${FAN_TYPES[scope].map(x=>
-      `<span><i style="background:${x[2]}"></i>${x[1]}</span>`).join("")}</div>
-    <div class="fan-sec">${ic("calendar")} ${sel}${sel===t?"（今天）":""}的记录</div>
-    ${fanListHTML(dayRecs,"这一天还没有记录")}
-    <button class="btn mint fan-add" data-action="fan-add">＋ 给这一天记一笔</button>
+    <div class="spend-strip"><span>本月追星花费（周边已拥有自动计）</span><strong>¥${fanSpendMonth(ym).toFixed(0)}</strong></div>
+    ${(()=>{const fp=S.photos.filter(x=>x.tag==="fandom").slice().reverse().slice(0,8);
+      return fp.length?`<div class="fan-sec">${ic("camera")} 追星照片</div>
+        <div class="photo-strip">${fp.map(x=>`<div class="photo"><img src="${x.dataUrl}" alt="追星照片">
+          <div class="cap">${x.date.slice(5)} ${esc(x.caption||"")}</div></div>`).join("")}</div>`:""})()}
+    <button class="btn mint fan-add" data-action="fan-add">＋ 给 ${selDay.life}${selDay.life===t?"（今天）":""} 记一笔追星记录</button>
+    <p class="muted" style="margin-top:6px">日期在上方统一日历里选，日常和追星共用一个日历。</p>
     <div class="fan-sec">${ic("star")} 今日营业打卡</div>
     <p class="muted">他${cp?"们":""}今天营业了吗？点一下打卡，再点一次取消。连续营业 ${fanStreak(scope)} 天。</p>
     <div class="fan-chips">${bizToday}</div>
@@ -2675,7 +2718,7 @@ function openFanSheet(scope,type,rec,date){
     <input type="text" id="fanTitle" placeholder="${type==="material"?"物料名称，如：某舞台直拍":type==="candy"?"糖点标题，如：同框比心":type==="merch"?"周边名称，如：小卡":type==="important"?"如：生日 / 演出日":type==="cpfic"?"CP文标题，如：《某某》":"标题"}" value="${esc(r.title||"")}">`;
   if(type==="material")fields+=`<div class="grid2"><div><label>分类</label>${sel("fanCat",FAN_MAT_CAT,r.cat||"舞台")}</div>
     <div><label>状态</label>${sel("fanStatus",["想看","在看","看完"],r.status||"想看")}</div></div>
-    <label>链接（可空）</label><input type="url" id="fanLink" placeholder="粘贴物料链接" value="${esc(r.link||"")}">`;
+    <label>物料链接（粘贴微博链接，可空）</label><input type="text" inputmode="url" id="fanLink" placeholder="粘贴微博链接，如 https://weibo.com/…" value="${esc(r.link||"")}">`;
   if(type==="cpfic"){
     const curTags=Array.isArray(r.tags)?r.tags:String(r.tags||"").split(/[、,，/]/).filter(Boolean);
     fields+=`<label>作者</label><input type="text" id="fanAuthor" placeholder="作者名" value="${esc(r.author||"")}">
@@ -2683,17 +2726,28 @@ function openFanSheet(scope,type,rec,date){
     <div><label>状态</label>${sel("fanStatus",FAN_FIC_STATUS,r.status||"想看")}</div></div>
     <label>标签（可多选）</label><div class="fan-tag-grid">${FAN_FIC_TAGS.map(tg=>
       `<label class="fan-tag-check"><input type="checkbox" name="fanTag" value="${tg}" ${curTags.includes(tg)?"checked":""}>${tg}</label>`).join("")}</div>
-    <label>链接（可空）</label><input type="url" id="fanLink" placeholder="粘贴原文链接" value="${esc(r.link||"")}">`;
+    <label>原文链接（粘贴微博/LOFTER链接，可空）</label><input type="text" inputmode="url" id="fanLink" placeholder="粘贴原文链接，如 https://weibo.com/…" value="${esc(r.link||"")}">`;
   }
   if(type==="biz")fields+=`<label>营业类型</label>${sel("fanBizType",FAN_BIZ[scope],r.bizType||FAN_BIZ[scope][0])}`;
   if(type==="candy")fields+=`<label>糖点类型</label>${sel("fanCat",["同框","互动","同款","舞台","其他"],r.cat||"同框")}`;
-  if(type==="merch")fields+=`<div class="grid2"><div><label>价格 ¥（可空）</label>
+  if(type==="moment"||type==="candy")fields+=`<label>链接（粘贴微博链接，可空）</label>
+    <input type="text" inputmode="url" id="fanLink" placeholder="粘贴微博链接，如 https://weibo.com/…" value="${esc(r.link||"")}">`;
+  if(type==="merch"){pendingFanImg=r.img||"";
+    fields+=`<label>周边图片</label><div id="fanImgBox">${pendingFanImg
+      ?`<img class="fan-img-preview" src="${pendingFanImg}" alt="周边图片">`
+      :`<div class="fan-img-empty">还没有图片，拍一张小卡/娃娃贴上来吧</div>`}</div>
+    <div class="row" style="margin-top:8px">
+      <label class="btn mint grow" style="cursor:pointer;text-align:center;margin:0">${ic("camera")} ${pendingFanImg?"换一张图片":"添加图片"}
+        <input type="file" accept="image/*" id="fanImgFile" hidden></label>
+      ${pendingFanImg?`<button class="btn ghost" data-action="fan-img-remove" style="margin:0">移除图片</button>`:""}
+    </div>
+    <div class="grid2"><div><label>价格 ¥（可空）</label>
     <input type="number" inputmode="decimal" id="fanPrice" value="${esc(r.price||"")}"></div>
-    <div><label>状态</label>${sel("fanOwned",["已拥有","想拥有"],r.owned===false?"想拥有":"已拥有")}</div></div>`;
+    <div><label>状态</label>${sel("fanOwned",["已拥有","想拥有"],r.owned===false?"想拥有":"已拥有")}</div></div>`;}
   if(["material","moment","candy","cpfic"].includes(type))
     fields+=`<label>${type==="candy"?"糖度":type==="cpfic"?"评分":"心动评分"}（0-5）</label>
       ${sel("fanRating",["0","1","2","3","4","5"],String(r.rating||0))}`;
-  fields+=`<label>${type==="cpfic"?"备注 / 名场面摘录（可空）":"备注"+(type==="diary"?"（一句话嗑糖日记）":"（可空）")}</label>
+  fields+=`<label>${type==="cpfic"?"备注 / 名场面摘录（可空）":type==="merch"?"备注（可空）":"备注"+(type==="diary"?"（一句话嗑糖日记）":"（可空）")}</label>
     <textarea id="fanNote" placeholder="${type==="diary"?"今天嗑到了…":type==="cpfic"?"摘一句最戳的，或者写下读后感…":"写点什么…"}">${esc(r.note||"")}</textarea>`;
   openSheet(`<h3>${ic(cp?"heart":"fox")} ${rec?"编辑":"新增"}${tp[1]}</h3>
     <div class="fan-form">${fields}</div>
@@ -2706,9 +2760,11 @@ function viewLife(){
   const t=todayStr();const sel=selDay.life;const mood=S.moods[t];
   const garden=Object.keys(S.moods).sort().slice(-28)
     .map(d=>`<span title="${d}">${moodFlower(S.moods[d].level)}</span>`).join("");
-  const photos=S.photos.slice().reverse().slice(0,12).map(p=>`
+  const photos=S.photos.filter(x=>photoFilter==="all"||(x.tag||"daily")===photoFilter)
+    .slice().reverse().slice(0,12).map(p=>`
     <div class="photo"><img src="${p.dataUrl}" alt="照片">
       <div class="cap">${p.date.slice(5)} ${esc(p.caption||"")}
+      <button class="tag" data-action="photo-tag" data-id="${p.id}" title="切换日常/追星标签">${p.tag==="fandom"?"追星":"日常"}</button>
       <button class="icon-btn" data-action="del-photo" data-id="${p.id}">${ic("trash")}</button></div></div>`).join("");
   const capsules=S.capsules.slice().reverse().map(c=>{
     const open=c.unlock<=t;
@@ -2735,14 +2791,49 @@ function viewLife(){
   const monthSpend=Object.keys(S.daily).filter(d=>d.startsWith(ym))
     .reduce((s,d)=>s+(Number(S.daily[d].spend)||0),0);
   const todaySpend=(S.daily[t]||{}).spend;
-  return head(`<span class="brk">【</span><span class="tm">生</span><span class="tb">活</span><span class="brk">】</span>`,"life records",false,"simple days")+`
-  <section class="card calendar-card"><span class="corner">★</span>
-    <h2>统一日历</h2><div class="en hand">one calendar for everything</div>
+  const lq=lifeQuery.trim().toLowerCase();
+  const lifeHits=!lq?[]:[
+    ...Object.keys(S.moods).filter(d=>(d+(S.moods[d].text||"")).toLowerCase().includes(lq))
+      .map(d=>({t:"心情 · "+d+" "+(S.moods[d].text||""),go:"moodCard"})),
+    ...S.photos.filter(x=>((x.caption||"")+x.date).toLowerCase().includes(lq))
+      .map(x=>({t:"照片 · "+x.date+" "+(x.caption||""),go:"photoCard"})),
+    ...S.capsules.filter(c=>(c.title+c.created).toLowerCase().includes(lq))
+      .map(c=>({t:"时间胶囊 · "+c.title,go:"capsuleCard"})),
+    ...S.anniversaries.filter(a=>(a.name+a.date).toLowerCase().includes(lq))
+      .map(a=>({t:"纪念日 · "+a.name+" "+a.date,go:"anniCard"})),
+    ...(S.countdowns||[]).filter(c=>(c.title+c.date).toLowerCase().includes(lq))
+      .map(c=>({t:"倒计时 · "+c.title+" "+c.date,go:"countdownCard"}))
+  ].slice(0,12);
+  const fanDayRecs=S.fandom.filter(f=>f.date===sel)
+    .sort((a,b)=>String(b.id).localeCompare(String(a.id)));
+  const unifiedCal=`<section class="card calendar-card"><span class="corner">★</span>
+    <h2>生活日历</h2><div class="en hand">one calendar · daily + fandom</div>
     <div style="margin:10px 0">${calendarHTML("life",dayDots)}</div>
-    <p class="muted">圆点：粉=经期 棕=健康 绿=心情 黄=照片 青=学习。点日期看当天。</p>
-    <strong>${sel}</strong>
+    <div class="fan-legend">
+      <span><i style="background:#a9d6c2"></i>日常·心情</span><span><i style="background:#7b5a50"></i>日常·健康</span>
+      <span><i style="background:#e9c46a"></i>日常·照片</span><span><i style="background:#e8a7b8"></i>经期/心动</span>
+      <span><i style="background:#8fb8a8"></i>补物料</span><span><i style="background:#e87a9a"></i>糖点</span>
+      <span><i style="background:#a678c9"></i>CP文/周边</span>
+    </div>
+    <strong>${sel}${sel===t?"（今天）":""}</strong>
+    <div class="fan-sec">${ic("flower")} 日常生活</div>
     ${daySummary(sel).length?daySummary(sel).map(b=>`<div class="item"><div class="main">${b}</div></div>`).join("")
-      :`<div class="empty">这一天还没有记录</div>`}
+      :`<div class="empty">这一天还没有日常记录</div>`}
+    <div class="fan-sec">${ic("fox")} 追星生活</div>
+    ${fanListHTML(fanDayRecs,"这一天还没有追星记录")}
+  </section>`;
+  const lifeTabs=`<div class="fan-tabs life-tabs">
+    <button class="fan-tab life-tab ${lifeTab==="daily"?"on":""}" data-action="life-tab" data-v="daily">${ic("flower")} 日常生活</button>
+    <button class="fan-tab life-tab fan ${lifeTab==="fandom"?"on":""}" data-action="life-tab" data-v="fandom">${ic("fox")} 追星生活</button>
+  </div>`;
+  if(lifeTab==="fandom")
+    return head(`<span class="brk">【</span><span class="tm">生</span><span class="tb">活</span><span class="brk">】</span>`,"life records",false,"simple days")+unifiedCal+lifeTabs+fandomCardHTML();
+  return head(`<span class="brk">【</span><span class="tm">生</span><span class="tb">活</span><span class="brk">】</span>`,"life records",false,"simple days")+unifiedCal+lifeTabs+`
+  <section class="card"><span class="corner">${ic("pencil")}</span>
+    <h2>搜日常记录</h2><div class="en hand">search daily</div>
+    <input type="search" id="lifeSearch" placeholder="搜心情 / 照片 / 胶囊 / 纪念日 / 倒计时…" value="${esc(lifeQuery)}" style="margin-top:10px">
+    ${lq?(lifeHits.length?lifeHits.map(h=>`<div class="item search-hit" data-action="life-jump" data-v="${h.go}"><div class="main">${esc(h.t)}</div></div>`).join("")
+      :`<div class="empty">日常里没搜到，追星记录在追星生活里搜</div>`):""}
   </section>
   ${countdownCardHTML()}
   <section class="card" id="moodCard"><span class="corner">${ic("flower")}</span>
@@ -2754,14 +2845,22 @@ function viewLife(){
     <button class="btn mint" data-action="save-mood">种下今天的花</button>
     ${garden?`<p class="muted" style="margin-top:14px">心情花园（最近 ${Math.min(28,Object.keys(S.moods).length)} 天）</p><div class="garden">${garden}</div>`:""}
   </section>
-  <section class="card stamp-frame"><span class="corner">${ic("camera")}</span>
+  <section class="card stamp-frame" id="photoCard"><span class="corner">${ic("camera")}</span>
     <h2>每日照片墙</h2><div class="en hand">photo stamps</div>
+    <div class="fan-chips">
+      ${[["all","全部"],["daily","日常"],["fandom","追星"]].map(x=>
+        `<button class="fan-chip ${photoFilter===x[0]?"on":""}" data-action="photo-filter" data-v="${x[0]}">${x[1]}</button>`).join("")}
+    </div>
     <div class="row" style="margin:10px 0">
       <input type="text" id="photoCap" placeholder="照片小标题（可空）" class="grow" style="margin:0">
       <label class="btn mint" style="cursor:pointer">＋ 加照片
         <input type="file" accept="image/*" id="photoFile" hidden></label>
     </div>
-    ${photos?`<div class="photos">${photos}</div>`:`<div class="empty">还没有照片，加一张今天的吧</div>`}
+    <div class="row" style="align-items:center;gap:8px"><span class="muted">新照片标签</span>
+      ${[["daily","日常"],["fandom","追星"]].map(x=>
+        `<button class="fan-chip ${photoTag===x[0]?"on":""}" data-action="photo-new-tag" data-v="${x[0]}" style="flex:0 0 84px">${x[1]}</button>`).join("")}
+    </div>
+    ${photos?`<div class="photos">${photos}</div>`:`<div class="empty">这个标签下还没有照片，加一张今天的吧</div>`}
   </section>
   <section class="card" id="worryCard"><span class="corner">♪</span>
     <h2>烦恼粉碎 / 封存</h2><div class="en hand">worry shredder</div>
@@ -2776,7 +2875,7 @@ function viewLife(){
     </div>
     ${worries?`<div style="margin-top:8px">${worries}</div>`:""}
   </section>
-  <section class="card"><span class="corner">${ic("letter")}</span>
+  <section class="card" id="capsuleCard"><span class="corner">${ic("letter")}</span>
     <h2>时间胶囊</h2><div class="en hand">time capsule</div>
     <input type="text" id="capTitle" placeholder="胶囊标题">
     <textarea id="capText" placeholder="写给未来的自己…"></textarea>
@@ -2784,8 +2883,7 @@ function viewLife(){
       <button class="btn mint" data-action="add-capsule">埋下胶囊</button></div>
     ${capsules?`<div style="margin-top:8px">${capsules}</div>`:""}
   </section>
-  ${fandomCardHTML()}
-  <section class="card"><span class="corner">${ic("cake")}</span>
+  <section class="card" id="anniCard"><span class="corner">${ic("cake")}</span>
     <h2>纪念日</h2><div class="en hand">anniversaries</div>
     <div class="grid2">
       <input type="text" id="anniName" placeholder="名称" style="margin:0">
@@ -2801,7 +2899,7 @@ function viewLife(){
       <input type="number" inputmode="decimal" id="spendVal" placeholder="¥" value="${todaySpend==null?"":todaySpend}" class="grow" style="margin:0">
       <button class="btn mint" data-action="save-spend">记下</button>
     </div>
-    <p class="muted">本月累计 ¥${monthSpend.toFixed(0)}，就记一句话，不做完整记账。</p>
+    <p class="muted">本月日常累计 ¥${monthSpend.toFixed(0)}。追星花费 ¥${fanSpendMonth(ym).toFixed(0)} 在追星生活单独算，不重复计。</p>
   </section>
   <section class="card ticket"><span class="corner">${ic("news")}</span>
     <h2>${Number(ym.slice(5))} 月生活杂志</h2><div class="en hand">monthly magazine · 自动生成</div>
@@ -2818,16 +2916,27 @@ function magazineHTML(ym){
   const photos=S.photos.filter(p=>inMonth(p.date));
   const tasksDone=S.tasks.filter(x=>inMonth(x.date)&&x.done).length;
   const spend=Object.keys(S.daily).filter(inMonth).reduce((s,d)=>s+(Number(S.daily[d].spend)||0),0);
-  if(!moodDays.length&&!wDays.length&&!photos.length&&!study)
+  const fanMonth=S.fandom.filter(f=>f.date&&inMonth(f.date));
+  const fanStats=[
+    [fanMonth.filter(f=>f.type==="material"&&f.status==="看完").length,"补物料看完"],
+    [new Set(fanMonth.filter(f=>f.type==="biz").map(f=>f.date)).size,"营业天数"],
+    [fanMonth.filter(f=>f.type==="candy").length,"糖点"],
+    [fanMonth.filter(f=>f.type==="candy").reduce((s,f)=>s+(Number(f.rating)||0),0),"本月糖量"],
+    [fanMonth.filter(f=>f.type==="cpfic"&&f.status==="看完").length,"CP文看完"],
+    ["¥"+fanSpendMonth(ym).toFixed(0),"追星花费"]];
+  if(!moodDays.length&&!wDays.length&&!photos.length&&!study&&!fanMonth.length)
     return `<div class="empty">这个月还没有足够记录，杂志会在月底自动长出来 ♪</div>`;
-  return `<div class="grid3" style="margin-top:12px">
+  return `<div class="mag-sec">日常生活篇</div><div class="grid3" style="margin-top:8px">
       <div class="stat"><div class="n">${avgMood?moodFlower(Math.round(avgMood)):"—"}</div><div class="t">平均心情</div></div>
       <div class="stat"><div class="n">${wChange==null?"—":(wChange>0?"+":"")+wChange.toFixed(1)}</div><div class="t">体重变化 kg</div></div>
       <div class="stat"><div class="n">${study}</div><div class="t">学习分钟</div></div>
       <div class="stat"><div class="n">${photos.length}</div><div class="t">照片</div></div>
       <div class="stat"><div class="n">${tasksDone}</div><div class="t">完成任务</div></div>
-      <div class="stat"><div class="n">¥${spend.toFixed(0)}</div><div class="t">本月花费</div></div>
+      <div class="stat"><div class="n">¥${spend.toFixed(0)}</div><div class="t">日常花费</div></div>
     </div>
+    <div class="mag-sec">追星生活篇</div>
+    <div class="grid3" style="margin-top:8px">${fanStats.map(x=>
+      `<div class="stat"><div class="n">${x[0]}</div><div class="t">${x[1]}</div></div>`).join("")}</div>
     ${photos.length?`<div class="photos" style="margin-top:12px">${photos.slice(0,6).map(p=>
       `<div class="photo"><img src="${p.dataUrl}" alt="照片"><div class="cap">${p.date.slice(5)}</div></div>`).join("")}</div>`:""}`;
 }
@@ -3040,7 +3149,7 @@ function settingsSheet(){
 }
 function quickSheet(type){
   type=type||"weight";
-  const types=[["weight","scale","体重"],["mood","flower","心情"],["photo","camera","照片"],["note","pencil","笔记"],["task","check","任务"]];
+  const types=[["weight","scale","体重"],["mood","flower","心情"],["photo","camera","照片"],["note","pencil","笔记"],["task","check","任务"],["fandom","fox","追星"]];
   let form="";
   if(type==="weight")form=`<label>体重 kg</label><input type="number" step="0.05" inputmode="decimal" id="qWeight" placeholder="如 65.9">
     <button class="btn" data-action="quick-save" data-type="weight" style="width:100%">记下</button>`;
@@ -3050,20 +3159,33 @@ function quickSheet(type){
     <p class="muted">先点表情，再点保存</p>
     <button class="btn" data-action="quick-save" data-type="mood" style="width:100%">种下这朵花</button>`;
   else if(type==="photo")form=`<input type="text" id="qPhotoCap" placeholder="照片小标题（可空）">
+    <div class="row" style="align-items:center;gap:8px;margin-bottom:10px"><span class="muted">标签</span>
+      ${[["daily","日常"],["fandom","追星"]].map(x=>
+        `<button class="fan-chip ${qPhotoTag===x[0]?"on":""}" data-action="quick-photo-tag" data-v="${x[0]}" style="flex:0 0 84px">${x[1]}</button>`).join("")}
+    </div>
     <label class="btn mint" style="cursor:pointer;display:block;text-align:center">${ic("camera")} 选择照片
       <input type="file" accept="image/*" id="qPhotoFile" hidden></label>`;
   else if(type==="note")form=`<input type="text" id="qNoteTitle" placeholder="标题">
     <textarea id="qNoteBody" placeholder="写点什么…"></textarea>
     <button class="btn" data-action="quick-save" data-type="note" style="width:100%">保存笔记</button>`;
+  else if(type==="fandom")form=`<p class="muted">去追星生活记一笔：补物料、营业打卡、糖点、CP文都可以</p>
+    <div class="grid2">
+      <button class="btn mint" data-action="quick-fandom" data-v="solo" style="margin:0">${ic("fox")} 记陈思罕</button>
+      <button class="btn" data-action="quick-fandom" data-v="cp" style="margin:0">${ic("heart")} 记铭罕CP</button>
+    </div>`;
   else form=`<input type="text" id="qTaskTitle" placeholder="今日任务">
     <button class="btn" data-action="quick-save" data-type="task" style="width:100%">加到今日任务</button>`;
+  const chip=t=>`<button class="chip ${type===t[0]?"on":""}" data-action="quick-type" data-v="${t[0]}">${ic(t[1])} ${t[2]}</button>`;
   openSheet(`<h3>＋ 快速记录</h3>
-    <div class="chips">${types.map(t=>`<button class="chip ${type===t[0]?"on":""}" data-action="quick-type" data-v="${t[0]}">${ic(t[1])} ${t[2]}</button>`).join("")}</div>
+    <div class="quick-group">日常生活</div>
+    <div class="chips">${types.slice(0,5).map(chip).join("")}</div>
+    <div class="quick-group">追星生活</div>
+    <div class="chips">${chip(types[5])}</div>
     ${form}`);
   const pf=document.getElementById("qPhotoFile");
-  if(pf)pf.addEventListener("change",()=>handlePhoto(pf.files[0],document.getElementById("qPhotoCap").value));
+  if(pf)pf.addEventListener("change",()=>handlePhoto(pf.files[0],document.getElementById("qPhotoCap").value,qPhotoTag));
 }
-function handlePhoto(file,caption){
+function handlePhoto(file,caption,tag){
   if(!file)return;
   const img=new Image();const url=URL.createObjectURL(file);
   img.onload=()=>{
@@ -3073,8 +3195,8 @@ function handlePhoto(file,caption){
     cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
     cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
     const dataUrl=cv.toDataURL("image/jpeg",0.72);
-    S.photos.push({id:uid(),date:todayStr(),dataUrl,caption:(caption||"").trim()});
-    save();closeSheet();if(tab!=="life")tab="life";render();toast("照片贴好啦 ♪");
+    S.photos.push({id:uid(),date:todayStr(),dataUrl,caption:(caption||"").trim(),tag:tag==="fandom"?"fandom":"daily"});
+    save();closeSheet();tab="life";setLifeTab(tag==="fandom"?"fandom":"daily");render();toast("照片贴好啦 ♪");
   };
   img.onerror=()=>toast("这张照片读不出来");
   img.src=url;
@@ -3969,13 +4091,13 @@ async function petPhotoCard(){
   const monkeyImg=new Image();
   await new Promise((res,rej)=>{monkeyImg.onload=res;monkeyImg.onerror=rej;monkeyImg.src=exprSrc()});
   const hasFriend=!!(p.friend&&p.friend.invited);
-  const mw=hasFriend?432:560,mh=mw*582/640,mx=hasFriend?52:(W-mw)/2,my=H*.78-mh+30;
+  const mw=hasFriend?392:560,mh=mw*582/640,mx=hasFriend?40:(W-mw)/2,my=H*.78-mh+30;
   ctx.drawImage(monkeyImg,mx,my,mw,mh);
   if(p.friend&&p.friend.invited){
     const sharkImg=new Image();
     await new Promise(res=>{sharkImg.onload=res;sharkImg.onerror=res;sharkImg.src=SHARK_SRC});
-    const sw2=388,sh2=sw2*460/480;
-    ctx.drawImage(sharkImg,W-sw2-48,H*.78-sh2+30,sw2,sh2);
+    const sw2=428,sh2=sw2*460/480;
+    ctx.drawImage(sharkImg,W-sw2-40,H*.78-sh2+30,sw2,sh2);
   }
   const wrap=document.getElementById("petMonkeyWrap");
   if(wrap)for(const svg of wrap.querySelectorAll("svg")){
@@ -4062,6 +4184,7 @@ document.addEventListener("click",e=>{
     case "tab": tab=el.dataset.tab;flash.flipped=false;render();break;
     case "goto":{
       tab=el.dataset.tab;
+      if(tab==="life")setLifeTab("daily");
       if(el.dataset.open==="timer")studyTab="today";
       render();
       const target=el.dataset.open==="mood"?"moodCard":el.dataset.open==="worry"?"worryCard":el.dataset.open==="timer"?"timerCard":null;
@@ -4070,7 +4193,7 @@ document.addEventListener("click",e=>{
     case "prog-open": openProgressSheet(el.dataset.kind);break;
     case "prog-jump": jumpToProgress(el.dataset.kind,el.dataset.target,el.dataset.sub,el.dataset.idx,el.dataset.tab);break;
     case "goto-countdowns":{
-      tab="life";render();
+      tab="life";setLifeTab("daily");render();
       const n=document.getElementById("countdownCard");
       if(n)setTimeout(()=>n.scrollIntoView({behavior:"smooth",block:"start"}),60);
       break}
@@ -4290,10 +4413,45 @@ document.addEventListener("click",e=>{
       if(!title||!text||!date)return toast("标题、内容、打开日期都要填");
       S.capsules.push({id:uid(),title,text,unlock:date,created:t});rerender();toast("胶囊埋下啦 ♪");break}
     case "del-capsule": S.capsules=S.capsules.filter(x=>x.id!==el.dataset.id);rerender();break;
+    case "life-jump":{
+      const n=document.getElementById(el.dataset.v);
+      if(n){n.scrollIntoView({behavior:"smooth",block:"start"});
+        n.classList.remove("jump-flash");void n.offsetWidth;n.classList.add("jump-flash");
+        setTimeout(()=>n.classList.remove("jump-flash"),2300);}
+      break}
+    case "photo-filter": photoFilter=el.dataset.v;render();break;
+    case "photo-new-tag": photoTag=el.dataset.v;render();break;
+    case "photo-tag":{
+      const ph=S.photos.find(x=>x.id===el.dataset.id);
+      if(ph){ph.tag=ph.tag==="fandom"?"daily":"fandom";save();render();
+        toast("照片标签改成"+(ph.tag==="fandom"?"追星":"日常")+"啦");}
+      break}
+    case "fan-sync-cd":{
+      const r=S.fandom.find(x=>x.id===el.dataset.id);if(!r)break;
+      if(!Array.isArray(S.countdowns))S.countdowns=[];
+      let c=S.countdowns.find(x=>x.sourceFanId===r.id)
+        ||S.countdowns.find(x=>x.title===r.title&&x.date===r.date);
+      if(c){c.title=r.title;c.date=r.date;c.sourceFanId=r.id;
+        if(!c.note)c.note="追星重要日子";}
+      else S.countdowns.push({id:uid(),title:r.title,date:r.date,note:"追星重要日子",main:false,sourceFanId:r.id});
+      save();fanRender();toast("已同步到首页倒计时 ★");break}
+    case "life-tab": setLifeTab(el.dataset.v);render();window.scrollTo(0,0);break;
+    case "fan-img-view":{
+      const r=S.fandom.find(x=>x.id===el.dataset.id);if(!r||!r.img)break;
+      openSheet(`<h3>${ic("camera")} ${esc(r.title||"周边")}</h3>
+        <img class="fan-img-preview" style="max-height:60vh" src="${r.img}" alt="周边图片">
+        ${r.note?`<p class="muted" style="margin-top:8px">${esc(r.note)}</p>`:""}
+        <button class="btn ghost" data-action="close-sheet" style="width:100%;margin-top:10px">关闭</button>`);
+      break}
+    case "fan-img-remove":{
+      pendingFanImg="";
+      const box=document.getElementById("fanImgBox");
+      if(box)box.innerHTML=`<div class="fan-img-empty">还没有图片，拍一张小卡/娃娃贴上来吧</div>`;
+      el.remove();toast("图片已移除，保存后生效");break}
     case "fan-tab": fanTab=el.dataset.v;fanFilter="all";fanQuery="";fanFicFilter="all";fanRender();break;
     case "fan-filter": fanFilter=el.dataset.v;fanRender();break;
     case "fan-fic-filter": fanFicFilter=el.dataset.v;fanRender();break;
-    case "fan-add": openFanSheet(fanTab,null,null,selDay[fanTab==="cp"?"fanCp":"fanSolo"]);break;
+    case "fan-add": openFanSheet(fanTab,null,null,selDay.life);break;
     case "fan-type": openFanSheet(fanTab,el.dataset.v,null,el.dataset.date);break;
     case "fan-edit":{
       const r=S.fandom.find(x=>x.id===el.dataset.id);if(!r)break;
@@ -4304,20 +4462,28 @@ document.addEventListener("click",e=>{
       let title=type==="diary"?"嗑糖日记":val("fanTitle");
       if(type==="biz"&&!title)title=val("fanBizType")||"营业打卡";
       if(!title)return toast("先写标题");
+      const rawLink=val("fanLink");const link=normLink(rawLink);
+      if(rawLink&&!link)return toast("链接好像不对，粘贴完整的微博链接试试");
       const data={scope,type,date,title,note:val("fanNote"),
         cat:val("fanCat"),status:val("fanStatus")||undefined,
-        rating:Number(val("fanRating")||0)||0,link:val("fanLink"),
+        rating:Number(val("fanRating")||0)||0,link:link||"",
         bizType:val("fanBizType"),price:val("fanPrice"),
         author:val("fanAuthor"),platform:val("fanPlatform"),
         tags:[...document.querySelectorAll('input[name="fanTag"]:checked')].map(x=>x.value),
         owned:val("fanOwned")?val("fanOwned")==="已拥有":undefined};
+      if(type==="merch")data.img=pendingFanImg||"";
+      let rec;
       if(el.dataset.id){
-        const r=S.fandom.find(x=>x.id===el.dataset.id);
-        if(r)Object.assign(r,data);
-      }else S.fandom.push({id:uid(),...data});
-      selDay[scope==="cp"?"fanCp":"fanSolo"]=date;
-      calCursor[scope==="cp"?"fanCp":"fanSolo"]=date.slice(0,7);
-      save();closeSheet();fanRender();toast("追星记录保存啦 ★");break}
+        rec=S.fandom.find(x=>x.id===el.dataset.id);
+        if(rec)Object.assign(rec,data);
+      }else{rec={id:uid(),...data};S.fandom.push(rec)}
+      selDay.life=date;selDay[scope==="cp"?"fanCp":"fanSolo"]=date;
+      calCursor.life=date.slice(0,7);calCursor[scope==="cp"?"fanCp":"fanSolo"]=date.slice(0,7);
+      if(!save()){
+        if(rec&&rec.img){rec.img="";save();
+          toast("存储满啦，图片没存上，其他内容已保存。先导出备份再删几张照片吧");}
+        closeSheet();fanRender();break}
+      closeSheet();fanRender();toast("追星记录保存啦 ★");break}
     case "fan-del":
       S.fandom=S.fandom.filter(x=>x.id!==el.dataset.id);
       save();closeSheet();fanRender();toast("已删除");break;
@@ -4426,6 +4592,10 @@ document.addEventListener("click",e=>{
       rerender();toast("笔记保存啦 ♪");break}
     case "del-note": S.notes=S.notes.filter(x=>x.id!==el.dataset.id);rerender();break;
     case "quick-type": quickSheet(el.dataset.v);break;
+    case "quick-photo-tag": qPhotoTag=el.dataset.v;quickSheet("photo");break;
+    case "quick-fandom":{
+      fanTab=el.dataset.v;tab="life";setLifeTab("fandom");render();
+      openFanSheet(fanTab,null,null,todayStr());break}
     case "quick-mood": quickMoodLevel=Number(el.dataset.v);
       document.querySelectorAll(".mood-pick button").forEach((b,i)=>b.classList.toggle("on",i+1===quickMoodLevel));break;
     case "quick-save":{
@@ -4453,6 +4623,12 @@ document.addEventListener("input",e=>{
     const n=document.getElementById("conceptSearch");
     if(n){n.focus();n.setSelectionRange(pos,pos)}
   }
+  if(e.target.id==="lifeSearch"){
+    lifeQuery=e.target.value;
+    const pos=e.target.selectionStart,y=window.scrollY;render();window.scrollTo(0,y);
+    const n=document.getElementById("lifeSearch");
+    if(n){n.focus();n.setSelectionRange(pos,pos)}
+  }
   if(e.target.id==="fanSearch"){
     fanQuery=e.target.value;
     const pos=e.target.selectionStart,y=window.scrollY;render();window.scrollTo(0,y);
@@ -4465,7 +4641,24 @@ document.addEventListener("input",e=>{
   }
 });
 document.addEventListener("change",e=>{
-  if(e.target.id==="photoFile")handlePhoto(e.target.files[0],val("photoCap"));
+  if(e.target.id==="photoFile")handlePhoto(e.target.files[0],val("photoCap"),photoTag);
+  if(e.target.id==="fanImgFile"){
+    const file=e.target.files[0];if(!file)return;
+    const img=new Image();const url=URL.createObjectURL(file);
+    img.onload=()=>{
+      URL.revokeObjectURL(url);
+      const max=700,scale=Math.min(1,max/Math.max(img.width,img.height));
+      const cv=document.createElement("canvas");
+      cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      pendingFanImg=cv.toDataURL("image/jpeg",0.72);
+      const box=document.getElementById("fanImgBox");
+      if(box)box.innerHTML=`<img class="fan-img-preview" src="${pendingFanImg}" alt="周边图片">`;
+      toast("图片贴好啦，点保存生效 ♪");
+    };
+    img.onerror=()=>toast("这张图片读不出来");
+    img.src=url;
+  }
 });
 document.getElementById("fab").addEventListener("click",()=>quickSheet("weight"));
 
