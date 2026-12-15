@@ -1121,6 +1121,13 @@ body.dark .symptom-grid .chip.on{box-shadow:inset 0 0 0 1.5px #a96a7c}
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:hidden}
 .outfits .chip small{font-size:10.5px;line-height:1.1;color:var(--muted);white-space:nowrap}
 .outfits .chip.locked{opacity:.6}
+/* 双人套装：两只同系列一键换装 */
+.duo-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-auto-rows:48px}
+.duo-chips .chip{height:48px;min-height:48px;max-height:48px;border-radius:16px;padding:4px 6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:hidden;font-size:13.5px}
+.duo-chips .chip small{font-size:10.5px;line-height:1.1;color:var(--muted);white-space:nowrap}
+.duo-chips .chip.locked{opacity:.6}
+.deco-group .chips.duo-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 /* 动作栏 + 动作动画 */
 .action-lbl{font-size:12.5px;color:var(--muted);text-align:left;margin:12px 2px 6px}
@@ -3438,7 +3445,7 @@ function defaultPet(){return{
   furniture:{sofa:{on:true,x:17,y:72},lamp:{on:true,x:84,y:56},rug:{on:true,x:50,y:86},
     shelf:{on:false,x:15,y:34},window:{on:true,x:80,y:24},plant:{on:false,x:88,y:78}},
   acc:{hat:null,glasses:null,scarf:null,clip:null,prop:null,charm:null},
-  sharkAcc:{hat:null,glasses:null,scarf:null,clip:null,prop:null,charm:null},unlockedShark:[],
+  sharkAcc:{hat:null,glasses:null,scarf:null,clip:null,prop:null,charm:null},unlockedShark:[],duoSeries:null,unlockedDuo:[],
   expression:"original",unlockedOutfits:[],unlockedExpr:[],unlockedActions:[],
   friend:{invited:false,points:0,giftDay:""},
   unlocked:[],gachaDay:"",collection:[],
@@ -3457,6 +3464,8 @@ function ensurePet(){
   if(!p.sharkAcc||typeof p.sharkAcc!=="object")p.sharkAcc={...d.sharkAcc};
   Object.keys(d.sharkAcc).forEach(k=>{if(!(k in p.sharkAcc))p.sharkAcc[k]=null});
   if(!Array.isArray(p.unlockedShark))p.unlockedShark=[];
+  if(!("duoSeries" in p))p.duoSeries=null;
+  if(!Array.isArray(p.unlockedDuo))p.unlockedDuo=[];
   if(!p.best)p.best=d.best; if(!p.rps)p.rps=d.rps;
   if(typeof p.coins!=="number")p.coins=50;
   if(!Array.isArray(p.ledger))p.ledger=[];
@@ -3483,7 +3492,7 @@ const ACC_CATALOG={
        ["nightCap","奶油睡帽",null],["strawberryHood","草莓头套","gacha"],["tigerHat","虎头帽","gacha"],["chocoHat","巧克力帽",3]],
   glasses:[["round","圆框眼镜",null],["starGlasses","星星眼镜",3]],
   scarf:[["redScarf","红围巾",null],["mintScarf","薄荷围巾",4],["creamScarf","奶油围巾",null]],
-  clip:[["starClip","星星发夹",5],["noteClip","音符发夹","gacha"],["sakuraClip","樱花发夹","gacha"]],
+  clip:[["partyBow","蝴蝶结+星星",null],["starClip","星星发夹",5],["noteClip","音符发夹","gacha"],["sakuraClip","樱花发夹","gacha"]],
   prop:[["mintUmbrella","薄荷伞",null],["sleepBlanket","小被子",null],["pinkUmbrella","粉色伞",2]],
   charm:[["lanternCharm","小灯笼挂件",4],["coinCharm","金币挂件","gacha"]]
 };
@@ -3520,6 +3529,8 @@ function accOverlaySVG(){
   if(a.clip==="sakuraClip")s+=ovSakuraClip();
   if(a.charm==="lanternCharm")s+=ovLantern();
   if(a.charm==="coinCharm")s+=ovCoinCharm();
+  if(a.clip==="partyBow")s+=`<g transform="rotate(-12 168 150)"><polygon points="168,116 179,141 206,143 185,160 192,186 168,171 144,186 151,160 130,143 157,141" fill="#f2c94c" stroke="#3a241c" stroke-width="6" stroke-linejoin="round"/></g>
+  <g transform="rotate(10 472 108)"><path d="M466 108 L400 68 Q388 108 400 148 Z" fill="#d94f4f" stroke="#3a241c" stroke-width="7" stroke-linejoin="round"/><path d="M478 108 L544 68 Q556 108 544 148 Z" fill="#d94f4f" stroke="#3a241c" stroke-width="7" stroke-linejoin="round"/><path d="M458 128 l-12 30 M486 128 l12 30" stroke="#b03a3a" stroke-width="9" stroke-linecap="round"/><circle cx="472" cy="108" r="19" fill="#b03a3a" stroke="#3a241c" stroke-width="7"/><circle cx="465" cy="101" r="5" fill="#fffaf2" opacity=".85"/></g>`;
   if(a.clip==="noteClip")s+=`<g stroke="#3a241c" stroke-width="6" stroke-linecap="round"><path d="M186 196 V128" fill="none"/><path d="M186 128 Q222 136 226 166 Q204 150 186 154 Z" fill="#a9d6c2" stroke-linejoin="round"/><ellipse cx="168" cy="198" rx="20" ry="14" transform="rotate(-14 168 198)" fill="#fffaf2"/></g>`;
   return s;
 }
@@ -3593,9 +3604,9 @@ const SHARK_ACC_CATALOG={
   hat:[["nightCapS","奶油睡帽",null],["strawberryHoodS","草莓头套","gacha"],["tigerHatS","虎头帽","coin"],
        ["chocoHatS","巧克力帽",3],["sailorHat","水手帽","coin"],["chefHat","厨师帽","coin"]],
   glasses:[["roundS","圆眼镜",2]],
-  scarf:[["mintScarfS","薄荷围巾",null]],
-  clip:[["redBow","红蝴蝶结",null],["starClipS","星星发夹",null]],
-  prop:[["pinkUmbrellaS","粉色伞",2]],
+  scarf:[["mintScarfS","薄荷围巾",null],["creamScarfS","奶油围巾",null]],
+  clip:[["redBow","红蝴蝶结",null],["starClipS","星星发夹",null],["partyBowS","蝴蝶结+星星",null]],
+  prop:[["mintUmbrellaS","薄荷伞",null],["sleepBlanketS","小被子",null],["pinkUmbrellaS","粉色伞",2]],
   charm:[["lanternCharmS","小灯笼挂件",4]]
 };
 const SHARK_ACC_PRICE={strawberryHoodS:60,tigerHatS:50,chocoHatS:45,sailorHat:40,chefHat:40,
@@ -3606,23 +3617,92 @@ function sharkAccUnlocked(id,lock){
   if(lock==="gacha"||lock==="coin")return false;
   return petLevelOf(pet().intimacy)>=lock;
 }
+/* ---- 双人套装：小憨猴+牙米鲨同系列一键换装 ---- */
+const DUO_SERIES=[
+  {id:"daily",icon:"leaf",label:"日常",price:0,outfit:"daily",acc:{},shark:{}},
+  {id:"rain",icon:"umbrella",label:"雨天",price:0,outfit:"rain",acc:{},shark:{prop:"mintUmbrellaS"}},
+  {id:"nightcap",icon:"moon",label:"奶油睡帽",price:0,outfit:"nightcap",acc:{},shark:{hat:"nightCapS",scarf:"creamScarfS"}},
+  {id:"sleep",icon:"sleep",label:"睡觉",price:0,outfit:"sleep",acc:{},shark:{prop:"sleepBlanketS"}},
+  {id:"bow",icon:"bow",label:"蝴蝶结派对",price:0,outfit:"daily",acc:{clip:"partyBow"},shark:{clip:"partyBowS"}},
+  {id:"strawberry",icon:"strawberry",label:"草莓糖葫芦双人",price:60,outfit:"strawberry",acc:{},shark:{hat:"strawberryHoodS"}},
+  {id:"newyear",icon:"packet",label:"可爱新春双人",price:50,outfit:"newyear",acc:{},shark:{hat:"tigerHatS"}}
+];
+function duoUnlocked(id){
+  const d=DUO_SERIES.find(x=>x.id===id);if(!d||!d.price)return true;
+  const p=pet();
+  if((p.unlockedDuo||[]).includes(id))return true;
+  /* 祖父保留：任一单品已拥有，双人套装算已拥有 */
+  if(id==="strawberry")return outfitUnlocked("strawberry")||p.unlockedShark.includes("strawberryHoodS");
+  if(id==="newyear")return outfitUnlocked("newyear")||p.unlockedShark.includes("tigerHatS");
+  return false;
+}
+function applyDuoSeries(id){
+  const d=DUO_SERIES.find(x=>x.id===id);if(!d)return false;
+  const p=pet();
+  if(!duoUnlocked(id)){
+    if(!spendCoins(d.price,"解锁双人套装·"+d.label))return false;
+    if(!p.unlockedDuo.includes(id))p.unlockedDuo.push(id);
+    /* 一次价解锁两只的单品，混搭也能用 */
+    if(!p.unlockedOutfits.includes(d.outfit))p.unlockedOutfits.push(d.outfit);
+    if(id==="strawberry"){
+      if(!p.unlocked.includes("strawberryHood"))p.unlocked.push("strawberryHood");
+      if(!p.unlockedShark.includes("strawberryHoodS"))p.unlockedShark.push("strawberryHoodS");}
+    if(id==="newyear"){
+      if(!p.unlocked.includes("tigerHat"))p.unlocked.push("tigerHat");
+      if(!p.unlockedShark.includes("tigerHatS"))p.unlockedShark.push("tigerHatS");}
+    toast(d.label+"解锁啦，两只一起穿 ★");
+  }
+  S.settings.outfit=d.outfit;
+  Object.keys(p.acc).forEach(k=>p.acc[k]=null);
+  Object.assign(p.acc,d.acc);
+  Object.keys(p.sharkAcc).forEach(k=>p.sharkAcc[k]=null);
+  Object.assign(p.sharkAcc,d.shark);
+  p.duoSeries=id;
+  if(!p.friend.invited)p.friend.invited=true;
+  save();render(true);
+  toast("双人套装·"+d.label+"换上啦 ★");
+  return true;
+}
+function duoSeriesHTML(){
+  const p=pet();
+  return `<div class="duo-chips">${DUO_SERIES.map(d=>{
+    const un=duoUnlocked(d.id);
+    return `<button class="chip ${p.duoSeries===d.id?"on":""} ${un?"":"locked"}" data-action="duo-series" data-v="${d.id}"><span class="chip-main">${un?ic(d.icon):ic("lock")}${d.label}</span>${un?`<small>${d.price?"双人已解锁":"免费 · 两只同款"}</small>`:`<small>双人套装 · ${d.price}币</small>`}</button>`;
+  }).join("")}</div>`;
+}
 function sharkAccOverlaySVG(){
   const a=pet().sharkAcc;let s="";
   const ink='stroke="#3a241c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
-  if(a.prop==="pinkUmbrellaS")s+=`<g stroke="#7ab8e6" stroke-width="6" stroke-linecap="round">
+  const sharkUmbrella=(canopy,edge)=>`<g stroke="#7ab8e6" stroke-width="6" stroke-linecap="round">
       <path d="M18 150 L34 192 M448 140 L464 182 M430 216 L444 254"/></g>
     <path d="M150 66 L96 302" fill="none" stroke="#8d6a5e" stroke-width="10" stroke-linecap="round"/>
-    <path d="M96 302 q-4 34 26 36 q26 2 24 -24" fill="none" stroke="#e8a7b8" stroke-width="12" stroke-linecap="round"/>
+    <path d="M96 302 q-4 34 26 36 q26 2 24 -24" fill="none" stroke="${edge}" stroke-width="12" stroke-linecap="round"/>
     <path d="M6 92 Q22 -24 196 -40 Q378 -54 458 26 Q478 52 444 60 Q402 38 362 58 Q322 34 280 56 Q238 32 196 54 Q154 32 114 56 Q74 38 44 66 Q18 74 6 92 Z"
-      fill="#f6c6cf" ${ink}/>
-    <g fill="none" stroke="#d98ba3" stroke-width="5" stroke-linecap="round">
+      fill="${canopy}" ${ink}/>
+    <g fill="none" stroke="#8d6a5e" stroke-width="5" stroke-linecap="round">
       <path d="M150 62 Q96 18 44 58 M150 62 Q196 -6 300 -22 M150 62 Q316 22 436 44"/></g>
-    <circle cx="150" cy="64" r="10" fill="#e8a7b8" ${ink}/>
+    <circle cx="150" cy="64" r="10" fill="${edge}" ${ink}/>
     <ellipse cx="240" cy="448" rx="128" ry="17" fill="#a8d8f0" ${ink}/>`;
+  if(a.prop==="pinkUmbrellaS")s+=sharkUmbrella("#f6c6cf","#e8a7b8");
+  if(a.prop==="mintUmbrellaS")s+=sharkUmbrella("#bfe9d8","#7fbfa5");
+  if(a.prop==="sleepBlanketS"){
+    const star=(cx,cy)=>`<path d="M${cx} ${cy-11} l3 6.4 7 .9 -5.1 4.8 1.4 6.9 -6.3-3.4 -6.3 3.4 1.4-6.9 -5.1-4.8 7-.9 Z" fill="#f2c94c"/>`;
+    s+=`<g>
+    <ellipse cx="392" cy="86" rx="56" ry="38" fill="#fffaf2" ${ink}/>
+    <text x="392" y="101" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="36" fill="#7fbfa5">Zzz</text>
+    <path d="M108 362 Q240 334 372 362 Q392 402 382 438 Q380 458 352 460 Q240 474 128 460 Q100 458 98 438 Q88 402 108 362 Z" fill="#a9d6c2" ${ink}/>
+    <path d="M108 362 Q240 334 372 362 Q380 378 382 394 Q240 366 98 394 Q100 378 108 362 Z" fill="#fffaf2" ${ink}/>
+    ${star(168,424)}${star(240,438)}${star(316,420)}
+    <g fill="#fffaf2"><circle cx="204" cy="408" r="5"/><circle cx="282" cy="404" r="5"/></g></g>`;
+  }
   if(a.scarf==="mintScarfS")s+=`<g><path d="M118 338 Q240 374 362 338 L362 378 Q240 414 118 378 Z" fill="#a9d6c2" ${ink}/>
     <path d="M168 354 v26 M216 364 v26 M264 364 v26 M312 354 v26" stroke="#fffaf2" stroke-width="9" stroke-linecap="round"/>
     <g transform="rotate(-12 322 404)"><rect x="298" y="372" width="46" height="66" rx="13" fill="#a9d6c2" ${ink}/>
     <path d="M300 424 h42" stroke="#fffaf2" stroke-width="8" stroke-linecap="round"/></g></g>`;
+  if(a.scarf==="creamScarfS")s+=`<g><path d="M118 338 Q240 374 362 338 L362 378 Q240 414 118 378 Z" fill="#fdf3d8" ${ink}/>
+    <path d="M168 354 v26 M216 364 v26 M264 364 v26 M312 354 v26" stroke="#f0d9a0" stroke-width="9" stroke-linecap="round"/>
+    <g transform="rotate(12 158 404)"><rect x="135" y="372" width="46" height="66" rx="13" fill="#fdf3d8" ${ink}/>
+    <path d="M137 398 h42 M137 420 h42" stroke="#f0d9a0" stroke-width="8" stroke-linecap="round"/></g></g>`;
   if(a.hat==="nightCapS")s+=`<g transform="translate(-90 -4) scale(.92)">${ovNightcap()}</g>`;
   if(a.hat==="chocoHatS")s+=`<g transform="translate(-30 -6) scale(.82)">${ovChocoHat()}</g>`;
   if(a.hat==="strawberryHoodS")s+=`<g transform="translate(14 14) scale(.94)">
@@ -3671,6 +3751,15 @@ function sharkAccOverlaySVG(){
   if(a.clip==="starClipS")s+=`<g transform="rotate(-12 104 122)">
     <polygon points="104,86 116,112 144,114 122,131 130,158 104,143 78,158 86,131 64,114 92,112"
       fill="#f2c94c" ${ink}/></g>`;
+  if(a.clip==="partyBowS")s+=`<g transform="rotate(-12 104 122)">
+      <polygon points="104,86 116,112 144,114 122,131 130,158 104,143 78,158 86,131 64,114 92,112"
+        fill="#f2c94c" ${ink}/></g>
+    <g transform="rotate(12 332 54)">
+      <path d="M326 54 L262 18 Q248 54 262 90 Z" fill="#d94f4f" ${ink}/>
+      <path d="M338 54 L402 18 Q416 54 402 90 Z" fill="#d94f4f" ${ink}/>
+      <path d="M318 74 l-14 34 M346 74 l14 34" stroke="#b03a3a" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="332" cy="54" r="17" fill="#b03a3a" ${ink}/>
+      <circle cx="326" cy="48" r="5" fill="#fffaf2" opacity=".8"/></g>`;
   if(a.charm==="lanternCharmS")s+=`<g><path d="M54 138 V172" stroke="#b03a3a" stroke-width="6" stroke-linecap="round"/>
     <rect x="36" y="170" width="36" height="13" rx="5" fill="#f2c94c" ${ink}/>
     <ellipse cx="54" cy="220" rx="34" ry="39" fill="#d94f4f" ${ink}/>
@@ -4067,6 +4156,9 @@ function petSceneHTML(now,cd,outfits){
       <button class="chip" data-action="pet-feed" data-v="apple"><span class="chip-main">${ic("clover")}喂苹果</span><small>5 星星币</small></button>
       <button class="chip" data-action="pet-feed" data-v="candy"><span class="chip-main">${ic("star")}喂星星糖</span><small>12 星星币</small></button>
     </div>
+    <div class="action-lbl">双人套装 · 一键两只同系列</div>
+    ${duoSeriesHTML()}
+    <div class="action-lbl">小憨猴单人换装</div>
     <div class="outfits">${outfits}</div>
     <div class="action-lbl">动作 · 点一点陪它玩</div>
     <div class="action-bar">${ACTIONS.map(a=>{const un=actionUnlocked(a[0]);
@@ -4123,7 +4215,8 @@ function decoPanelHTML(){
       })).join("");
     return `<div class="deco-group"><div class="lbl">${ACC_GROUP_LBL[g]}（可自由混搭）</div><div class="chips">${chips}</div></div>`;
   }).join("");
-  return `<div class="deco-group"><div class="lbl">房间背景（没解锁的点一下用星星币买）</div><div class="chips">${rooms}</div></div>
+  return `<div class="deco-group"><div class="lbl" style="font-weight:700;color:var(--choco)">双人套装（一键小憨猴+牙米鲨同系列，下面可各自混搭）</div>${duoSeriesHTML()}</div>
+    <div class="deco-group"><div class="lbl">房间背景（没解锁的点一下用星星币买）</div><div class="chips">${rooms}</div></div>
     <div class="deco-group"><div class="lbl">家具（买一次永久拥有，打开后在小屋里拖动摆放）</div><div class="chips">${furn}</div></div>
     ${accGroups}
     <div class="deco-group"><div class="lbl" style="font-weight:700;color:var(--choco)">牙米鲨装扮（${p.friend.invited?"牙米鲨在小屋，换上就能看到":"还没邀请牙米鲨，点一件会自动邀请它来看"}）</div></div>
@@ -4590,6 +4683,7 @@ document.addEventListener("click",e=>{
     case "bm-del":{
       S.bookmarks=(S.bookmarks||[]).filter(b=>b.id!==el.dataset.id);
       save();closeSheet();render(true);toast("已删除收藏");break}
+    case "duo-series": applyDuoSeries(el.dataset.v);break;
     case "outfit":{
       const oid=el.dataset.v,of=OUTFITS.find(x=>x[0]===oid);
       if(of&&!outfitUnlocked(oid)){
@@ -4598,7 +4692,7 @@ document.addEventListener("click",e=>{
         if(oid==="strawberry"&&!pet().unlocked.includes("strawberryHood"))pet().unlocked.push("strawberryHood");
         if(oid==="newyear"&&!pet().unlocked.includes("tigerHat"))pet().unlocked.push("tigerHat");
         toast(of[2]+"换装解锁啦 ★");}
-      S.settings.outfit=oid;save();render(true);toast("换装完成 ★");break}
+      S.settings.outfit=oid;pet().duoSeries=null;save();render(true);toast("换装完成 ★");break}
     case "pet-action":{
       const aid=el.dataset.v,ac=ACTIONS.find(x=>x[0]===aid);
       if(ac&&!actionUnlocked(aid)){
@@ -4643,7 +4737,7 @@ document.addEventListener("click",e=>{
           if(id==="strawberryHood"&&!pet().unlockedOutfits.includes("strawberry"))pet().unlockedOutfits.push("strawberry");
           if(id==="tigerHat"&&!pet().unlockedOutfits.includes("newyear"))pet().unlockedOutfits.push("newyear");
           toast(item[1]+"解锁啦 ★");}}
-      pet().acc[g]=id||null;save();render(true);
+      pet().acc[g]=id||null;pet().duoSeries=null;save();render(true);
       if(id)toast("戴上啦 ★");break}
     case "pet-shark-acc":{
       const g=el.dataset.g,id=el.dataset.v;
@@ -4652,7 +4746,7 @@ document.addEventListener("click",e=>{
           if(!spendCoins(SHARK_ACC_PRICE[id],"买牙米鲨饰品·"+item[1]))break;
           pet().unlockedShark.push(id);
           toast("牙米鲨·"+item[1]+"解锁啦 ★");}}
-      pet().sharkAcc[g]=id||null;
+      pet().sharkAcc[g]=id||null;pet().duoSeries=null;
       if(id&&!pet().friend.invited)pet().friend.invited=true;
       save();render(true);
       if(id)toast("牙米鲨戴上啦 ★");break}
