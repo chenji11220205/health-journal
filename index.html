@@ -1509,9 +1509,9 @@ body.dark .sheet-footer{background:linear-gradient(180deg,rgba(43,34,31,0),var(-
 }
 
 /* ===== 全站锚点栏 + 打卡原地更新排版 ===== */
-.anchor-bar{position:sticky;top:8px;z-index:30;display:flex;flex-wrap:wrap;gap:8px;
+.anchor-bar{position:static;display:flex;flex-wrap:wrap;gap:8px;
   margin:0 0 14px;padding:8px;border-radius:18px;background:rgba(255,250,242,.92);
-  border:1.5px solid var(--line);box-shadow:0 6px 18px rgba(123,90,80,.12);backdrop-filter:blur(8px)}
+  border:1.5px solid var(--line)}
 body.dark .anchor-bar{background:rgba(43,34,31,.92)}
 .anchor-bar button{flex:1 1 var(--ab,21%);min-width:0;height:42px;min-height:42px;border-radius:16px;
   border:1.5px solid var(--line);background:var(--card);color:var(--choco);font-family:inherit;
@@ -1519,7 +1519,7 @@ body.dark .anchor-bar{background:rgba(43,34,31,.92)}
   display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .anchor-bar button:active{background:var(--mint);border-color:var(--mint2);color:var(--choco-dark)}
 .anchor-bar button .hic{width:15px;height:15px;flex:0 0 auto}
-section.card,section.scene,.fan-sec{scroll-margin-top:128px}
+section.card,section.scene,.fan-sec,[id]{scroll-margin-top:16px}
 .checklist{grid-auto-rows:48px;gap:9px}
 .check-item{height:48px;min-height:48px;padding:0 10px;gap:7px;border-radius:16px;overflow:hidden}
 .check-item:nth-child(n+5){grid-column:span 2}
