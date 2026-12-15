@@ -296,7 +296,7 @@ body[data-view="study"] .card:nth-of-type(even){border-left-color:var(--pink)}
   border-radius:999px;padding:7px 14px;font-size:13.5px;font-family:inherit;cursor:pointer}
 .plan-strip{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .plan-strip::-webkit-scrollbar{display:none}
-.plan-day{flex:0 0 58px;border:2px solid var(--mint);background:var(--paper);color:var(--ink);
+.plan-day{flex:0 0 62px;border:2px solid var(--mint);background:var(--paper);color:var(--ink);
   border-radius:14px;padding:8px 2px 7px;text-align:center;font-family:inherit;cursor:pointer;position:relative}
 .plan-day .md{font-size:13px;font-weight:700;color:var(--choco-dark)}
 .plan-day .wk{font-size:11px;color:var(--muted)}
@@ -797,6 +797,86 @@ body.dark .game-stage{background:radial-gradient(rgba(255,250,242,.5) 1.1px,tran
 .rps-vs{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0;font-size:14px;color:var(--muted)}
 .rps-vs .hand-box{text-align:center}
 .rps-vs .hand-box svg{width:58px;height:58px;display:block;margin:0 auto 3px}
+
+/* ===== 对齐整理 + 星星币 ===== */
+*,*::before,*::after{box-sizing:border-box}
+.sheet .card,.sheet .scene{width:100%;margin-left:0;margin-right:0}
+section.card.ticket{display:block}
+.card{padding-left:16px;padding-right:16px}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{min-width:0}
+.stat .n{white-space:nowrap}
+.progress{width:100%}
+.chips{flex-wrap:wrap;overflow-x:visible}
+.chip{text-align:center;white-space:nowrap}
+.deco-group .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.deco-group .chip{width:100%;padding:8px 4px;font-size:13px;white-space:normal;line-height:1.35;min-height:38px;display:flex;align-items:center;justify-content:center;gap:3px}
+.feed-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.feed-row .chip{width:100%;padding:8px 2px;font-size:13px;line-height:1.4}
+.feed-row .chip small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.outfits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.outfits .chip{width:100%;padding:7px 1px;font-size:13px}
+.anchor-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow-x:visible}
+.anchor-row button{width:100%;padding:7px 2px;font-size:13px;text-align:center;white-space:nowrap}
+body[data-view="study"] .sheet>.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+body[data-view="study"] .sheet>.chips .chip{width:100%;padding:7px 10px 7px 4px;text-align:center}
+body[data-view="health-fat"] .sheet>.chips,body[data-view="health-period"] .sheet>.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body[data-view="health-fat"] .sheet>.chips .chip,body[data-view="health-period"] .sheet>.chips .chip{width:100%}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.legend button{width:100%;padding:6px 2px;text-align:center;white-space:nowrap}
+.checklist{grid-template-columns:repeat(2,minmax(0,1fr))}
+.check-item{min-height:46px}
+.check-item span:last-child{line-height:1.35}
+.row>.btn,.row>input,.row>select{height:42px}
+.row input,.row select{margin-top:0;margin-bottom:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px}
+.btn.small{min-height:34px}
+input,select{height:44px}
+textarea{height:auto}
+table.cmp{table-layout:fixed}
+table.cmp th,table.cmp td{font-variant-numeric:tabular-nums;word-break:break-word}
+.cal{grid-template-columns:repeat(7,minmax(0,1fr))}
+.mood-pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.mood-pick button{width:100%}
+.intimacy{flex-wrap:wrap;row-gap:4px}
+.intimacy .bar{flex:1 1 90px;max-width:150px}
+.scene .ticket{display:inline-block;max-width:100%}
+.play-btn{min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.play-btn small{line-height:1.45}
+.shortcut{min-width:0;line-height:1.4}
+.plan-day .wd{white-space:nowrap;font-size:11px}
+.coin-pill{display:inline-flex;align-items:center;gap:5px;border:1.5px solid #e9c46a;background:#fdf6e0;color:#8a6d1f;
+  border-radius:999px;padding:4px 12px 4px 7px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;vertical-align:middle}
+body.dark .coin-pill{background:#4a3f22;color:#f2d98c;border-color:#8a7434}
+.coin-pill .hic{width:19px;height:19px}
+.coin-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.coin-hint{font-size:12px;color:var(--muted)}
+.card .coin-pill{float:right;margin-top:2px}
+.ledger-row{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px dashed var(--line);font-size:13.5px}
+.ledger-row .amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger-row .amt.plus{color:#3f7d6b}.ledger-row .amt.minus{color:#c26d85}
+.earn-tag{color:#3f7d6b;font-weight:600}
+.cost-tag{color:#b07d2b;font-weight:600}
+@media (max-width:380px){.checklist{grid-template-columns:repeat(2,minmax(0,1fr))}.outfits .chip{font-size:12px}}
+
+/* 对齐整理 round2 */
+.deco-group .chip{display:block;text-align:center}
+.deco-group .chip small{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.deco-group .chip .hic{vertical-align:-2px}
+.anchor-row button{font-size:12px;padding:7px 0;overflow:hidden}
+.anchor-row button .hic{width:13px;height:13px;vertical-align:-3px}
+.card>.btn:not(.small){display:flex;width:100%}
+.btn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn-grid .btn{width:100%}
+.card .coin-pill{margin-right:24px}
+.sheet-study .card .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sheet-study .card .chips .chip{width:100%;text-align:center;padding:7px 12px 7px 4px;white-space:normal;line-height:1.35}
+.shortcut{font-size:13.5px;padding:14px 4px}
+.checklist .check-item:last-child{grid-column:span 2}
+.card .row.wrap .chip{flex:1 1 0;text-align:center}
+.row.wrap .btn{flex:1 1 0;white-space:nowrap}
+.btn{white-space:nowrap}
 </style>
 
 </head>
@@ -1225,7 +1305,7 @@ function planStripHTML(){
       data-action="plan-day" data-date="${ds}" aria-label="${ds} ${tp.label}">
       ${S.weights[ds]!=null?'<span class="wdot"></span>':""}
       <div class="md">${ds.slice(5).replace("-","/")}</div>
-      <div class="wk">周${WEEK[parseD(ds).getDay()]} · 第${i+1}天</div>
+      <div class="wk">周${WEEK[parseD(ds).getDay()]} · D${i+1}</div>
       <div class="tp">${ic(tp.ico)}${tp.label}</div></button>`;
   }
   return `<div class="plan-strip" id="planStrip">${cells}</div>`;
@@ -1255,7 +1335,7 @@ function compareTableHTML(){
       <td>${avg==null?"—":avg.toFixed(1)}</td>
       <td>${diff==null?"—":(diff>0?"+":"")+diff.toFixed(1)}</td></tr>`;
   }).join("");
-  return `<table class="cmp"><thead><tr><th>日期</th><th>对照目标</th><th>实际（周均）</th><th>差值</th></tr></thead>
+  return `<table class="cmp"><thead><tr><th>日期</th><th>对照目标</th><th>实际周均</th><th>差值</th></tr></thead>
     <tbody>${rows}</tbody></table>
     <p class="muted">以 12/4 的 65.9kg 为起点、每周下降1kg的数学对照情景，1/20 对照值 59.2kg。它是参照线，不是必须追赶的目标；实际列是该日往前7天已记录体重的平均。</p>`;
 }
@@ -1349,15 +1429,15 @@ function viewFat(){
       <div class="stat"><div class="n">${goal}</div><div class="t">长期目标 kg</div></div>
     </div>
     <div class="row" style="margin:10px 0"><span class="big-num">${cur==null?"—":cur}</span>
-      <span class="muted">kg · 还差 ${cur==null?"—":Math.max(0,cur-goal).toFixed(1)} kg · 52天计划第 ${planDayNo}/52 天</span></div>
+      <span class="muted">kg · 还差 ${cur==null?"—":Math.max(0,cur-goal).toFixed(1)}kg · 第 ${planDayNo}/52 天</span></div>
     ${progressBar(pct)}
     <div class="muted" style="margin-top:6px">从 ${start} kg 出发，已完成 ${Math.max(0,Math.min(100,pct)).toFixed(0)}%（看周均趋势，不看单日）</div>
     <div class="grid2" style="margin-top:12px">
       <div><label>日期（可补录）</label><input type="date" id="wDate" value="${t}"></div>
       <div><label>体重 kg</label><input type="number" step="0.05" inputmode="decimal" id="wVal" placeholder="如 65.9"></div>
     </div>
-    <button class="btn" data-action="save-weight">记下体重</button>
-    <button class="btn ghost" data-action="goal-settings">改起点 / 目标</button>
+    <div class="btn-grid"><button class="btn" data-action="save-weight">记下体重 +5币</button>
+    <button class="btn ghost" data-action="goal-settings">改起点 / 目标</button></div>
     ${hist?`<details class="fold"><summary>历史体重（最近8条，可删）</summary>${hist}</details>`:""}
   </section>
   <section class="card calendar-card"><span class="corner">♪</span>
@@ -1879,6 +1959,7 @@ const PET_LEVELS=[0,10,25,45,70,100,140,190,250,320];
 function petLevelOf(points){let lv=1;PET_LEVELS.forEach((th,i)=>{if(points>=th)lv=i+1});return lv}
 function defaultPet(){return{
   intimacy:0,gainDay:"",gainToday:0,feedDay:"",chocoToday:0,
+  coins:50,ledger:[],claimed:{},unlockedRooms:["mint"],unlockedFurniture:["sofa","lamp","rug","window"],
   room:"mint",
   furniture:{sofa:{on:true,x:17,y:72},lamp:{on:true,x:84,y:56},rug:{on:true,x:50,y:86},
     shelf:{on:false,x:15,y:34},window:{on:true,x:80,y:24},plant:{on:false,x:88,y:78}},
@@ -1895,6 +1976,13 @@ function ensurePet(){
   Object.keys(d.furniture).forEach(k=>{if(!p.furniture[k])p.furniture[k]=d.furniture[k]});
   Object.keys(d.acc).forEach(k=>{if(!(k in p.acc))p.acc[k]=null});
   if(!p.best)p.best=d.best; if(!p.rps)p.rps=d.rps;
+  if(typeof p.coins!=="number")p.coins=50;
+  if(!Array.isArray(p.ledger))p.ledger=[];
+  if(!p.claimed||typeof p.claimed!=="object")p.claimed={};
+  if(!Array.isArray(p.unlockedRooms))p.unlockedRooms=["mint"];
+  if(!p.unlockedRooms.includes(p.room))p.unlockedRooms.push(p.room);
+  if(!Array.isArray(p.unlockedFurniture))
+    p.unlockedFurniture=Object.keys(d.furniture).filter(k=>p.furniture[k]&&p.furniture[k].on);
   if(p.feedDay!==todayStr()){p.feedDay=todayStr();p.chocoToday=0}
   return p;
 }
@@ -1911,7 +1999,8 @@ const ACC_CATALOG={
 const ACC_GROUP_LBL={hat:"帽子",glasses:"眼镜",scarf:"围巾",clip:"发夹"};
 function accUnlocked(id,lock){
   if(!lock)return true;
-  if(lock==="gacha")return pet().unlocked.includes(id);
+  if(pet().unlocked.includes(id))return true;
+  if(lock==="gacha")return false;
   return petLevelOf(pet().intimacy)>=lock;
 }
 function accOverlaySVG(){
@@ -1942,6 +2031,60 @@ const FURNITURE={
   plant:["盆栽",58,`<svg viewBox="0 0 100 100" width="58" height="58"><path d="M50 52 C50 36 42 26 30 22 C32 38 40 48 50 52 Z" fill="#7fbfa5" stroke="#3a241c" stroke-width="4" stroke-linejoin="round"/><path d="M50 52 C50 34 58 22 72 17 C71 35 62 47 50 52 Z" fill="#a9d6c2" stroke="#3a241c" stroke-width="4" stroke-linejoin="round"/><path d="M50 52 V34" stroke="#3a241c" stroke-width="4" stroke-linecap="round"/><path d="M32 56 H68 L63 88 Q62 92 57 92 H43 Q38 92 37 88 Z" fill="#c2556b" stroke="#3a241c" stroke-width="4" stroke-linejoin="round"/><path d="M50 66 l2.2 4.6 5 .7 -3.6 3.5 .8 5 -4.4-2.4 -4.4 2.4 .8-5 -3.6-3.5 5-.7 Z" fill="#f2c94c"/></svg>`]
 };
 const ROOMS=[["mint","薄荷房间"],["choco","巧克力房间"],["starry","星空"],["sakura","樱花"]];
+
+
+/* ---- 星星币积分 ---- */
+const COIN_SVG='<svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#f7d774" stroke="#b07d2b" stroke-width="1.8"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e9c46a" stroke-width="1.4"/><path d="M12 7.2 l1.5 3.1 3.4.5 -2.5 2.4 .6 3.4 -3-1.6 -3 1.6 .6-3.4 -2.5-2.4 3.4-.5 Z" fill="#fff3c4" stroke="#b07d2b" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+const coinPill=()=>`<button class="coin-pill" data-action="coin-ledger" aria-label="星星币余额，点看流水">${COIN_SVG}<span class="coin-bal">${pet().coins}</span> 星星币</button>`;
+function coinLog(n,reason){
+  const p=pet();
+  p.ledger.unshift({d:todayStr(),r:reason,n:n});
+  if(p.ledger.length>60)p.ledger.length=60;
+}
+function updateCoinUI(){
+  document.querySelectorAll(".coin-bal").forEach(el=>el.textContent=pet().coins);
+}
+function earnCoins(n,reason,opts){
+  opts=opts||{};const p=pet();const t=todayStr();
+  if(n<=0)return 0;
+  if(opts.claim){
+    if(p.claimed[opts.claim])return 0;
+    p.claimed[opts.claim]=1;
+  }
+  if(opts.capKey){
+    const k="cap:"+opts.capKey+":"+t;
+    const used=p.claimed[k]||0;
+    n=Math.min(n,Math.max(0,(opts.cap||0)-used));
+    if(n<=0)return 0;
+    p.claimed[k]=used+n;
+  }
+  p.coins+=n;coinLog(n,reason);save();updateCoinUI();
+  if(opts.toast)toast("+"+n+" 星星币 · "+reason+" ★");
+  return n;
+}
+function spendCoins(n,reason){
+  const p=pet();
+  if(p.coins<n){
+    toast("星星币不够啦，还差 "+(n-p.coins)+" 个，去打卡学习赚一点吧");
+    petSay("星星币不够啦，先去赚一点再来找我玩。");
+    return false;
+  }
+  p.coins-=n;coinLog(-n,reason);save();updateCoinUI();
+  return true;
+}
+function openLedger(){
+  const p=pet();
+  const rows=p.ledger.slice(0,30).map(e=>
+    `<div class="ledger-row"><span>${e.d.slice(5)} · ${esc(e.r)}</span><span class="amt ${e.n>0?"plus":"minus"}">${e.n>0?"+":""}${e.n}</span></div>`).join("");
+  openSheet(`<h3>${COIN_SVG} 星星币流水</h3>
+    <p class="muted">余额 <strong>${p.coins}</strong> 星星币。打卡、记体重、学习、记心情、玩游戏都能赚；喂食、扭蛋、家具、饰品、房间、合影要花。</p>
+    ${rows||'<div class="empty">还没有流水，戳戳小憨猴试试</div>'}
+    <button class="btn ghost" data-action="close-sheet" style="width:100%;margin-top:12px">关闭</button>`);
+}
+const FURN_PRICE={sofa:40,lamp:30,rug:30,shelf:50,window:45,plant:35};
+const ROOM_PRICE={mint:0,choco:40,starry:40,sakura:40};
+const ACC_PRICE={beret:30,bowBig:60,starGlasses:40,mintScarf:35,starClip:45,noteClip:60};
+const FOOD_PRICE={choco:8,apple:5,candy:12};
 
 function petContextLines(){
   const lines=[];const h=new Date().getHours();const t=todayStr();
@@ -2044,11 +2187,13 @@ function petTap(){
   const pool=Math.random()<.55?petContextLines():PET_TAP_LINES;
   petSay(pool[Math.floor(Math.random()*pool.length)]);
   petGain(1,"tap");
+  earnCoins(1,"戳戳小憨猴",{capKey:"interact",cap:10});
 }
 function petHeadPat(){
   petAnimate("sway");petBurst("bubble",9);
   petSay(PET_PET_LINES[Math.floor(Math.random()*PET_PET_LINES.length)]);
   petGain(2,"pat");
+  earnCoins(2,"摸摸头",{capKey:"interact",cap:10});
 }
 const FOODS={
   choco:{label:"巧克力",icon:"choco",lines:["巧克力！薄荷味的最好吃。","甜甜的，今天的快乐到账。","再来一块……就一块。"]},
@@ -2057,6 +2202,7 @@ const FOODS={
 };
 function petFeed(kind,btn){
   const food=FOODS[kind];if(!food)return;
+  if(!spendCoins(FOOD_PRICE[kind],"喂"+food.label))return;
   const stage=document.getElementById("roomStage");
   const wrap=document.getElementById("petMonkeyWrap");
   const finish=()=>{
@@ -2096,7 +2242,7 @@ function petSceneHTML(now,cd,outfits){
   return `<section class="scene" id="petScene">
     <span class="script-wm" aria-hidden="true">chocolate</span>
     <div class="stars"><span>★ ♪ ★</span><span>♪ ★ ♪</span></div>
-    <div class="muted">${now.getMonth()+1} 月 ${now.getDate()} 日 · 周${WEEK[now.getDay()]} · 点一点它，长按摸头</div>
+    <div class="muted">${now.getMonth()+1} 月 ${now.getDate()} 日 · 周${WEEK[now.getDay()]} · 戳它 <span class="earn-tag">+1</span> · 长按摸头 <span class="earn-tag">+2</span> 星星币</div>
     <div class="room-stage room-${p.room}${decoOpen?" editing":""}" id="roomStage">
       ${furnitureHTML()}
       <div class="pet-bubble" id="petBubble"></div>
@@ -2105,14 +2251,14 @@ function petSceneHTML(now,cd,outfits){
       </div>
     </div>
     <div><span class="ticket">${ic("camera")} 距 1 月 20 日拍照还有 <strong>${cd>=0?cd:0}</strong> 天</span></div>
+    <div class="coin-row">${coinPill()}<span class="coin-hint" id="chocoCount"></span></div>
     <div class="intimacy"><span class="hearts" id="intimacyHearts"></span>
       <span id="intimacyLbl">亲密度 Lv.${lv}</span>
       <span class="bar"><i id="intimacyBar" style="width:0%"></i></span></div>
     <div class="feed-row">
-      <button class="chip" data-action="pet-feed" data-v="choco">${ic("choco")} 喂巧克力</button>
-      <button class="chip" data-action="pet-feed" data-v="apple">${ic("clover")} 喂苹果</button>
-      <button class="chip" data-action="pet-feed" data-v="candy">${ic("star")} 喂星星糖</button>
-      <span class="muted" id="chocoCount"></span>
+      <button class="chip" data-action="pet-feed" data-v="choco">${ic("choco")} 喂巧克力<small>8 星星币</small></button>
+      <button class="chip" data-action="pet-feed" data-v="apple">${ic("clover")} 喂苹果<small>5 星星币</small></button>
+      <button class="chip" data-action="pet-feed" data-v="candy">${ic("star")} 喂星星糖<small>12 星星币</small></button>
     </div>
     <div class="outfits">${outfits}</div>
     <div class="floor"></div>
@@ -2120,44 +2266,45 @@ function petSceneHTML(now,cd,outfits){
 }
 function playCardsHTML(){
   const p=pet();const gachaDone=p.gachaDay===todayStr();
-  return `<section class="card"><span class="corner">★</span>
+  return `<section class="card"><span class="corner">★</span>${coinPill()}
     <h2>乐园小游戏</h2><div class="en hand">play with me</div>
     <div class="play-grid">
       <button class="play-btn" data-action="game-catch"><span class="ico">${ic("star")}</span>接星星
-        <small>30秒 · 最高 ${p.best.catch||0} 分</small></button>
+        <small>30秒 · 最高 ${p.best.catch||0} 分<br><span class="earn-tag">得分一半换星星币</span></small></button>
       <button class="play-btn" data-action="game-memory"><span class="ico">${ic("card")}</span>翻牌记忆
-        <small>${p.best.memoryMoves?"最佳 "+p.best.memoryMoves+" 步":"4×3 配对"}</small></button>
+        <small>${p.best.memoryMoves?"最佳 "+p.best.memoryMoves+" 步":"4×3 配对"}<br><span class="earn-tag">完成 +10 星星币</span></small></button>
       <button class="play-btn" data-action="game-gacha"><span class="ico">${ic("party")}</span>每日扭蛋
-        <small>${gachaDone?"今天抽过啦，明天见":"今天还没抽"}</small></button>
+        <small>${gachaDone?"今天抽过啦，明天见":"今天还没抽"}<br><span class="cost-tag">20 星星币一次</span></small></button>
       <button class="play-btn" data-action="game-rps"><span class="ico">${ic("fox")}</span>猜拳
-        <small>胜 ${p.rps.w} · 负 ${p.rps.l} · 平 ${p.rps.d}</small></button>
+        <small>胜 ${p.rps.w} · 负 ${p.rps.l} · 平 ${p.rps.d}<br><span class="earn-tag">赢一局 +3 星星币</span></small></button>
     </div>
   </section>
-  <section class="card"><span class="corner">${ic("bow")}</span>
+  <section class="card"><span class="corner">${ic("bow")}</span>${coinPill()}
     <h2>装扮小屋</h2><div class="en hand">decorate</div>
     <div class="row wrap" style="margin-top:10px">
       <button class="btn mint grow" data-action="pet-deco-toggle">${decoOpen?"收起装扮":"打开装扮"}</button>
-      <button class="btn ghost grow" data-action="pet-photo">${ic("camera")} 合影卡片</button>
+      <button class="btn ghost grow" data-action="pet-photo">${ic("camera")} 合影 · 5币</button>
     </div>
     ${decoOpen?decoPanelHTML():""}
   </section>`;
 }
 function decoPanelHTML(){
   const p=pet();const lv=petLevelOf(p.intimacy);
-  const rooms=ROOMS.map(r=>`<button class="chip ${p.room===r[0]?"on":""}" data-action="pet-room" data-v="${r[0]}">${r[1]}</button>`).join("");
-  const furn=Object.keys(FURNITURE).map(k=>
-    `<button class="chip ${p.furniture[k].on?"on":""}" data-action="pet-furn" data-v="${k}">${FURNITURE[k][0]}</button>`).join("");
+  const rooms=ROOMS.map(r=>{const un=p.unlockedRooms.includes(r[0]);
+    return `<button class="chip ${p.room===r[0]?"on":""} ${un?"":"locked"}" data-action="pet-room" data-v="${r[0]}">${un?"":ic("lock")+" "}${r[1]}${un?"":"<small>"+ROOM_PRICE[r[0]]+" 星星币</small>"}</button>`}).join("");
+  const furn=Object.keys(FURNITURE).map(k=>{const un=p.unlockedFurniture.includes(k);
+    return `<button class="chip ${p.furniture[k].on?"on":""} ${un?"":"locked"}" data-action="pet-furn" data-v="${k}">${un?"":ic("lock")+" "}${FURNITURE[k][0]}${un?"":"<small>"+FURN_PRICE[k]+" 星星币</small>"}</button>`}).join("");
   const accGroups=Object.keys(ACC_CATALOG).map(g=>{
     const chips=[`<button class="chip ${!p.acc[g]?"on":""}" data-action="pet-acc" data-g="${g}" data-v="">无</button>`]
       .concat(ACC_CATALOG[g].map(([id,label,lock])=>{
         const un=accUnlocked(id,lock);
-        const lockTxt=un?"":(lock==="gacha"?" · 扭蛋解锁":" · Lv."+lock+" 解锁");
-        return `<button class="chip ${p.acc[g]===id?"on":""} ${un?"":"locked"}" data-action="pet-acc" data-g="${g}" data-v="${id}">${un?"":ic("lock")+" "}${label}${lockTxt}</button>`;
+        const lockTxt=un?"":(lock==="gacha"?"扭蛋或"+ACC_PRICE[id]+"币":"Lv."+lock+"或"+ACC_PRICE[id]+"币");
+        return `<button class="chip ${p.acc[g]===id?"on":""} ${un?"":"locked"}" data-action="pet-acc" data-g="${g}" data-v="${id}">${un?"":ic("lock")+" "}${label}${lockTxt?"<br><small>"+lockTxt+"</small>":""}</button>`;
       })).join("");
     return `<div class="deco-group"><div class="lbl">${ACC_GROUP_LBL[g]}（可自由混搭）</div><div class="chips">${chips}</div></div>`;
   }).join("");
-  return `<div class="deco-group"><div class="lbl">房间背景</div><div class="chips">${rooms}</div></div>
-    <div class="deco-group"><div class="lbl">家具（点选开关，打开后在小屋里拖动摆放）</div><div class="chips">${furn}</div></div>
+  return `<div class="deco-group"><div class="lbl">房间背景（没解锁的点一下用星星币买）</div><div class="chips">${rooms}</div></div>
+    <div class="deco-group"><div class="lbl">家具（买一次永久拥有，打开后在小屋里拖动摆放）</div><div class="chips">${furn}</div></div>
     ${accGroups}
     <div class="row wrap" style="margin-top:12px">
       <button class="btn ghost small" data-action="pet-furn-reset">家具归位</button>
@@ -2248,7 +2395,8 @@ function startCatchGame(){
       save();
       const btn=document.getElementById("catchStart");
       if(btn)btn.textContent="再来一局";
-      toast("接星星 "+g.score+" 分"+(isBest?"，新纪录 ★":""));
+      const reward=earnCoins(Math.floor(g.score/2),"接星星奖励",{capKey:"catch",cap:30});
+      toast("接星星 "+g.score+" 分"+(isBest?"，新纪录 ★":"")+(reward?" · +"+reward+" 星星币":""));
       petGain(2,"game");
       return;
     }
@@ -2297,7 +2445,10 @@ function memFlip(i,el){
       const secs=Math.floor((Date.now()-g.start)/1000);
       const p=pet();
       if(!p.best.memoryMoves||g.moves<p.best.memoryMoves){p.best.memoryMoves=g.moves;p.best.memoryTime=secs}
-      save();toast("全部配对！"+g.moves+" 步 · "+secs+" 秒 ★");petGain(2,"game");
+      save();
+      const reward=earnCoins(10,"翻牌记忆完成",{capKey:"memory",cap:20});
+      toast("全部配对！"+g.moves+" 步 · "+secs+" 秒 ★"+(reward?" · +"+reward+" 星星币":""));
+      petGain(2,"game");
     }
   }else{
     g.lock=true;
@@ -2326,12 +2477,13 @@ function openGacha(){
       </svg>
     </div>
     <div id="gachaResult">${done?'<div class="capsule-result">今天的扭蛋抽过啦，明天再来 ♪</div>':""}</div>
-    <button class="btn mint" data-action="gacha-draw" ${done?"disabled style='opacity:.5;width:100%'":"style='width:100%'"}>${done?"明天见":"扭一次"}</button>
+    <button class="btn mint" data-action="gacha-draw" ${done?"disabled style='opacity:.5;width:100%'":"style='width:100%'"}>${done?"明天见":"扭一次 · 20 星星币"}</button>
     <div class="deco-group"><div class="lbl">我的收藏</div><div class="chips">${coll}</div></div>
     <button class="btn ghost" data-action="close-sheet" style="width:100%;margin-top:8px">关闭</button>`);
 }
 function gachaDraw(){
   const p=pet();if(p.gachaDay===todayStr())return;
+  if(!spendCoins(20,"每日扭蛋"))return;
   const machine=document.getElementById("gachaMachine");
   if(machine){machine.classList.remove("shake");void machine.offsetWidth;machine.classList.add("shake")}
   const lockedAcc=[["bowBig","大蝴蝶结"],["noteClip","音符发夹"]].filter(([id])=>!p.unlocked.includes(id));
@@ -2395,7 +2547,9 @@ function rpsPlay(mine){
     <span class="hand-box">${RPS_HANDS[theirs][1]}小憨猴 · ${RPS_HANDS[theirs][0]}</span>`;
   const sc=document.getElementById("rpsScore");
   if(sc)sc.textContent="战绩：胜 "+p.rps.w+" · 负 "+p.rps.l+" · 平 "+p.rps.d+" · "+line;
-  if(result===1)petGain(1,"rps");
+  if(result===1){petGain(1,"rps");
+    const reward=earnCoins(3,"猜拳获胜",{capKey:"rps",cap:15});
+    if(reward&&sc)sc.textContent+=" · +"+reward+" 星星币";}
 }
 
 /* ---- 合影卡片 ---- */
@@ -2447,12 +2601,12 @@ async function petPhotoCard(){
   ctx.fillText(now.getFullYear()+" . "+(now.getMonth()+1)+" . "+now.getDate()+"  ·  intimacy Lv."+petLevelOf(p.intimacy),W/2,H-78);
   ctx.globalAlpha=1;
   try{cv.toBlob(blob=>{
-    if(!blob)return toast("生成失败，再试一次");
+    if(!blob){earnCoins(5,"合影失败退款");return toast("生成失败，星星币退回啦")}
     const a=document.createElement("a");
     a.href=URL.createObjectURL(blob);a.download="xiaohanhou-"+todayStr()+".png";a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),3000);
     toast("合影卡片保存啦 ★");petGain(1,"photo");
-  },"image/png")}catch(e){toast("合影生成失败，部署到网站上再试")}
+  },"image/png")}catch(e){earnCoins(5,"合影失败退款");toast("合影生成失败，星星币退回啦")}
 }
 
 /* ---- 指针互动：戳 / 摸头 / 家具拖动 ---- */
@@ -2509,9 +2663,20 @@ document.addEventListener("click",e=>{
     case "pet-feed": petFeed(el.dataset.v,el);break;
     case "pet-deco-toggle": decoOpen=!decoOpen;render();
       {const n=document.getElementById("petScene");if(n)n.scrollIntoView({behavior:"smooth",block:"start"})}break;
-    case "pet-room": pet().room=el.dataset.v;save();render();
-      {const n=document.getElementById("petScene");if(n)n.scrollIntoView({block:"start"})}break;
-    case "pet-furn":{const f=pet().furniture[el.dataset.v];f.on=!f.on;save();render();
+    case "pet-room":{
+      const room=el.dataset.v;
+      if(!pet().unlockedRooms.includes(room)){
+        if(!spendCoins(ROOM_PRICE[room],"解锁房间"))break;
+        pet().unlockedRooms.push(room);toast("房间解锁啦 ★");
+      }
+      pet().room=room;save();render();
+      {const n=document.getElementById("petScene");if(n)n.scrollIntoView({block:"start"})}break}
+    case "pet-furn":{const k=el.dataset.v;const f=pet().furniture[k];
+      if(!f.on&&!pet().unlockedFurniture.includes(k)){
+        if(!spendCoins(FURN_PRICE[k],"买家具·"+FURNITURE[k][0]))break;
+        pet().unlockedFurniture.push(k);toast(FURNITURE[k][0]+"买好啦 ★");
+      }
+      f.on=!f.on;save();render();
       const n=document.getElementById("petScene");if(n)n.scrollIntoView({block:"start"});break}
     case "pet-furn-reset": pet().furniture=defaultPet().furniture;save();render();
       {const n=document.getElementById("petScene");if(n)n.scrollIntoView({block:"start"})}break;
@@ -2519,11 +2684,16 @@ document.addEventListener("click",e=>{
       const g=el.dataset.g,id=el.dataset.v;
       if(id){const item=(ACC_CATALOG[g]||[]).find(x=>x[0]===id);
         if(item&&!accUnlocked(id,item[2])){
-          toast(item[2]==="gacha"?"这个饰品要扭蛋才能解锁":"亲密度 Lv."+item[2]+" 解锁，多陪陪小憨猴吧");break}}
+          if(!spendCoins(ACC_PRICE[id],"买饰品·"+item[1]))break;
+          pet().unlocked.push(id);toast(item[1]+"解锁啦 ★");}}
       pet().acc[g]=id||null;save();render();
       const n=document.getElementById("petScene");if(n)n.scrollIntoView({block:"start"});
       if(id)toast("戴上啦 ★");break}
-    case "pet-photo": petPhotoCard();break;
+    case "pet-photo":
+      if(!document.getElementById("roomStage")){toast("先回到首页小屋再合影");break}
+      if(!spendCoins(5,"合影卡片"))break;
+      petPhotoCard();break;
+    case "coin-ledger": openLedger();break;
     case "game-catch": openCatchGame();break;
     case "game-catch-start": startCatchGame();break;
     case "game-memory": openMemoryGame();break;
@@ -2573,14 +2743,20 @@ document.addEventListener("click",e=>{
     case "toggle-check":{
       const d=dailyOf(selDay.health);
       d.checks=d.checks||Array(7).fill(false);
-      const i=Number(el.dataset.i);d.checks[i]=!d.checks[i];rerender();break}
+      const i=Number(el.dataset.i);d.checks[i]=!d.checks[i];
+      save();
+      if(d.checks[i]&&selDay.health===t)
+        earnCoins(2,"打卡·"+CHECK_ITEMS[i],{claim:"check:"+t+":"+i,toast:true});
+      render();break}
     case "study-tab": studyTab=el.dataset.v;flash={type:studyTab==="english"?"word":"concept",idx:0,flipped:false};render();break;
     case "cal-move": moveCal(el.dataset.which,Number(el.dataset.dir));render();break;
     case "cal-day": selDay[el.dataset.which]=el.dataset.date;render();break;
     case "save-weight":{
       const d=val("wDate")||t,w=parseFloat(val("wVal"));
       if(!w||w<30||w>200)return toast("填一个合理的体重吧");
-      S.weights[d]=w;rerender();toast("体重记下啦 ★");break}
+      S.weights[d]=w;save();
+      const rw=earnCoins(5,"记录体重",{claim:"weight:"+t});
+      render();toast("体重记下啦 ★"+(rw?" · +5 星星币":""));break}
     case "del-weight": delete S.weights[el.dataset.date];rerender();break;
     case "goal-settings":
       openSheet(`<h3>${ic("scale")} 起点与目标</h3>
@@ -2618,7 +2794,9 @@ document.addEventListener("click",e=>{
     case "save-mood":{
       const level=pendingMoodLevel||(S.moods[t]&&S.moods[t].level);
       if(!level)return toast("先选一个表情");
-      S.moods[t]={level,text:val("moodText")};pendingMoodLevel=null;rerender();toast("花种下啦 ★");break}
+      S.moods[t]={level,text:val("moodText")};pendingMoodLevel=null;save();
+      const rm=earnCoins(3,"记录心情",{claim:"mood:"+t});
+      render();toast("花种下啦 ★"+(rm?" · +3 星星币":""));break}
     case "del-photo": S.photos=S.photos.filter(p=>p.id!==el.dataset.id);rerender();break;
     case "shred-worry":{
       if(!val("worryText"))return toast("先写下烦恼再粉碎");
@@ -2654,7 +2832,10 @@ document.addEventListener("click",e=>{
       const v=val("spendVal");dailyOf(t).spend=v===""?null:Number(v);
       rerender();toast("记下啦 ♪");break}
     case "toggle-task":{
-      const x=S.tasks.find(y=>y.id===el.dataset.id);if(x)x.done=!x.done;rerender();break}
+      const x=S.tasks.find(y=>y.id===el.dataset.id);
+      if(x){x.done=!x.done;save();
+        if(x.done)earnCoins(5,"完成学习任务",{claim:"task:"+x.id,toast:true});}
+      render();break}
     case "add-task":{
       const title=val("taskTitle");if(!title)return toast("先写任务");
       S.tasks.push({id:uid(),title,date:t,done:false});rerender();break}
@@ -2682,7 +2863,9 @@ document.addEventListener("click",e=>{
       else if(g===1)c.interval=Math.max(1,Math.round((c.interval||1)*1.4));
       else c.interval=c.interval?Math.round(c.interval*2.2):3;
       c.reps=(c.reps||0)+1;c.due=addDays(t,c.interval);
-      flash.flipped=false;rerender();
+      flash.flipped=false;save();
+      earnCoins(1,"复习卡片",{capKey:"flash",cap:10});
+      render();
       toast(g===2?"掌握啦，下次 "+c.due+" 见 ★":"记下了，下次 "+c.due+" 复习");break}
     case "concept-cat": conceptCat=el.dataset.v;render();break;
     case "concept-detail":{
@@ -2740,9 +2923,10 @@ document.addEventListener("click",e=>{
       const type=el.dataset.type;
       if(type==="weight"){
         const w=parseFloat(val("qWeight"));if(!w)return toast("填体重");
-        S.weights[t]=w;
+        S.weights[t]=w;earnCoins(5,"记录体重",{claim:"weight:"+t});
       }else if(type==="mood"){
         S.moods[t]={level:quickMoodLevel,text:val("qMoodText")};
+        earnCoins(3,"记录心情",{claim:"mood:"+t});
       }else if(type==="note"){
         const title=val("qNoteTitle");if(!title)return toast("先写标题");
         S.notes.push({id:uid(),tag:"随记",title,body:val("qNoteBody"),date:t});
