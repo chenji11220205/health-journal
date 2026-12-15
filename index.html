@@ -1244,6 +1244,15 @@ body.dark .symptom-grid .chip.on{box-shadow:inset 0 0 0 1.5px #a96a7c}
 #sheet .fan-form label{display:block;margin-top:8px}
 .fan-link{color:#3d7a68;text-decoration:none;font-weight:600}
 body.dark .fan-tab.cp.on,body.dark .fan-chip.cp.on{background:#5a3540;color:#f3c3d0}
+.fan-shelf-note{font-size:12.5px;color:var(--muted);margin:-2px 0 4px}
+.fan-group{font-size:13px;font-weight:700;color:#8a3a50;margin:12px 0 2px}
+.fan-tag-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.fan-tag-check{height:42px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);
+  color:var(--muted);font-size:13px;cursor:pointer;padding:0 2px;min-width:0;white-space:nowrap;
+  display:flex;align-items:center;justify-content:center}
+.fan-tag-check input{position:absolute;opacity:0;pointer-events:none}
+.fan-tag-check:has(input:checked){background:#f7dbe3;border-color:#e8a7b8;color:#8a3a50;font-weight:700}
+body.dark .fan-tag-check:has(input:checked){background:#5a3540;color:#f3c3d0}
 </style>
 
 </head>
@@ -1433,7 +1442,7 @@ function toast(msg){
 let tab="home", healthTab="fat", studyTab="today";
 let calCursor={life:todayStr().slice(0,7),health:todayStr().slice(0,7),period:todayStr().slice(0,7),fanSolo:todayStr().slice(0,7),fanCp:todayStr().slice(0,7)};
 let selDay={life:todayStr(),health:todayStr(),period:todayStr(),fanSolo:todayStr(),fanCp:todayStr()};
-let fanTab="solo", fanFilter="all", fanQuery="";
+let fanTab="solo", fanFilter="all", fanQuery="", fanFicFilter="all";
 let flash={type:"concept",idx:0,flipped:false};
 let noteFilter="全部", conceptCat="全部", conceptQuery="";
 let planSel=(()=>{const t=todayStr();return t<"2026-11-30"?"2026-11-30":t>"2027-01-20"?"2027-01-20":t})();
@@ -2312,13 +2321,16 @@ const FAN_TYPES={
   solo:[["material","补物料","#8fb8a8"],["biz","营业打卡","#e9c46a"],["moment","心动瞬间","#e8a7b8"],
         ["important","重要日子","#c2556b"],["merch","周边收藏","#b8a6d8"]],
   cp:[["material","双人物料","#8fb8a8"],["biz","营业打卡","#e9c46a"],["candy","糖点记录","#e87a9a"],
-      ["diary","嗑糖日记","#f2b8c6"]]
+      ["cpfic","CP文","#a678c9"],["diary","嗑糖日记","#f2b8c6"]]
 };
 const FAN_BIZ={
   solo:["微博更新","超话签到","直播","新舞台","新歌","杂志","其他"],
   cp:["同框营业","双人直播","微博互动","新舞台","杂志","其他"]
 };
 const FAN_MAT_CAT=["舞台","综艺","直播","采访","饭拍","微博","其他"];
+const FAN_FIC_PLATFORM=["微博","LOFTER","AO3","晋江","其他"];
+const FAN_FIC_STATUS=["想看","在看","看完","弃文"];
+const FAN_FIC_TAGS=["甜文","虐文","日常","校园","娱乐圈","ABO","其他"];
 const fanTypeOf=(scope,type)=>(FAN_TYPES[scope]||[]).find(x=>x[0]===type)||[type,type,"#b8a6d8"];
 const fanRecs=scope=>S.fandom.filter(f=>f.scope===scope);
 const fanHearts=n=>n?`<span class="fan-hearts">${"♥".repeat(Math.min(5,n))}${"♡".repeat(5-Math.min(5,n))}</span>`:"";
@@ -2344,13 +2356,19 @@ function fanItemHTML(f){
   if(f.type==="material")bits.push(esc(f.cat||"其他")+" · "+esc(f.status||"想看"));
   if(f.type==="biz"&&f.bizType)bits.push(esc(f.bizType));
   if(f.type==="candy"&&f.cat)bits.push(esc(f.cat));
+  if(f.type==="cpfic"){
+    if(f.author)bits.push("作者 "+esc(f.author));
+    bits.push(esc(f.platform||"其他")+" · "+esc(f.status||"想看"));
+    const tg=Array.isArray(f.tags)?f.tags:String(f.tags||"").split(/[、,，/]/).filter(Boolean);
+    if(tg.length)bits.push(tg.map(esc).join(" / "));
+  }
   if(f.type==="merch")bits.push((f.owned?"已拥有":"想拥有")+(f.price?" · ¥"+esc(f.price):""));
   if(f.type==="important"){const left=diffDays(t,f.date);
     bits.push(left===0?"就是今天":left>0?"还有 "+left+" 天":"已过 "+(-left)+" 天");}
   if(f.level)bits.push(esc(f.level));
   if(f.note)bits.push(esc(f.note));
   const link=f.link?` <a class="fan-link" href="${esc(f.link)}" target="_blank" rel="noopener">打开链接</a>`:"";
-  const doneBtn=(f.type==="material"&&f.status!=="看完")
+  const doneBtn=((f.type==="material"&&f.status!=="看完")||(f.type==="cpfic"&&["想看","在看"].includes(f.status||"想看")))
     ?`<button class="btn small mint" data-action="fan-done" data-id="${f.id}">看完打卡</button>`:"";
   return `<div class="item"><div class="main">
     <div class="title"><span class="tag" style="background:${tp[2]}33;border-color:${tp[2]}">${tp[1]}</span>${esc(f.title||"")}</div>
@@ -2381,7 +2399,8 @@ function fandomCardHTML(){
   const filtering=fanFilter!=="all"||fanQuery.trim();
   const q=fanQuery.trim().toLowerCase();
   const filtered=recs.filter(f=>(fanFilter==="all"||f.type===fanFilter)
-      &&(!q||((f.title||"")+(f.note||"")+(f.cat||"")).toLowerCase().includes(q)))
+      &&(!q||((f.title||"")+(f.note||"")+(f.cat||"")+(f.author||"")+(f.platform||"")
+        +(Array.isArray(f.tags)?f.tags.join(" "):(f.tags||""))+(f.status||"")).toLowerCase().includes(q)))
     .sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
   const backlog=recs.filter(f=>f.type==="material"&&f.status!=="看完")
     .sort((a,b)=>a.date.localeCompare(b.date));
@@ -2404,7 +2423,21 @@ function fandomCardHTML(){
     }else{
       const candies=recs.filter(f=>f.type==="candy").sort((a,b)=>b.date.localeCompare(a.date));
       const diary=recs.filter(f=>f.type==="diary").sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
-      extra=`<div class="fan-sec">${ic("heart")} 名场面时间线</div>
+      const fics=recs.filter(f=>f.type==="cpfic").sort((a,b)=>b.date.localeCompare(a.date));
+      const ficMonthDone=fics.filter(f=>f.status==="看完"&&f.date&&f.date.startsWith(ym)).length;
+      const ficChips=["all",...FAN_FIC_STATUS].map(st=>
+        `<button class="fan-chip cp ${fanFicFilter===st?"on":""}" data-action="fan-fic-filter" data-v="${st}">${st==="all"?"全部":st}</button>`).join("");
+      const ficShelf=fanFicFilter==="all"
+        ?FAN_FIC_STATUS.map(st=>{
+            const list=fics.filter(f=>(f.status||"想看")===st);
+            return list.length?`<div class="fan-group">${st}（${list.length}）</div>${fanListHTML(list,"")}`:"";
+          }).join("")||`<div class="empty">书架还是空的，看到想嗑的文先记下来排队</div>`
+        :fanListHTML(fics.filter(f=>(f.status||"想看")===fanFicFilter),"这个状态下还没有 CP 文");
+      extra=`<div class="fan-sec">${ic("book")} CP文书架</div>
+        <div class="fan-shelf-note">共 ${fics.length} 本 · 本月看完 ${ficMonthDone} 本 · 想看的排队，在看的追更，看完一键打卡</div>
+        <div class="fan-chips">${ficChips}</div>
+        ${ficShelf}
+        <div class="fan-sec">${ic("heart")} 名场面时间线</div>
         ${fanListHTML(candies,"还没有糖点，同框、互动、同款都算糖")}
         <div class="fan-sec">${ic("pencil")} 嗑糖日记</div>
         ${fanListHTML(diary,"每天一句话，记录今天嗑到了什么")}`;
@@ -2451,26 +2484,35 @@ function openFanSheet(scope,type,rec,date){
       <button class="btn ghost" data-action="close-sheet" style="width:100%">取消</button>`);
     return;
   }
-  const r=rec||{scope,type,date:date||todayStr(),title:"",note:"",cat:"",status:"想看",rating:0,link:"",bizType:"",price:"",owned:true};
+  const r=rec||{scope,type,date:date||todayStr(),title:"",note:"",cat:"",status:"想看",rating:0,link:"",bizType:"",price:"",owned:true,author:"",platform:"微博",tags:[]};
   const tp=fanTypeOf(scope,type);
   const sel=(id,opts,cur)=>`<select id="${id}">${opts.map(o=>
     `<option value="${o}" ${o===cur?"selected":""}>${o}</option>`).join("")}</select>`;
   let fields=`<label>日期</label><input type="date" id="fanDate" value="${r.date}">`;
   if(type!=="diary")fields+=`<label>标题</label>
-    <input type="text" id="fanTitle" placeholder="${type==="material"?"物料名称，如：某舞台直拍":type==="candy"?"糖点标题，如：同框比心":type==="merch"?"周边名称，如：小卡":type==="important"?"如：生日 / 演出日":"标题"}" value="${esc(r.title||"")}">`;
+    <input type="text" id="fanTitle" placeholder="${type==="material"?"物料名称，如：某舞台直拍":type==="candy"?"糖点标题，如：同框比心":type==="merch"?"周边名称，如：小卡":type==="important"?"如：生日 / 演出日":type==="cpfic"?"CP文标题，如：《某某》":"标题"}" value="${esc(r.title||"")}">`;
   if(type==="material")fields+=`<div class="grid2"><div><label>分类</label>${sel("fanCat",FAN_MAT_CAT,r.cat||"舞台")}</div>
     <div><label>状态</label>${sel("fanStatus",["想看","在看","看完"],r.status||"想看")}</div></div>
     <label>链接（可空）</label><input type="url" id="fanLink" placeholder="粘贴物料链接" value="${esc(r.link||"")}">`;
+  if(type==="cpfic"){
+    const curTags=Array.isArray(r.tags)?r.tags:String(r.tags||"").split(/[、,，/]/).filter(Boolean);
+    fields+=`<label>作者</label><input type="text" id="fanAuthor" placeholder="作者名" value="${esc(r.author||"")}">
+    <div class="grid2"><div><label>平台</label>${sel("fanPlatform",FAN_FIC_PLATFORM,r.platform||"微博")}</div>
+    <div><label>状态</label>${sel("fanStatus",FAN_FIC_STATUS,r.status||"想看")}</div></div>
+    <label>标签（可多选）</label><div class="fan-tag-grid">${FAN_FIC_TAGS.map(tg=>
+      `<label class="fan-tag-check"><input type="checkbox" name="fanTag" value="${tg}" ${curTags.includes(tg)?"checked":""}>${tg}</label>`).join("")}</div>
+    <label>链接（可空）</label><input type="url" id="fanLink" placeholder="粘贴原文链接" value="${esc(r.link||"")}">`;
+  }
   if(type==="biz")fields+=`<label>营业类型</label>${sel("fanBizType",FAN_BIZ[scope],r.bizType||FAN_BIZ[scope][0])}`;
   if(type==="candy")fields+=`<label>糖点类型</label>${sel("fanCat",["同框","互动","同款","舞台","其他"],r.cat||"同框")}`;
   if(type==="merch")fields+=`<div class="grid2"><div><label>价格 ¥（可空）</label>
     <input type="number" inputmode="decimal" id="fanPrice" value="${esc(r.price||"")}"></div>
     <div><label>状态</label>${sel("fanOwned",["已拥有","想拥有"],r.owned===false?"想拥有":"已拥有")}</div></div>`;
-  if(["material","moment","candy"].includes(type))
-    fields+=`<label>${type==="candy"?"糖度":"心动评分"}（0-5）</label>
+  if(["material","moment","candy","cpfic"].includes(type))
+    fields+=`<label>${type==="candy"?"糖度":type==="cpfic"?"评分":"心动评分"}（0-5）</label>
       ${sel("fanRating",["0","1","2","3","4","5"],String(r.rating||0))}`;
-  fields+=`<label>备注${type==="diary"?"（一句话嗑糖日记）":"（可空）"}</label>
-    <textarea id="fanNote" placeholder="${type==="diary"?"今天嗑到了…":"写点什么…"}">${esc(r.note||"")}</textarea>`;
+  fields+=`<label>${type==="cpfic"?"备注 / 名场面摘录（可空）":"备注"+(type==="diary"?"（一句话嗑糖日记）":"（可空）")}</label>
+    <textarea id="fanNote" placeholder="${type==="diary"?"今天嗑到了…":type==="cpfic"?"摘一句最戳的，或者写下读后感…":"写点什么…"}">${esc(r.note||"")}</textarea>`;
   openSheet(`<h3>${ic(cp?"heart":"fox")} ${rec?"编辑":"新增"}${tp[1]}</h3>
     <div class="fan-form">${fields}</div>
     <button class="btn mint" data-action="fan-save" data-scope="${scope}" data-type="${type}" data-id="${rec?rec.id:""}" style="width:100%">保存</button>
@@ -4035,8 +4077,9 @@ document.addEventListener("click",e=>{
       if(!title||!text||!date)return toast("标题、内容、打开日期都要填");
       S.capsules.push({id:uid(),title,text,unlock:date,created:t});rerender();toast("胶囊埋下啦 ♪");break}
     case "del-capsule": S.capsules=S.capsules.filter(x=>x.id!==el.dataset.id);rerender();break;
-    case "fan-tab": fanTab=el.dataset.v;fanFilter="all";fanQuery="";fanRender();break;
+    case "fan-tab": fanTab=el.dataset.v;fanFilter="all";fanQuery="";fanFicFilter="all";fanRender();break;
     case "fan-filter": fanFilter=el.dataset.v;fanRender();break;
+    case "fan-fic-filter": fanFicFilter=el.dataset.v;fanRender();break;
     case "fan-add": openFanSheet(fanTab,null,null,selDay[fanTab==="cp"?"fanCp":"fanSolo"]);break;
     case "fan-type": openFanSheet(fanTab,el.dataset.v,null,el.dataset.date);break;
     case "fan-edit":{
@@ -4052,6 +4095,8 @@ document.addEventListener("click",e=>{
         cat:val("fanCat"),status:val("fanStatus")||undefined,
         rating:Number(val("fanRating")||0)||0,link:val("fanLink"),
         bizType:val("fanBizType"),price:val("fanPrice"),
+        author:val("fanAuthor"),platform:val("fanPlatform"),
+        tags:[...document.querySelectorAll('input[name="fanTag"]:checked')].map(x=>x.value),
         owned:val("fanOwned")?val("fanOwned")==="已拥有":undefined};
       if(el.dataset.id){
         const r=S.fandom.find(x=>x.id===el.dataset.id);
@@ -4065,7 +4110,7 @@ document.addEventListener("click",e=>{
       save();closeSheet();fanRender();toast("已删除");break;
     case "fan-done":{
       const r=S.fandom.find(x=>x.id===el.dataset.id);if(!r)break;
-      r.status="看完";r.date=t;fanRender();toast("补物料打卡成功 ★");break}
+      r.status="看完";r.date=t;fanRender();toast(r.type==="cpfic"?"CP文看完啦，书架+1 ★":"补物料打卡成功 ★");break}
     case "fan-biz":{
       const b=el.dataset.v;
       const ex=S.fandom.find(f=>f.scope===fanTab&&f.type==="biz"&&f.date===t&&f.bizType===b);
